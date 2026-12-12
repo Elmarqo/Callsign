@@ -80,6 +80,7 @@ import javafx.stage.Window;
 /** The single main window: search form, results table, status bar. */
 public final class MainView {
     private static final int MAX_DAYS = 7;
+    private static final int DEFAULT_DAYS = 3; // period selected at start-up
     private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
     private static final DateTimeFormatter SHORT_DAY = DateTimeFormatter.ofPattern("d.MM").withZone(ZoneOffset.UTC);
@@ -144,7 +145,7 @@ public final class MainView {
         root.setBottom(statusBar());
         wireBehaviour();
         if (previous == null) {
-            setRange(MAX_DAYS);
+            setRange(DEFAULT_DAYS);
             loadAircraft(false);
         } else {
             takeOver(previous);
