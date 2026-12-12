@@ -22,18 +22,19 @@ class FlightGrouperTest {
                 f("AAL1", "KORD", "A321", "N2", 200),
                 f("AAL1", "KORD", "A21N", "N3", 300),
                 f("AAL1", "KDFW", "A321", "N4", 400), // same callsign, other destination: own row
-                f("AAL1", "KORD", null, null, 250)), AIRLINES);
+                f("AAL1", "KORD", null, null, 250),
+                f("AAL1", "KORD", "A321", "N5", 150)), AIRLINES); // A321 twice, A21N once
 
         assertEquals(List.of(
-                new FlightRow("AAL1", "AA1", "American Airlines", "KORD", "A21N, A321", 3, Instant.ofEpochSecond(300), "N3"),
-                new FlightRow("AAL1", "AA1", "American Airlines", "KDFW", "A321", 1, Instant.ofEpochSecond(400), "N4"),
-                new FlightRow("SWA1", "WN1", "Southwest Airlines", "KLAX", "B737", 1, Instant.ofEpochSecond(100), "N1")),
+                new FlightRow("AAL1", "American Airlines", "KORD", "A321, A21N", 4, Instant.ofEpochSecond(300), "N3"),
+                new FlightRow("AAL1", "American Airlines", "KDFW", "A321", 1, Instant.ofEpochSecond(400), "N4"),
+                new FlightRow("SWA1", "Southwest Airlines", "KLAX", "B737", 1, Instant.ofEpochSecond(100), "N1")),
                 rows);
     }
 
     @Test
     void keepsFlightsWithoutCallsignTypeOrDestination() {
         List<FlightRow> rows = FlightGrouper.group(List.of(f(null, null, null, null, 1), f(null, null, null, null, 2)), AIRLINES);
-        assertEquals(List.of(new FlightRow(null, null, null, null, null, 2, Instant.ofEpochSecond(2), null)), rows);
+        assertEquals(List.of(new FlightRow(null, null, null, null, 2, Instant.ofEpochSecond(2), null)), rows);
     }
 }

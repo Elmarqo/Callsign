@@ -30,6 +30,7 @@ Wynik służy do planowania realistycznych lotów w symulatorze (callsign do fli
 | Rejestracja | `N400AN` | opcjonalnie, ostatnia widziana |
 
 Grupowanie: ten sam callsign + ta sama destynacja = jeden wiersz.
+Loty bez destynacji (`estArrivalAirport` = null) **nie są wyświetlane** (decyzja użytkownika 2026-12-12), tak jak loty bez rozpoznanego typu; ich liczba jest w KPI i pasku statusu.
 Sortowanie domyślne: po liczbie wystąpień malejąco.
 
 ## Stack i środowisko

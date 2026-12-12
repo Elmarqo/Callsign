@@ -3,6 +3,7 @@ package callsign.ui;
 import callsign.config.Config;
 import callsign.core.FlightGrouper;
 import callsign.core.FlightRow;
+import callsign.core.SimBrief;
 import callsign.data.AircraftDatabase;
 import callsign.data.AirlineDirectory;
 import callsign.source.FlightRecord;
@@ -25,6 +26,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import javafx.application.HostServices;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.FXCollections;
@@ -88,6 +90,7 @@ public final class MainView {
             new String[] {"A359", "Airbus A350-900"},
             new String[] {"A35K", "Airbus A350-1000"},
             new String[] {"B738", "Boeing 737-800"},
+            new String[] {"B38M", "Boeing 737 MAX 8"},
             new String[] {"B77W", "Boeing 777-300ER"},
             new String[] {"B77L", "Boeing 777-200LR / 777F"},
             new String[] {"MD11", "McDonnell Douglas MD-11"});
@@ -134,8 +137,11 @@ public final class MainView {
     private Task<?> currentTask;
     private List<FlightRecord> flights = List.of();
     private String lastQuery = "";
+    private String lastAirport;
+    private final HostServices browser;
 
-    public MainView() {
+    public MainView(HostServices browser) {
+        this.browser = browser;
         root.setTop(new VBox(header(), searchBar(), kpis()));
         root.setCenter(results());
         root.setBottom(statusBar());
@@ -234,7 +240,7 @@ public final class MainView {
     private Node results() {
         filter.setPromptText("Filtruj: callsign, destynacja, typ, rejestracja…");
         filter.getStyleClass().add("filter-field");
-        Label hidden = new Label("Loty o nieznanym typie samolotu są pomijane");
+        Label hidden = new Label("Pomijane są loty bez rozpoznanego typu lub destynacji");
         hidden.getStyleClass().add("hint");
         airlineFilter.getItems().setAll(ALL_AIRLINES);
         airlineFilter.setValue(ALL_AIRLINES);
@@ -256,14 +262,13 @@ public final class MainView {
     private void buildTable() {
         table.getColumns().addAll(List.of(
                 column("CALLSIGN", FlightRow::callsign, s -> s, 110, "strong", "mono", "c-callsign"),
-                column("NR LOTU", FlightRow::flightNumber, s -> s, 90, "mono", "c-flight"),
                 column("LINIA", FlightRow::airline, s -> s, 200),
                 column("DESTYNACJA", FlightRow::destination, s -> s, 110, "mono"),
                 column("TYP", FlightRow::typeCodes, s -> s, 120, "mono", "c-type"),
-                column("WIDZIANY", FlightRow::count, n -> n + "×", 90, "numeric", "strong"),
+                column("WIDZIANY", FlightRow::count, n -> n + "×", 90, "strong"),
                 column("OSTATNIO", FlightRow::lastSeen, DAY::format, 110, "mono"),
-                column("REJESTRACJA", FlightRow::registration, s -> s, 120, "mono")));
-        table.getColumns().get(5).getStyleClass().add("numeric");
+                column("REJESTRACJA", FlightRow::registration, s -> s, 120, "mono"),
+                simBriefColumn()));
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
 
         SortedList<FlightRow> sorted = new SortedList<>(filtered); // unsorted = grouper order (most seen first)
@@ -389,6 +394,7 @@ public final class MainView {
         };
         task.setOnSucceeded(e -> {
             flights = task.getValue();
+            lastAirport = apt;
             lastQuery = apt + " · " + SHORT_DAY.format(from) + "–" + SHORT_DAY.format(toDay.atStartOfDay(ZoneOffset.UTC));
             regroup();
             placeholder.setText("Brak lotów dla tych kryteriów");
@@ -421,9 +427,10 @@ public final class MainView {
     }
 
     private void regroup() {
-        // unknown type = not in the aircraft database: never listed; no ticks = every known type
+        // flights without a known type or destination are never listed; no ticks = every known type
         List<FlightRecord> selected = flights.stream()
-                .filter(f -> f.typeCode() != null && (selectedTypes.isEmpty() || selectedTypes.contains(f.typeCode())))
+                .filter(MainView::listable)
+                .filter(f -> selectedTypes.isEmpty() || selectedTypes.contains(f.typeCode()))
                 .toList();
         rows.setAll(FlightGrouper.group(selected, airlines));
         updateAirlineChoices();
@@ -486,7 +493,7 @@ public final class MainView {
         filtered.setPredicate(r -> (dest.isEmpty() || (r.destination() != null && r.destination().startsWith(dest)))
                 && (anyAirline || airline.equals(r.airline()))
                 && (q.isEmpty() || Stream.of(
-                        r.callsign(), r.flightNumber(), r.airline(), r.destination(), r.typeCodes(), r.registration())
+                        r.callsign(), r.airline(), r.destination(), r.typeCodes(), r.registration())
                 .anyMatch(v -> v != null && v.toLowerCase(Locale.ROOT).contains(q))));
     }
 
@@ -496,15 +503,19 @@ public final class MainView {
         kpiFlights.setText(any ? NUM.format(filtered.stream().mapToInt(FlightRow::count).sum()) : "—");
         kpiAirlines.setText(any ? NUM.format(filtered.stream().map(FlightRow::airline).filter(Objects::nonNull)
                 .distinct().count()) : "—");
-        long hidden = flights.stream().filter(f -> f.typeCode() == null).count();
-        kpiFlightsNote.setText(any ? "pominięto " + NUM.format(hidden) + " o nieznanym typie" : " ");
+        long hidden = flights.stream().filter(f -> !listable(f)).count();
+        kpiFlightsNote.setText(any ? "pominięto " + NUM.format(hidden) + " bez typu lub destynacji" : " ");
+    }
+
+    private static boolean listable(FlightRecord f) {
+        return f.typeCode() != null && f.destination() != null;
     }
 
     private String summary() {
         long noType = flights.stream().filter(f -> f.typeCode() == null).count();
         long noDest = flights.stream().filter(f -> f.destination() == null).count();
-        return lastQuery + " — pobrano " + NUM.format(flights.size()) + " lotów, bez typu (pominięte): "
-                + NUM.format(noType) + ", bez destynacji: " + NUM.format(noDest);
+        return lastQuery + " — pobrano " + NUM.format(flights.size()) + " lotów; pominięte: bez typu "
+                + NUM.format(noType) + ", bez destynacji " + NUM.format(noDest);
     }
 
     private void copySelectedCallsign() {
@@ -638,6 +649,40 @@ public final class MainView {
     }
 
     // ---------------------------------------------------------------- helpers
+
+    private TableColumn<FlightRow, FlightRow> simBriefColumn() {
+        TableColumn<FlightRow, FlightRow> col = new TableColumn<>("PLAN");
+        col.setSortable(false);
+        col.setPrefWidth(120);
+        col.setCellValueFactory(cd -> new ReadOnlyObjectWrapper<>(cd.getValue()));
+        col.setCellFactory(c -> new TableCell<>() {
+            private final Button open = new Button("SimBrief");
+
+            {
+                open.getStyleClass().add("simbrief");
+                open.setTooltip(new Tooltip("Otwórz planowanie lotu w SimBrief z danymi tego rejsu"));
+                open.setOnAction(e -> openSimBrief(getItem()));
+            }
+
+            @Override
+            protected void updateItem(FlightRow row, boolean empty) {
+                super.updateItem(row, empty);
+                setGraphic(empty || row == null ? null : open);
+            }
+        });
+        return col;
+    }
+
+    private void openSimBrief(FlightRow row) {
+        if (row == null || lastAirport == null || row.typeCodes() == null) {
+            return;
+        }
+        List<String> rowTypes = List.of(row.typeCodes().split(", "));
+        // the ticked type if the route flew it, else the route's most frequent type
+        String type = rowTypes.stream().filter(selectedTypes::contains).findFirst().orElse(rowTypes.get(0));
+        browser.showDocument(SimBrief.url(lastAirport, row, type));
+        setStatus("Otwieram SimBrief: " + row.callsign() + " " + lastAirport + " → " + row.destination(), false);
+    }
 
     private static <T> TableColumn<FlightRow, T> column(String title, Function<FlightRow, T> value,
             Function<T, String> format, double width, String... cellClasses) {

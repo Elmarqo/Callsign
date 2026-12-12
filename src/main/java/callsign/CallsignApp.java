@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
@@ -16,12 +17,17 @@ public class CallsignApp extends Application {
 
     @Override
     public void start(Stage stage) {
-        MainView view = new MainView();
+        MainView view = new MainView(getHostServices());
         Scene scene = new Scene(view.root(), 1200, 760);
         scene.getStylesheets().addAll(
                 CallsignApp.class.getResource("/callsign/ui/app.css").toExternalForm(),
                 monoStylesheet());
         stage.setTitle("Callsign");
+        // window and taskbar icon; the system picks the best-fitting size
+        for (int size : new int[] {16, 24, 32, 48, 64, 128, 256}) {
+            stage.getIcons().add(new Image(CallsignApp.class.getResource(
+                    "/callsign/ui/icons/icon-" + size + ".png").toExternalForm()));
+        }
         stage.setMinWidth(1200);
         stage.setMinHeight(560);
         stage.setScene(scene);

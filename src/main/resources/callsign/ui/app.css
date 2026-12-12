@@ -217,10 +217,9 @@
     -fx-text-fill: -c-muted;
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-alignment: center-left;
+    -fx-alignment: center;
     -fx-padding: 0 12 0 12;
 }
-.table-view .column-header.numeric .label { -fx-alignment: center-right; }
 .table-view .column-header .arrow { -fx-background-color: -c-accent; }
 .table-view .column-resize-line { -fx-background-color: -c-accent; }
 
@@ -239,13 +238,21 @@
 .table-cell {
     -fx-padding: 0 12 0 12;
     -fx-text-fill: -c-text;
-    -fx-alignment: center-left;
+    -fx-alignment: center;
 }
 .table-row-cell:selected .table-cell { -fx-text-fill: -c-text; }
 .table-cell.strong { -fx-font-weight: bold; }
-.table-cell.numeric { -fx-alignment: center-right; }
 .table-cell.c-callsign, .table-row-cell:selected .table-cell.c-callsign { -fx-text-fill: -c-violet; }
-.table-cell.c-flight, .table-row-cell:selected .table-cell.c-flight { -fx-text-fill: -c-blue; }
+.button.simbrief {
+    -fx-background-color: -c-blue;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 12 3 12;
+}
+.button.simbrief:hover { -fx-background-color: #1d4ed8; }
 .table-cell.c-type, .table-row-cell:selected .table-cell.c-type { -fx-text-fill: -c-green; }
 .table-cell.missing, .table-row-cell:selected .table-cell.missing { -fx-text-fill: #a8b1bd; }
 

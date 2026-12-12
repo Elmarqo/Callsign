@@ -12,10 +12,10 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Airline ICAO code → IATA code and name, from the bundled airlines.csv; callsign → flight number. */
+/** Airline ICAO code → IATA code and name, from the bundled airlines.csv; callsign → airline. */
 public final class AirlineDirectory {
     // airline callsign: 3-letter ICAO prefix + designator starting with a digit (AAL1234, BAW12AB)
-    private static final Pattern CALLSIGN = Pattern.compile("([A-Z]{3})(\\d[A-Z0-9]*)");
+    public static final Pattern CALLSIGN = Pattern.compile("([A-Z]{3})(\\d[A-Z0-9]*)");
 
     public record Airline(String icao, String iata, String name) {
     }
@@ -57,21 +57,5 @@ public final class AirlineDirectory {
         }
         Matcher m = CALLSIGN.matcher(callsign);
         return m.matches() ? Optional.ofNullable(byIcao.get(m.group(1))) : Optional.empty();
-    }
-
-    /**
-     * IATA flight number (AAL0123 → AA123). Null when the airline has no IATA code or the callsign
-     * is alphanumeric (BAW12AB), where callsign and flight number differ.
-     */
-    public String flightNumber(String callsign) {
-        Optional<Airline> airline = airline(callsign);
-        if (airline.isEmpty() || airline.get().iata() == null) {
-            return null;
-        }
-        String digits = callsign.substring(3);
-        if (!digits.chars().allMatch(Character::isDigit)) {
-            return null;
-        }
-        return airline.get().iata() + Integer.parseInt(digits);
     }
 }
