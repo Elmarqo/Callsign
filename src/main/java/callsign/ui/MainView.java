@@ -82,6 +82,7 @@ public final class MainView {
             new String[] {"A319", "Airbus A319"},
             new String[] {"A320", "Airbus A320"},
             new String[] {"A20N", "Airbus A320neo"},
+            new String[] {"A321", "Airbus A321"},
             new String[] {"A21N", "Airbus A321neo"},
             new String[] {"A339", "Airbus A330-900neo"},
             new String[] {"A359", "Airbus A350-900"},
