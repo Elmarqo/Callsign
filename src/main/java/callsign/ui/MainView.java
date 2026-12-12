@@ -299,7 +299,8 @@ public final class MainView {
                 column(t("col.airline"), FlightRow::airline, s -> s, 200),
                 column(t("col.destination"), FlightRow::destination, s -> s, 110, "mono"),
                 column(t("col.type"), FlightRow::typeCode, s -> s, 120, "mono", "c-type"),
-                column(t("col.seen"), FlightRow::count, n -> n + "×", 90, "strong"),
+                column(t("col.time"), FlightRow::flightTime,
+                        d -> d.toHours() + ":" + String.format("%02d", d.toMinutesPart()), 110, "mono"),
                 column(t("col.last"), FlightRow::lastSeen, DAY::format, 110, "mono"),
                 column(t("col.registration"), FlightRow::registration, s -> s, 120, "mono"),
                 simBriefColumn()));
@@ -596,9 +597,10 @@ public final class MainView {
         kpiFlightsNote.setText(any ? t("kpi.flights.skipped", I18n.number(hidden)) : " ");
     }
 
-    /** Shown at all: known type from the list file and a known destination. */
+    /** Shown at all: known type from the list file, a known destination and a recognised airline. */
     private boolean listable(FlightRecord f) {
-        return f.typeCode() != null && f.destination() != null && typeCodes.contains(f.typeCode());
+        return f.typeCode() != null && f.destination() != null && typeCodes.contains(f.typeCode())
+                && airlines.airline(f.callsign()).isPresent();
     }
 
     private String summary() {
@@ -607,8 +609,9 @@ public final class MainView {
         long offList = flights.stream()
                 .filter(f -> f.typeCode() != null && f.destination() != null && !typeCodes.contains(f.typeCode()))
                 .count();
+        long noAirline = flights.stream().filter(f -> airlines.airline(f.callsign()).isEmpty()).count();
         return t("status.summary", lastQuery, I18n.number(flights.size()), I18n.number(noType),
-                I18n.number(noDest), I18n.number(offList));
+                I18n.number(noDest), I18n.number(offList), I18n.number(noAirline));
     }
 
     private void copySelectedCallsign() {

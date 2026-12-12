@@ -2,6 +2,7 @@ package callsign.core;
 
 import callsign.data.AirlineDirectory;
 import callsign.source.FlightRecord;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -32,11 +33,25 @@ public final class FlightGrouper {
             rows.add(new FlightRow(last.callsign(),
                     airlines.airline(last.callsign()).map(AirlineDirectory.Airline::name).orElse(null),
                     last.destination(),
-                    last.typeCode(), g.size(), last.departureTime(),
+                    last.typeCode(), g.size(), medianFlightTime(g), last.departureTime(),
                     g.stream().map(FlightRecord::registration).filter(Objects::nonNull).findFirst().orElse(null)));
         }
         rows.sort(Comparator.comparingInt(FlightRow::count).reversed()
                 .thenComparing(FlightRow::lastSeen, Comparator.reverseOrder()));
         return rows;
+    }
+
+    /** Median of first-to-last-seen times: one flight cut short by a coverage gap barely moves it. */
+    static Duration medianFlightTime(List<FlightRecord> flights) {
+        List<Duration> times = flights.stream()
+                .filter(f -> f.arrivalTime() != null && f.arrivalTime().isAfter(f.departureTime()))
+                .map(f -> Duration.between(f.departureTime(), f.arrivalTime()))
+                .sorted()
+                .toList();
+        int n = times.size();
+        if (n == 0) {
+            return null;
+        }
+        return n % 2 == 1 ? times.get(n / 2) : times.get(n / 2 - 1).plus(times.get(n / 2)).dividedBy(2);
     }
 }

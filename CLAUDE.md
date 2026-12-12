@@ -25,13 +25,14 @@ Wynik służy do planowania realistycznych lotów w symulatorze (callsign do fli
 | Linia | American Airlines | z prefiksu callsignu |
 | Destynacja | `KORD` (+ nazwa, jeśli dostępna) | szacowana przez źródło danych; może być pusta |
 | Typ dokładny | `A21N` | kod ICAO typu |
-| Widziany | `7×` | ile razy ten rejs w wybranym okresie |
+| Czas lotu | `3:05` | mediana `lastSeen − firstSeen` lotów z wiersza (OpenSky); zastąpił kolumnę „Widziany” (decyzja 2026-12-12) |
 | Ostatnio | `2026-12-11` | data ostatniego lotu |
 | Rejestracja | `N400AN` | opcjonalnie, ostatnia widziana |
 
 Grupowanie: ten sam callsign + ta sama destynacja + ten sam typ = jeden wiersz (decyzja użytkownika 2026-12-12: jeden typ = jeden wiersz, ten sam callsign może wystąpić w kilku wierszach, np. A320 i A20N).
+Loty bez rozpoznanej linii (callsign spoza `airlines.csv`, np. prywatne) **nie są wyświetlane** (decyzja 2026-12-12).
 Loty bez destynacji (`estArrivalAirport` = null) **nie są wyświetlane** (decyzja użytkownika 2026-12-12), tak jak loty bez rozpoznanego typu; ich liczba jest w KPI i pasku statusu.
-Sortowanie domyślne: po liczbie wystąpień malejąco.
+Sortowanie domyślne: po liczbie wystąpień malejąco (licznik nie jest już pokazywany).
 
 ## Stack i środowisko
 

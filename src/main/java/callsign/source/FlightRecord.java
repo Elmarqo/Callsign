@@ -4,7 +4,7 @@ import java.time.Instant;
 
 /**
  * Common flight model every source maps to. Nullable: typeCode and registration
- * (OpenSky does not provide them), destination (estimated, may be unknown).
+ * (OpenSky does not provide them), destination (estimated, may be unknown), arrivalTime (last seen).
  */
 public record FlightRecord(
         String callsign,
@@ -13,5 +13,6 @@ public record FlightRecord(
         String registration,
         String origin,
         String destination,
-        Instant departureTime) {
+        Instant departureTime,
+        Instant arrivalTime) {
 }

@@ -142,7 +142,8 @@ public final class OpenSkySource implements FlightDataSource {
                     known.map(AircraftDatabase.Aircraft::registration).orElse(null),
                     trimToNull(f.path("estDepartureAirport").asText(null)),
                     trimToNull(f.path("estArrivalAirport").asText(null)),
-                    Instant.ofEpochSecond(f.path("firstSeen").asLong())));
+                    Instant.ofEpochSecond(f.path("firstSeen").asLong()),
+                    f.path("lastSeen").isNumber() ? Instant.ofEpochSecond(f.path("lastSeen").asLong()) : null));
         }
         return out;
     }
