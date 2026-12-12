@@ -1,0 +1,5 @@
+[
+  {"icao24":"a4b1c2","firstSeen":1765324800,"estDepartureAirport":"KPHX","lastSeen":1765335600,"estArrivalAirport":"KORD","callsign":"AAL1234 ","estDepartureAirportHorizDistance":1200,"estDepartureAirportVertDistance":30,"estArrivalAirportHorizDistance":900,"estArrivalAirportVertDistance":20,"departureAirportCandidatesCount":1,"arrivalAirportCandidatesCount":2},
+  {"icao24":"a0f3e1","firstSeen":1765328400,"estDepartureAirport":"KPHX","lastSeen":1765332000,"estArrivalAirport":null,"callsign":"SWA77   ","estDepartureAirportHorizDistance":800,"estDepartureAirportVertDistance":15,"estArrivalAirportHorizDistance":null,"estArrivalAirportVertDistance":null,"departureAirportCandidatesCount":1,"arrivalAirportCandidatesCount":0},
+  {"icao24":"ac12de","firstSeen":1765332000,"estDepartureAirport":"KPHX","lastSeen":1765333000,"estArrivalAirport":"KLAS","callsign":null,"estDepartureAirportHorizDistance":500,"estDepartureAirportVertDistance":10,"estArrivalAirportHorizDistance":700,"estArrivalAirportVertDistance":40,"departureAirportCandidatesCount":1,"arrivalAirportCandidatesCount":1}
+]

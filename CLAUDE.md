@@ -75,7 +75,7 @@ public interface FlightDataSource {
   `POST https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token`
   z `grant_type=client_credentials`, `client_id`, `client_secret` → `access_token`, potem nagłówek `Authorization: Bearer <token>`. Token cache'ować do wygaśnięcia.
 - **Odloty:** `GET https://opensky-network.org/api/flights/departure?airport=KPHX&begin=<unix>&end=<unix>`
-  - okno `end - begin` maks. **7 dni**,
+  - okno `end - begin` maks. **7 dni** (niepewne, zob. „Ustalenia”),
   - pola odpowiedzi m.in.: `icao24`, `callsign` (z białymi znakami — trimować), `firstSeen`, `lastSeen`, `estDepartureAirport`, `estArrivalAirport` (może być `null`),
   - 404 = brak lotów w oknie (to nie błąd),
   - 429 = wyczerpane kredyty → pokazać komunikat z nagłówka `X-Rate-Limit-Retry-After-Seconds`.
@@ -169,3 +169,18 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 ## Ustalenia
 
 _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
+
+### OpenSky (dokumentacja REST, sprawdzone 2026-12-12)
+
+- **Auth:** wyłącznie OAuth2 client credentials; Basic auth nie jest już akceptowany. Token żyje **30 min** (`expires_in`, domyślnie 1800 s). 401 = token wygasł → pobrać nowy i ponowić. Odświeżamy 30 s przed wygaśnięciem.
+- **Bez logowania** `flights/departure` zwraca `403 You cannot access historical flights` (sprawdzone curl-em) → klucze są wymagane.
+- **Kredyty** liczone osobno dla `/states`, `/tracks`, `/flights`. Koszt `/flights/*` zależy od liczby **dni kalendarzowych (UTC)** objętych oknem: < 24 h live = 4, 1–2 dni = 30, 3–10 dni = 60×N, 11–15 = 120×N, … Limit: 4000/dzień (konto standard), 8000 (aktywny feeder).
+  - Wniosek: 7 dni jednym zapytaniem ≈ 420–480 kredytów, a 4 zapytania po 2 dni = 120. **Dzielić okno na kawałki po ≤ 2 dni UTC** (pasuje też do cache po zakończonych dniach — krok 5).
+- Nagłówek `X-Rate-Limit-Remaining` = pozostałe kredyty (do paska statusu). 429 + `X-Rate-Limit-Retry-After-Seconds` przy wyczerpaniu.
+- **Maks. okno `flights/departure` — niejasne:** dokumentacja pisze „must cover more than two days” (prawdopodobnie błąd w dokumentacji; przy arrivals stoi „not be larger than two days”). Do sprawdzenia na prawdziwym koncie. Przy dzieleniu na ≤ 2 dni problem znika.
+- Dostępność danych (bieżące vs. po nocnym przetwarzaniu) dla departures: dokumentacja nie mówi (dla arrivals: „tylko poprzedni dzień lub wcześniej”). Do sprawdzenia; CLI na razie bierze pełne dni UTC kończące się dziś o 00:00.
+- Pola odpowiedzi w teście (`src/test/resources/opensky/departures-KPHX.json`) wpisane ręcznie wg znanego formatu OpenSky — **podmienić na prawdziwą odpowiedź** po pierwszym zapytaniu z kluczami.
+
+### Uruchamianie CLI
+
+`mvn -q compile exec:java -Dexec.mainClass=callsign.DeparturesCli -Dexec.args="KPHX 1"` (lotnisko, liczba pełnych dni UTC).
