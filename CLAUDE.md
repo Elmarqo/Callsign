@@ -1,6 +1,6 @@
-# CLAUDE.md — FlightFinder
+# CLAUDE.md — Callsign
 
-> Nazwa robocza „FlightFinder” — do zmiany. Ten plik opisuje cel projektu, decyzje i zasady pracy. Czytaj go na początku każdej sesji.
+> Aplikacja nazywa się „Callsign”. Ten plik opisuje cel projektu, decyzje i zasady pracy. Czytaj go na początku każdej sesji.
 
 ## Cel
 
@@ -126,14 +126,14 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 
 ## Konfiguracja i sekrety
 
-- Sekrety **nigdy w repo**. Plik ustawień w katalogu użytkownika: `~/.flightfinder/config.properties` (`opensky.clientId`, `opensky.clientSecret`, później `fr24.token`).
+- Sekrety **nigdy w repo**. Plik ustawień w katalogu użytkownika: `~/.callsign/config.properties` (`opensky.clientId`, `opensky.clientSecret`, później `fr24.token`).
 - Alternatywnie zmienne środowiskowe (`OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET`, `FR24_API_TOKEN`) — mają pierwszeństwo.
-- `.gitignore`: `target/`, `.flightfinder/`, `*.properties` z sekretami, cache.
+- `.gitignore`: `target/`, `.callsign/`, `*.properties` z sekretami, cache.
 - Okno ustawień w UI do wpisania kluczy.
 
 ## Cache
 
-- Katalog `~/.flightfinder/cache/`.
+- Katalog `~/.callsign/cache/`.
 - Odpowiedzi API cache'owane po kluczu (źródło, lotnisko, początek okna, koniec okna). Loty z przeszłości się nie zmieniają → cache bez wygasania dla zakończonych dni.
 - Baza samolotów i słownik linii trzymane lokalnie, odświeżane ręcznie.
 - Cel: nie marnować kredytów na powtórne zapytania.

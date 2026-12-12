@@ -1,5 +1,5 @@
 target/
-.flightfinder/
+.callsign/
 *.properties
 cache/
 .vscode/
