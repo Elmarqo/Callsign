@@ -1,6 +1,7 @@
 package callsign.data;
 
 import callsign.config.Config;
+import callsign.config.I18n;
 import java.io.IOException;
 import java.io.Reader;
 import java.net.URI;
@@ -65,7 +66,7 @@ public final class AircraftDatabase {
         int type = header == null ? -1 : header.indexOf("typecode");
         int reg = header == null ? -1 : header.indexOf("registration");
         if (icao < 0 || type < 0 || reg < 0) {
-            throw new IOException("Nieznany format bazy samolotów (brak kolumn icao24/typecode/registration).");
+            throw new IOException(I18n.t("err.dbFormat"));
         }
         int needed = Math.max(icao, Math.max(type, reg)) + 1;
         Map<String, Aircraft> map = new HashMap<>(1 << 20);
@@ -103,7 +104,7 @@ public final class AircraftDatabase {
         for (;; c = in.read()) {
             if (quoted) {
                 if (c == -1) {
-                    throw new IOException("Uszkodzona baza samolotów: niezamknięty cudzysłów.");
+                    throw new IOException(I18n.t("err.dbQuote"));
                 }
                 if (c != QUOTE) {
                     field.append((char) c);
@@ -150,7 +151,7 @@ public final class AircraftDatabase {
             }
         }
         if (listing.statusCode() != 200 || newest == null) {
-            throw new IOException("Nie znaleziono bazy samolotów OpenSky (HTTP " + listing.statusCode() + ").");
+            throw new IOException(I18n.t("err.dbNotFound", listing.statusCode()));
         }
 
         Files.createDirectories(file.getParent());
@@ -159,7 +160,7 @@ public final class AircraftDatabase {
                 HttpResponse.BodyHandlers.ofFile(part));
         if (resp.statusCode() != 200) {
             Files.deleteIfExists(part);
-            throw new IOException("Pobieranie bazy samolotów nieudane (HTTP " + resp.statusCode() + ").");
+            throw new IOException(I18n.t("err.dbDownload", resp.statusCode()));
         }
         // keep the previous copy usable until the new one is complete
         Files.move(part, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);

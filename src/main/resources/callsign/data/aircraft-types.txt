@@ -1,7 +1,7 @@
-# Callsign — typy samolotów na liście wyboru.
-# Jedna linia = jeden typ: kod ICAO (2–4 znaki), potem opcjonalnie nazwa.
-# Linie zaczynające się od # są pomijane. Tylko typy z tej listy są pokazywane w wynikach.
-# Po zapisaniu wybierz „Wczytaj ponownie” na liście typów (albo uruchom aplikację ponownie).
+# Callsign — aircraft types offered in the type list.
+# One line = one type: ICAO code (2–4 characters), then an optional name.
+# Lines starting with # are ignored. Only types on this list are shown in the results.
+# After saving, choose "Reload" in the type list (or restart the app).
 A319  Airbus A319
 A320  Airbus A320
 A20N  Airbus A320neo

@@ -1,6 +1,9 @@
 package callsign.ui;
 
+import static callsign.config.I18n.t;
+
 import callsign.config.Config;
+import callsign.config.I18n;
 import callsign.core.FlightGrouper;
 import callsign.core.FlightRow;
 import callsign.core.SimBrief;
@@ -10,7 +13,6 @@ import callsign.data.AirlineDirectory;
 import callsign.source.FlightRecord;
 import callsign.source.OpenSkySource;
 import java.nio.file.Files;
-import java.text.NumberFormat;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.LocalDate;
@@ -79,12 +81,11 @@ import javafx.stage.Window;
 public final class MainView {
     private static final int MAX_DAYS = 7;
     private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
-    private static final String ALL_AIRLINES = "Wszystkie linie";
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
     private static final DateTimeFormatter SHORT_DAY = DateTimeFormatter.ofPattern("d.MM").withZone(ZoneOffset.UTC);
-    private static final NumberFormat NUM = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pl-PL"));
 
     private final BorderPane root = new BorderPane();
+    private final String allAirlines = t("airlines.all");
 
     private final TextField airport = new TextField();
     private final MenuButton typeMenu = new MenuButton();
@@ -96,27 +97,27 @@ public final class MainView {
     private final DatePicker fromDate = new DatePicker();
     private final DatePicker toDate = new DatePicker();
     private final ToggleGroup quickRange = new ToggleGroup();
-    private final Button search = new Button("Szukaj");
-    private final Button cancel = new Button("Anuluj");
+    private final Button search = new Button(t("search"));
+    private final Button cancel = new Button(t("cancel"));
     private final ProgressIndicator busy = new ProgressIndicator();
     private final Label formHint = new Label();
 
     private final TextField filter = new TextField();
     private final Label kpiCredits = new Label("—");
-    private final Label kpiCreditsNote = new Label("pojawi się po pierwszym wyszukiwaniu");
+    private final Label kpiCreditsNote = new Label(t("kpi.credits.pending"));
     private final ProgressBar kpiCreditsBar = new ProgressBar(0);
     private final Label kpiRoutes = new Label("—");
     private final Label kpiFlights = new Label("—");
     private final Label kpiFlightsNote = new Label(" ");
     private final Label kpiAirlines = new Label("—");
     private final TableView<FlightRow> table = new TableView<>();
-    private final Label placeholder = new Label("Wpisz lotnisko (ICAO) i naciśnij Szukaj");
+    private final Label placeholder = new Label(t("placeholder.start"));
     private final ObservableList<FlightRow> rows = FXCollections.observableArrayList();
     private final FilteredList<FlightRow> filtered = new FilteredList<>(rows);
 
-    private final Label status = new Label("Gotowe");
+    private final Label status = new Label(t("status.ready"));
     private final Label dbInfo = new Label();
-    private final Hyperlink refreshDb = new Hyperlink("Odśwież");
+    private final Hyperlink refreshDb = new Hyperlink(t("db.refresh"));
 
     private final SimpleBooleanProperty running = new SimpleBooleanProperty(false);
     private final SimpleBooleanProperty dbReady = new SimpleBooleanProperty(false);
@@ -129,14 +130,55 @@ public final class MainView {
     private final HostServices browser;
 
     public MainView(HostServices browser) {
+        this(browser, null);
+    }
+
+    /** {@code previous}: the view this one replaces after a language change; its query and results carry over. */
+    private MainView(HostServices browser, MainView previous) {
         this.browser = browser;
+        if (previous != null) {
+            selectedTypes.addAll(previous.selectedTypes); // before the type menu is built
+        }
         root.setTop(new VBox(header(), searchBar(), kpis()));
         root.setCenter(results());
         root.setBottom(statusBar());
         wireBehaviour();
-        setRange(MAX_DAYS);
-        loadAircraft(false);
+        if (previous == null) {
+            setRange(MAX_DAYS);
+            loadAircraft(false);
+        } else {
+            takeOver(previous);
+        }
         showSavedCredits();
+    }
+
+    private void takeOver(MainView p) {
+        if (p.currentTask != null) {
+            p.currentTask.cancel(); // shortcut: a search or download running during a language change is dropped
+        }
+        airport.setText(p.airport.getText());
+        destination.setText(p.destination.getText());
+        fromDate.setValue(p.fromDate.getValue());
+        toDate.setValue(p.toDate.getValue());
+        filter.setText(p.filter.getText());
+        flights = p.flights;
+        lastQuery = p.lastQuery;
+        lastAirport = p.lastAirport;
+        regroup();
+        int airline = p.airlineFilter.getSelectionModel().getSelectedIndex(); // 0 = "all", named differently now
+        if (airline > 0 && airline < airlineFilter.getItems().size()) {
+            airlineFilter.getSelectionModel().select(airline);
+        }
+        if (lastAirport != null) {
+            placeholder.setText(t("placeholder.none"));
+        }
+        if (p.aircraft != null && p.dbReady.get()) {
+            aircraft = p.aircraft;
+            dbInfo.setText(t("db.size", I18n.number(aircraft.size())));
+            dbReady.set(true);
+        } else {
+            loadAircraft(false);
+        }
     }
 
     public Parent root() {
@@ -152,9 +194,9 @@ public final class MainView {
     private Node header() {
         Label title = new Label("Callsign");
         title.getStyleClass().add("app-title");
-        Label subtitle = new Label("Realne rejsy z lotniska — do planowania lotów VATSIM / MSFS");
+        Label subtitle = new Label(t("app.subtitle"));
         subtitle.getStyleClass().add("app-subtitle");
-        Button settings = new Button("Ustawienia");
+        Button settings = new Button(t("settings"));
         settings.setOnAction(e -> openSettings());
         HBox box = new HBox(title, subtitle, spacer(), settings);
         box.setAlignment(Pos.BASELINE_LEFT);
@@ -166,14 +208,14 @@ public final class MainView {
         airport.setPromptText("KPHX");
         airport.setPrefColumnCount(5);
         airport.setTextFormatter(icaoFormatter());
-        airport.setTooltip(new Tooltip("Kod ICAO lotniska wylotu, 4 znaki"));
+        airport.setTooltip(new Tooltip(t("airport.tooltip")));
 
         buildTypeMenu();
 
         HBox segmented = new HBox();
         segmented.getStyleClass().add("segmented");
         for (int days : new int[] {1, 3, 7}) {
-            ToggleButton b = new ToggleButton(days == 1 ? "1 dzień" : days + " dni");
+            ToggleButton b = new ToggleButton(t("range." + days));
             b.setUserData(days);
             b.setToggleGroup(quickRange);
             b.setOnAction(e -> {
@@ -185,6 +227,10 @@ public final class MainView {
         segmented.getChildren().get(0).getStyleClass().add("first");
         segmented.getChildren().get(2).getStyleClass().add("last");
 
+        for (DatePicker d : List.of(fromDate, toDate)) {
+            d.setConverter(new javafx.util.converter.LocalDateStringConverter(
+                    DateTimeFormatter.ISO_LOCAL_DATE, DateTimeFormatter.ISO_LOCAL_DATE)); // same in every language
+        }
         Label dash = new Label("–");
         HBox dates = new HBox(8, fromDate, dash, toDate);
         dates.setAlignment(Pos.CENTER_LEFT);
@@ -208,16 +254,16 @@ public final class MainView {
         Pane hintSlot = new Pane(formHint);
         hintSlot.setPrefSize(0, 16);
 
-        destination.setPromptText("np. KORD");
+        destination.setPromptText(t("destination.prompt"));
         destination.setPrefColumnCount(7);
         destination.setTextFormatter(icaoFormatter());
-        destination.setTooltip(new Tooltip("Opcjonalnie: tylko loty do tego lotniska (wystarczy początek kodu, np. KL). Działa od razu."));
+        destination.setTooltip(new Tooltip(t("destination.tooltip")));
 
         HBox bar = new HBox(
-                field("LOTNISKO WYLOTU", airport),
-                field("DESTYNACJA (OPCJA)", destination),
-                field("TYP SAMOLOTU", typeMenu),
-                field("OKRES (UTC)", period),
+                field(t("field.airport"), airport),
+                field(t("field.destination"), destination),
+                field(t("field.type"), typeMenu),
+                field(t("field.period"), period),
                 new VBox(6, hintSlot, actions));
         bar.getStyleClass().add("search-bar");
         bar.setAlignment(Pos.BOTTOM_LEFT);
@@ -226,15 +272,15 @@ public final class MainView {
     }
 
     private Node results() {
-        filter.setPromptText("Filtruj: callsign, destynacja, typ, rejestracja…");
+        filter.setPromptText(t("filter.prompt"));
         filter.getStyleClass().add("filter-field");
-        Label hidden = new Label("Pomijane są loty bez typu, bez destynacji lub spoza listy typów");
+        Label hidden = new Label(t("hidden.hint"));
         hidden.getStyleClass().add("hint");
-        airlineFilter.getItems().setAll(ALL_AIRLINES);
-        airlineFilter.setValue(ALL_AIRLINES);
+        airlineFilter.getItems().setAll(allAirlines);
+        airlineFilter.setValue(allAirlines);
         airlineFilter.setPrefWidth(260);
         airlineFilter.setVisibleRowCount(16);
-        airlineFilter.setTooltip(new Tooltip("Pokaż tylko jedną linię lotniczą. Lista linii pojawi się po wyszukaniu."));
+        airlineFilter.setTooltip(new Tooltip(t("airlines.tooltip")));
         airlineFilter.setDisable(true); // only "all airlines" until there are results
         HBox toolbar = new HBox(filter, airlineFilter, spacer(), hidden);
         toolbar.getStyleClass().add("results-toolbar");
@@ -249,13 +295,13 @@ public final class MainView {
 
     private void buildTable() {
         table.getColumns().addAll(List.of(
-                column("CALLSIGN", FlightRow::callsign, s -> s, 110, "strong", "mono", "c-callsign"),
-                column("LINIA", FlightRow::airline, s -> s, 200),
-                column("DESTYNACJA", FlightRow::destination, s -> s, 110, "mono"),
-                column("TYP", FlightRow::typeCodes, s -> s, 120, "mono", "c-type"),
-                column("WIDZIANY", FlightRow::count, n -> n + "×", 90, "strong"),
-                column("OSTATNIO", FlightRow::lastSeen, DAY::format, 110, "mono"),
-                column("REJESTRACJA", FlightRow::registration, s -> s, 120, "mono"),
+                column(t("col.callsign"), FlightRow::callsign, s -> s, 110, "strong", "mono", "c-callsign"),
+                column(t("col.airline"), FlightRow::airline, s -> s, 200),
+                column(t("col.destination"), FlightRow::destination, s -> s, 110, "mono"),
+                column(t("col.type"), FlightRow::typeCode, s -> s, 120, "mono", "c-type"),
+                column(t("col.seen"), FlightRow::count, n -> n + "×", 90, "strong"),
+                column(t("col.last"), FlightRow::lastSeen, DAY::format, 110, "mono"),
+                column(t("col.registration"), FlightRow::registration, s -> s, 120, "mono"),
                 simBriefColumn()));
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
 
@@ -266,7 +312,7 @@ public final class MainView {
         placeholder.setWrapText(true);
         table.setPlaceholder(placeholder);
 
-        MenuItem copy = new MenuItem("Kopiuj callsign");
+        MenuItem copy = new MenuItem(t("copy.callsign"));
         copy.setAccelerator(new KeyCodeCombination(KeyCode.C, KeyCombination.SHORTCUT_DOWN));
         copy.setOnAction(e -> copySelectedCallsign());
         table.setContextMenu(new ContextMenu(copy));
@@ -287,10 +333,10 @@ public final class MainView {
     }
 
     private Node statusBar() {
-        HBox bar = new HBox(status, spacer(), new Label("Źródło: OpenSky Network"), separator(), dbInfo, refreshDb);
+        HBox bar = new HBox(status, spacer(), new Label(t("status.source")), separator(), dbInfo, refreshDb);
         bar.getStyleClass().add("status-bar");
         bar.setAlignment(Pos.CENTER_LEFT);
-        refreshDb.setTooltip(new Tooltip("Pobierz najnowszą bazę samolotów OpenSky (~100 MB)"));
+        refreshDb.setTooltip(new Tooltip(t("db.refresh.tooltip")));
         refreshDb.setOnAction(e -> loadAircraft(true));
         return bar;
     }
@@ -345,15 +391,15 @@ public final class MainView {
         if (airport.getText().length() != 4) {
             problem = ""; // the disabled button says enough while the code is being typed
         } else if (from == null || to == null) {
-            problem = "Wybierz okres";
+            problem = t("form.period");
         } else if (from.isAfter(to)) {
-            problem = "Data „od” jest po dacie „do”";
+            problem = t("form.order");
         } else if (to.isAfter(LocalDate.now(ZoneOffset.UTC))) {
-            problem = "Okres nie może kończyć się w przyszłości";
+            problem = t("form.future");
         } else if (ChronoUnit.DAYS.between(from, to) + 1 > MAX_DAYS) {
-            problem = "Maksymalnie " + MAX_DAYS + " dni";
+            problem = t("form.maxDays", MAX_DAYS);
         } else if (!dbReady.get()) {
-            problem = "Czekam na bazę samolotów…";
+            problem = t("form.waitDb");
         }
         search.setDisable(problem != null || running.get());
         formHint.setText(running.get() || problem == null ? "" : problem);
@@ -385,7 +431,7 @@ public final class MainView {
             lastAirport = apt;
             lastQuery = apt + " · " + SHORT_DAY.format(from) + "–" + SHORT_DAY.format(toDay.atStartOfDay(ZoneOffset.UTC));
             regroup();
-            placeholder.setText("Brak lotów dla tych kryteriów");
+            placeholder.setText(t("placeholder.none"));
             setStatus(summary(), false);
             showCredits(source.get());
             finish();
@@ -401,16 +447,16 @@ public final class MainView {
             finish();
         });
         task.setOnCancelled(e -> {
-            setStatus("Anulowano", false);
+            setStatus(t("status.cancelled"), false);
             if (rows.isEmpty()) {
-                placeholder.setText("Wyszukiwanie anulowane");
+                placeholder.setText(t("placeholder.cancelled"));
             }
             finish();
         });
 
         placeholder.getStyleClass().remove("error");
-        placeholder.setText("Pobieranie odlotów z " + apt + "…");
-        setStatus("Pobieranie odlotów z OpenSky…", false);
+        placeholder.setText(t("placeholder.loading", apt));
+        setStatus(t("status.fetching"), false);
         start(task, "opensky-search");
     }
 
@@ -433,17 +479,16 @@ public final class MainView {
         String current = airlineFilter.getValue();
         TreeSet<String> names = rows.stream().map(FlightRow::airline).filter(Objects::nonNull)
                 .collect(Collectors.toCollection(TreeSet::new));
-        airlineFilter.getItems().setAll(ALL_AIRLINES);
+        airlineFilter.getItems().setAll(allAirlines);
         airlineFilter.getItems().addAll(names);
-        airlineFilter.setValue(current != null && names.contains(current) ? current : ALL_AIRLINES);
+        airlineFilter.setValue(current != null && names.contains(current) ? current : allAirlines);
         airlineFilter.setDisable(names.isEmpty());
     }
 
     private void buildTypeMenu() {
         typeMenu.setPrefWidth(220);
         typeMenu.getStyleClass().add("type-menu");
-        typeMenu.setTooltip(new Tooltip("Zaznacz jeden lub więcej typów. Nic nie zaznaczone = wszystkie z listy.\n"
-                + "Listę edytujesz w pliku " + AircraftTypeList.FILE));
+        typeMenu.setTooltip(new Tooltip(t("types.tooltip", AircraftTypeList.FILE)));
         loadTypeList();
     }
 
@@ -456,15 +501,15 @@ public final class MainView {
             AircraftTypeList.Loaded loaded = AircraftTypeList.load(AircraftTypeList.FILE);
             types = loaded.types();
             if (loaded.skipped() > 0) {
-                problem = "Lista typów: pominięto " + loaded.skipped() + " błędnych linii w " + AircraftTypeList.FILE;
+                problem = t("types.badLines", loaded.skipped(), AircraftTypeList.FILE);
             }
         } catch (Exception e) {
             types = List.of();
-            problem = "Nie można wczytać listy typów (" + e.getMessage() + ")";
+            problem = t("types.loadFailed", e.getMessage());
         }
         if (types.isEmpty()) { // an empty list would hide every flight
             types = AircraftTypeList.defaults();
-            problem = (problem == null ? "Lista typów jest pusta" : problem) + " — użyto domyślnej listy";
+            problem = t("types.defaultUsed", problem == null ? t("types.empty") : problem);
         }
         typeList = types;
         typeCodes = types.stream().map(AircraftTypeList.Type::code).collect(Collectors.toSet());
@@ -497,18 +542,18 @@ public final class MainView {
             item.setHideOnClick(false); // tick several types without reopening the menu
             typeMenu.getItems().add(item);
         }
-        Button clear = new Button("Wyczyść — wszystkie z listy");
+        Button clear = new Button(t("types.clear"));
         clear.getStyleClass().add("link-button");
         clear.setOnAction(e -> boxes.forEach(b -> b.setSelected(false)));
         CustomMenuItem clearItem = new CustomMenuItem(clear);
         clearItem.setHideOnClick(false);
-        MenuItem edit = new MenuItem("Edytuj listę…");
+        MenuItem edit = new MenuItem(t("types.edit"));
         edit.setOnAction(e -> openTypeFile());
-        MenuItem reload = new MenuItem("Wczytaj ponownie");
+        MenuItem reload = new MenuItem(t("types.reload"));
         reload.setOnAction(e -> {
             loadTypeList();
             if (!status.getStyleClass().contains("error")) {
-                setStatus("Wczytano listę typów: " + typeList.size(), false);
+                setStatus(t("types.reloaded", typeList.size()), false);
             }
         });
         typeMenu.getItems().addAll(new SeparatorMenuItem(), clearItem, new SeparatorMenuItem(), edit, reload);
@@ -519,36 +564,36 @@ public final class MainView {
         try {
             AircraftTypeList.ensureExists(AircraftTypeList.FILE);
             browser.showDocument(AircraftTypeList.FILE.toUri().toString()); // opens in the system text editor
-            setStatus("Po zapisaniu pliku wybierz „Wczytaj ponownie” na liście typów", false);
+            setStatus(t("types.afterEdit"), false);
         } catch (Exception e) {
-            setStatus("Nie można otworzyć listy typów: " + e.getMessage(), true);
+            setStatus(t("types.openFailed", e.getMessage()), true);
         }
     }
 
     private void updateTypeMenuText() {
-        typeMenu.setText(selectedTypes.isEmpty() ? "Wszystkie z listy" : String.join(", ", selectedTypes));
+        typeMenu.setText(selectedTypes.isEmpty() ? t("types.all") : String.join(", ", selectedTypes));
     }
 
     private void applyFilters() {
         String q = filter.getText().trim().toLowerCase(Locale.ROOT);
         String dest = destination.getText();
         String airline = airlineFilter.getValue();
-        boolean anyAirline = airline == null || ALL_AIRLINES.equals(airline);
+        boolean anyAirline = airline == null || allAirlines.equals(airline);
         filtered.setPredicate(r -> (dest.isEmpty() || (r.destination() != null && r.destination().startsWith(dest)))
                 && (anyAirline || airline.equals(r.airline()))
                 && (q.isEmpty() || Stream.of(
-                        r.callsign(), r.airline(), r.destination(), r.typeCodes(), r.registration())
+                        r.callsign(), r.airline(), r.destination(), r.typeCode(), r.registration())
                 .anyMatch(v -> v != null && v.toLowerCase(Locale.ROOT).contains(q))));
     }
 
     private void updateKpis() {
         boolean any = !flights.isEmpty();
-        kpiRoutes.setText(any ? NUM.format(filtered.size()) : "—");
-        kpiFlights.setText(any ? NUM.format(filtered.stream().mapToInt(FlightRow::count).sum()) : "—");
-        kpiAirlines.setText(any ? NUM.format(filtered.stream().map(FlightRow::airline).filter(Objects::nonNull)
+        kpiRoutes.setText(any ? I18n.number(filtered.size()) : "—");
+        kpiFlights.setText(any ? I18n.number(filtered.stream().mapToInt(FlightRow::count).sum()) : "—");
+        kpiAirlines.setText(any ? I18n.number(filtered.stream().map(FlightRow::airline).filter(Objects::nonNull)
                 .distinct().count()) : "—");
         long hidden = flights.stream().filter(f -> !listable(f)).count();
-        kpiFlightsNote.setText(any ? "pominięto " + NUM.format(hidden) + " (bez typu/destynacji, spoza listy)" : " ");
+        kpiFlightsNote.setText(any ? t("kpi.flights.skipped", I18n.number(hidden)) : " ");
     }
 
     /** Shown at all: known type from the list file and a known destination. */
@@ -562,8 +607,8 @@ public final class MainView {
         long offList = flights.stream()
                 .filter(f -> f.typeCode() != null && f.destination() != null && !typeCodes.contains(f.typeCode()))
                 .count();
-        return lastQuery + " — pobrano " + NUM.format(flights.size()) + " lotów; pominięte: bez typu "
-                + NUM.format(noType) + ", bez destynacji " + NUM.format(noDest) + ", spoza listy " + NUM.format(offList);
+        return t("status.summary", lastQuery, I18n.number(flights.size()), I18n.number(noType),
+                I18n.number(noDest), I18n.number(offList));
     }
 
     private void copySelectedCallsign() {
@@ -574,7 +619,7 @@ public final class MainView {
         ClipboardContent content = new ClipboardContent();
         content.putString(row.callsign());
         Clipboard.getSystemClipboard().setContent(content);
-        setStatus("Skopiowano " + row.callsign() + " do schowka", false);
+        setStatus(t("copied", row.callsign()), false);
     }
 
     private void loadAircraft(boolean download) {
@@ -583,10 +628,10 @@ public final class MainView {
             @Override
             protected AircraftDatabase call() throws Exception {
                 if (download || !Files.exists(AircraftDatabase.FILE)) {
-                    updateMessage("Pobieranie bazy samolotów (~100 MB)…");
+                    updateMessage(t("db.downloading"));
                     AircraftDatabase.download(AircraftDatabase.FILE);
                 }
-                updateMessage("Wczytywanie bazy samolotów…");
+                updateMessage(t("db.loading"));
                 return AircraftDatabase.load(AircraftDatabase.FILE);
             }
         };
@@ -594,7 +639,7 @@ public final class MainView {
         task.setOnSucceeded(e -> {
             aircraft = task.getValue();
             dbInfo.textProperty().unbind();
-            dbInfo.setText("Baza samolotów: " + NUM.format(aircraft.size()));
+            dbInfo.setText(t("db.size", I18n.number(aircraft.size())));
             dbReady.set(true);
             finish();
         });
@@ -603,8 +648,8 @@ public final class MainView {
                 aircraft = AircraftDatabase.empty(); // still usable, just without types
             }
             dbInfo.textProperty().unbind();
-            dbInfo.setText("Baza samolotów niedostępna");
-            setStatus("Baza samolotów: " + task.getException().getMessage(), true);
+            dbInfo.setText(t("db.unavailable"));
+            setStatus(t("db.error", task.getException().getMessage()), true);
             dbReady.set(true);
             finish();
         });
@@ -613,9 +658,8 @@ public final class MainView {
                 aircraft = AircraftDatabase.empty();
             }
             dbInfo.textProperty().unbind();
-            dbInfo.setText(aircraft.size() > 0 ? "Baza samolotów: " + NUM.format(aircraft.size())
-                    : "Baza samolotów niedostępna");
-            setStatus("Przerwano pobieranie bazy samolotów", false);
+            dbInfo.setText(aircraft.size() > 0 ? t("db.size", I18n.number(aircraft.size())) : t("db.unavailable"));
+            setStatus(t("db.stopped"), false);
             dbReady.set(true);
             finish();
         });
@@ -672,8 +716,8 @@ public final class MainView {
         boolean today = local.toLocalDate().equals(LocalDate.now());
         String when = today ? DateTimeFormatter.ofPattern("HH:mm").format(local)
                 : DateTimeFormatter.ofPattern("d.MM HH:mm").format(local);
-        kpiCredits.setText(NUM.format(c));
-        kpiCreditsNote.setText("z " + NUM.format(DAILY_CREDITS) + " dziennie · stan z " + when);
+        kpiCredits.setText(I18n.number(c));
+        kpiCreditsNote.setText(t("kpi.credits.note", I18n.number(DAILY_CREDITS), when));
         kpiCreditsBar.setProgress(Math.min(1, c / (double) DAILY_CREDITS));
         kpiCreditsBar.getStyleClass().remove("low");
         if (c < 500) {
@@ -691,17 +735,22 @@ public final class MainView {
 
     private void openSettings() {
         Window owner = root.getScene().getWindow();
+        String language = I18n.code();
         boolean saved = SettingsDialog.show(owner, browser);
+        if (!language.equals(I18n.code())) { // rebuild the window in the new language, keeping the results
+            root.getScene().setRoot(new MainView(browser, this).root()); // the new view re-reads the type list
+            return;
+        }
         loadTypeList(); // the list file may have been edited from the settings
         if (saved) {
-            setStatus("Zapisano ustawienia", false);
+            setStatus(t("settings.saved"), false);
         }
     }
 
     // ---------------------------------------------------------------- helpers
 
     private TableColumn<FlightRow, FlightRow> simBriefColumn() {
-        TableColumn<FlightRow, FlightRow> col = new TableColumn<>("PLAN");
+        TableColumn<FlightRow, FlightRow> col = new TableColumn<>(t("col.plan"));
         col.setSortable(false);
         col.setPrefWidth(120);
         col.setCellValueFactory(cd -> new ReadOnlyObjectWrapper<>(cd.getValue()));
@@ -710,7 +759,7 @@ public final class MainView {
 
             {
                 open.getStyleClass().add("simbrief");
-                open.setTooltip(new Tooltip("Otwórz planowanie lotu w SimBrief z danymi tego rejsu"));
+                open.setTooltip(new Tooltip(t("simbrief.tooltip")));
                 open.setOnAction(e -> openSimBrief(getItem()));
             }
 
@@ -724,14 +773,11 @@ public final class MainView {
     }
 
     private void openSimBrief(FlightRow row) {
-        if (row == null || lastAirport == null || row.typeCodes() == null) {
+        if (row == null || lastAirport == null || row.typeCode() == null) {
             return;
         }
-        List<String> rowTypes = List.of(row.typeCodes().split(", "));
-        // the ticked type if the route flew it, else the route's most frequent type
-        String type = rowTypes.stream().filter(selectedTypes::contains).findFirst().orElse(rowTypes.get(0));
-        browser.showDocument(SimBrief.url(lastAirport, row, type));
-        setStatus("Otwieram SimBrief: " + row.callsign() + " " + lastAirport + " → " + row.destination(), false);
+        browser.showDocument(SimBrief.url(lastAirport, row, row.typeCode()));
+        setStatus(t("simbrief.opening", row.callsign(), lastAirport, row.destination()), false);
     }
 
     private static <T> TableColumn<FlightRow, T> column(String title, Function<FlightRow, T> value,
@@ -764,10 +810,10 @@ public final class MainView {
     private Node kpis() {
         kpiCreditsBar.setMaxWidth(Double.MAX_VALUE);
         HBox box = new HBox(
-                kpi("kpi-purple", "KREDYTY OPENSKY", kpiCredits, new VBox(6, kpiCreditsBar, kpiCreditsNote)),
-                kpi("kpi-blue", "REJSY", kpiRoutes, new Label("callsign + destynacja")),
-                kpi("kpi-green", "LOTY", kpiFlights, kpiFlightsNote),
-                kpi("kpi-violet", "LINIE LOTNICZE", kpiAirlines, new Label("rozpoznane po callsignie")));
+                kpi("kpi-purple", t("kpi.credits"), kpiCredits, new VBox(6, kpiCreditsBar, kpiCreditsNote)),
+                kpi("kpi-blue", t("kpi.routes"), kpiRoutes, new Label(t("kpi.routes.note"))),
+                kpi("kpi-green", t("kpi.flights"), kpiFlights, kpiFlightsNote),
+                kpi("kpi-violet", t("kpi.airlines"), kpiAirlines, new Label(t("kpi.airlines.note"))));
         box.getStyleClass().add("kpi-strip");
         box.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
         return box;

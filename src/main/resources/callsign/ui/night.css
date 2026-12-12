@@ -1,0 +1,59 @@
+/* Night theme: loaded after app.css, overrides the palette and the few hard-coded light colours.
+   Popups (menus, drop-down lists, calendar) get literal colours: looked-up .root colours do not
+   always reach popup windows. */
+.root {
+    -c-bg: #0f1420;
+    -c-surface: #171d2b;
+    -c-border: #2a3344;
+    -c-border-soft: #212938;
+    -c-text: #e6e9ef;
+    -c-muted: #9aa4b2;
+    -c-purple: #c084fc;
+    -c-violet: #a78bfa;
+    -c-green: #34d399;
+    -c-blue: #60a5fa;
+    -c-accent-dark: #c4b5fd;
+    -c-accent-soft: #2a2347;
+    -c-danger: #f87171;
+    /* modena's own colours, for everything app.css does not style */
+    -fx-base: #232b3a;
+    -fx-background: #0f1420;
+    -fx-control-inner-background: #171d2b;
+}
+
+.header { -fx-background-color: linear-gradient(to right, #2e1065, #4c1d95 45%, #1e3a8a); }
+
+.text-field { -fx-prompt-text-fill: #6b7585; }
+.button:hover { -fx-background-color: #3a4456, #1f2737; }
+.button:pressed { -fx-background-color: #4a5568, #262f40; }
+.button.primary { -fx-background-color: #7c3aed; }
+.button.primary:hover { -fx-background-color: #6d28d9; }
+.button.primary:pressed { -fx-background-color: #5b21b6; }
+.button.simbrief { -fx-background-color: #2563eb; }
+.button.simbrief:hover { -fx-background-color: #1d4ed8; }
+.segmented .toggle-button:hover { -fx-background-color: -c-border, #1f2737; }
+
+.table-view .column-header-background { -fx-background-color: #1c2333; }
+.table-row-cell:hover { -fx-background-color: -c-border-soft, #1f2740; }
+.table-cell.missing, .table-row-cell:selected .table-cell.missing { -fx-text-fill: #5d6878; }
+
+.scroll-bar { -fx-background-color: #141a26; }
+.scroll-bar > .thumb { -fx-background-color: #3f4a5c; }
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow { -fx-background-color: #6b7585; }
+.table-view .corner { -fx-background-color: #141a26; }
+
+/* popups */
+.context-menu { -fx-background-color: #2a3344, #171d2b; }
+.menu-item .label, .custom-menu-item .label { -fx-text-fill: #e6e9ef; }
+.menu-item:focused, .custom-menu-item:focused { -fx-background-color: #2a2347; }
+.type-check { -fx-text-fill: #e6e9ef; }
+.type-check > .box { -fx-background-color: #3a4456, #171d2b; }
+.type-check:selected > .box { -fx-background-color: #a78bfa; }
+.button.link-button { -fx-text-fill: #a78bfa; }
+.combo-box-popup .list-view { -fx-background-color: #2a3344, #171d2b; }
+.combo-box-popup .list-view .list-cell { -fx-background-color: #171d2b; -fx-text-fill: #e6e9ef; }
+.combo-box-popup .list-view .list-cell:filled:hover,
+.combo-box-popup .list-view .list-cell:filled:selected { -fx-background-color: #2a2347; -fx-text-fill: #e6e9ef; }
+.date-picker-popup { -fx-background-color: #2a3344, #171d2b; }
+.tooltip { -fx-background-color: #2a3344; -fx-text-fill: #e6e9ef; }

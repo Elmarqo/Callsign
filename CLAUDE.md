@@ -29,7 +29,7 @@ Wynik służy do planowania realistycznych lotów w symulatorze (callsign do fli
 | Ostatnio | `2026-12-11` | data ostatniego lotu |
 | Rejestracja | `N400AN` | opcjonalnie, ostatnia widziana |
 
-Grupowanie: ten sam callsign + ta sama destynacja = jeden wiersz.
+Grupowanie: ten sam callsign + ta sama destynacja + ten sam typ = jeden wiersz (decyzja użytkownika 2026-12-12: jeden typ = jeden wiersz, ten sam callsign może wystąpić w kilku wierszach, np. A320 i A20N).
 Loty bez destynacji (`estArrivalAirport` = null) **nie są wyświetlane** (decyzja użytkownika 2026-12-12), tak jak loty bez rozpoznanego typu; ich liczba jest w KPI i pasku statusu.
 Sortowanie domyślne: po liczbie wystąpień malejąco.
 
@@ -149,7 +149,9 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 - Zapytania w tle (`Task`/`Service`), UI nigdy nie zamarza; przycisk Anuluj.
 - Kopiowanie callsignu do schowka (dwuklik lub menu kontekstowe).
 - Eksport wyniku do CSV.
-- Język UI: polski. Kod, nazwy klas i komentarze: angielski.
+- Języki UI (decyzja użytkownika 2026-12-12): CS, DE, EN (domyślny), ES, FR, IT, PL — wybór w Ustawieniach → „Wygląd”, lista alfabetycznie, zapis `ui.language` w `config.properties`; zmiana przebudowuje okno po zamknięciu ustawień, wyniki zostają. Teksty w `src/main/resources/callsign/i18n/messages*.properties` (plik bazowy = angielski), `config/I18n`. Tłumaczenia FR/IT/CS/DE do przejrzenia przez znającego język. Daty zawsze `yyyy-MM-dd`.
+- Motyw dzień/noc: Ustawienia → „Wygląd”, `ui.theme` (`day`/`night`), `night.css` nakładany na `app.css`.
+- Kod, nazwy klas i komentarze: angielski.
 
 ## Zasady pracy
 

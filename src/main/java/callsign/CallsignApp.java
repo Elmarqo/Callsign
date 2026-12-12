@@ -1,6 +1,9 @@
 package callsign;
 
+import callsign.config.Config;
+import callsign.config.I18n;
 import callsign.ui.MainView;
+import callsign.ui.Theme;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -17,11 +20,17 @@ public class CallsignApp extends Application {
 
     @Override
     public void start(Stage stage) {
+        I18n.useSaved();
         MainView view = new MainView(getHostServices());
         Scene scene = new Scene(view.root(), 1200, 760);
         scene.getStylesheets().addAll(
                 CallsignApp.class.getResource("/callsign/ui/app.css").toExternalForm(),
                 monoStylesheet());
+        try {
+            Theme.apply(scene.getStylesheets(), Theme.isNight(Config.load()));
+        } catch (Exception e) {
+            // unreadable settings: stay with the day theme
+        }
         stage.setTitle("Callsign");
         // window and taskbar icon; the system picks the best-fitting size
         for (int size : new int[] {16, 24, 32, 48, 64, 128, 256}) {

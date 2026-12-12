@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 class SimBriefTest {
     private static FlightRow row(String callsign, String reg) {
-        return new FlightRow(callsign, "x", "KORD", "A21N, A321", 3, Instant.EPOCH, reg);
+        return new FlightRow(callsign, "x", "KORD", "A21N", 3, Instant.EPOCH, reg);
     }
 
     @Test

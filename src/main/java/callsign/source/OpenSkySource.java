@@ -1,6 +1,7 @@
 package callsign.source;
 
 import callsign.config.Config;
+import callsign.config.I18n;
 import callsign.data.AircraftDatabase;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -43,8 +44,7 @@ public final class OpenSkySource implements FlightDataSource {
         String id = config.get("opensky.clientId", "OPENSKY_CLIENT_ID").orElse(null);
         String secret = config.get("opensky.clientSecret", "OPENSKY_CLIENT_SECRET").orElse(null);
         if (id == null || secret == null) {
-            throw new FlightDataException("Brak kluczy OpenSky: ustaw opensky.clientId i opensky.clientSecret"
-                    + " w ~/.callsign/config.properties albo OPENSKY_CLIENT_ID i OPENSKY_CLIENT_SECRET.");
+            throw new FlightDataException(I18n.t("err.noKeys"));
         }
         return new OpenSkySource(id, secret, aircraft);
     }
@@ -92,8 +92,8 @@ public final class OpenSkySource implements FlightDataSource {
         return switch (resp.statusCode()) {
             case 200 -> parseDepartures(resp.body(), aircraft);
             case 404 -> List.of(); // no flights in the window
-            case 429 -> throw new FlightDataException("Wyczerpane kredyty OpenSky. Spróbuj ponownie za "
-                    + resp.headers().firstValue("X-Rate-Limit-Retry-After-Seconds").orElse("?") + " s.");
+            case 429 -> throw new FlightDataException(I18n.t("err.credits",
+                    resp.headers().firstValue("X-Rate-Limit-Retry-After-Seconds").orElse("?")));
             default -> throw new FlightDataException("OpenSky: HTTP " + resp.statusCode() + " " + resp.body());
         };
     }
@@ -118,13 +118,12 @@ public final class OpenSkySource implements FlightDataSource {
                 .POST(HttpRequest.BodyPublishers.ofString(form)).build();
         HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
         if (resp.statusCode() != 200) {
-            throw new FlightDataException("Logowanie do OpenSky nieudane (HTTP " + resp.statusCode()
-                    + "). Sprawdź client ID i secret.");
+            throw new FlightDataException(I18n.t("err.login", resp.statusCode()));
         }
         JsonNode body = JSON.readTree(resp.body());
         token = body.path("access_token").asText(null);
         if (token == null) {
-            throw new FlightDataException("OpenSky nie zwrócił tokenu.");
+            throw new FlightDataException(I18n.t("err.noToken"));
         }
         tokenExpiry = Instant.now().plusSeconds(body.path("expires_in").asLong(1800));
         return token;

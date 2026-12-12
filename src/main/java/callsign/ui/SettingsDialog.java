@@ -1,40 +1,49 @@
 package callsign.ui;
 
+import static callsign.config.I18n.t;
+
 import callsign.config.Config;
+import callsign.config.I18n;
 import callsign.data.AircraftTypeList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import javafx.application.HostServices;
+import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
+import javafx.util.StringConverter;
 
 /**
- * Settings: OpenSky API keys, stored in ~/.callsign/config.properties (never in the repository), and
- * quick access to the editable aircraft type list.
+ * Settings: appearance (theme, language), OpenSky API keys stored in ~/.callsign/config.properties (never in
+ * the repository), and quick access to the editable aircraft type list.
  */
 final class SettingsDialog {
     private SettingsDialog() {
     }
 
-    /** Returns true when new settings were saved. */
+    /** Returns true when new keys were saved. Theme and language are saved as soon as they are picked. */
     static boolean show(Window owner, HostServices browser) {
         Config config;
         try {
             config = Config.load();
         } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, "Nie można odczytać ustawień: " + e.getMessage()).showAndWait();
+            new Alert(Alert.AlertType.ERROR, t("settings.readFailed", e.getMessage())).showAndWait();
             return false;
         }
         boolean hasSecret = config.get("opensky.clientSecret", "OPENSKY_CLIENT_SECRET").isPresent();
@@ -42,7 +51,7 @@ final class SettingsDialog {
         TextField clientId = new TextField(config.get("opensky.clientId", "OPENSKY_CLIENT_ID").orElse(""));
         clientId.setPrefColumnCount(28);
         PasswordField secret = new PasswordField();
-        secret.setPromptText(hasSecret ? "zapisany — zostaw puste, aby nie zmieniać" : "wklej client secret");
+        secret.setPromptText(hasSecret ? t("keys.secretSaved") : t("keys.secretPrompt"));
 
         GridPane grid = new GridPane();
         grid.setHgap(12);
@@ -50,40 +59,85 @@ final class SettingsDialog {
         grid.addRow(0, new Label("Client ID"), clientId);
         grid.addRow(1, new Label("Client secret"), secret);
 
-        Label info = new Label("Klucze tworzysz na opensky-network.org → Account → API Client.\n"
-                + "Zapisywane lokalnie w " + Config.DIR.resolve("config.properties") + ".\n"
-                + "Zmienne środowiskowe OPENSKY_CLIENT_ID / OPENSKY_CLIENT_SECRET mają pierwszeństwo.");
+        Label info = new Label(t("keys.info", Config.SETTINGS));
         info.getStyleClass().add("hint");
         info.setWrapText(true);
 
-        Label typesTitle = new Label("Lista typów samolotów");
+        Label typesTitle = new Label(t("types.title"));
         typesTitle.getStyleClass().add("section-title");
         TextField typesPath = new TextField(AircraftTypeList.FILE.toString());
         typesPath.setEditable(false);
         typesPath.setPrefColumnCount(34);
-        Button editTypes = new Button("Edytuj plik");
+        Button editTypes = new Button(t("types.editFile"));
         editTypes.getStyleClass().add("primary");
-        Button openFolder = new Button("Otwórz folder");
-        Label typesInfo = new Label("Jedna linia = jeden typ: kod ICAO i opcjonalnie nazwa, np. „A21N  Airbus A321neo”.\n"
-                + "Pokazywane są tylko typy z tej listy. Zmiany zostaną wczytane po zamknięciu tego okna.");
+        Button openFolder = new Button(t("types.openFolder"));
+        Label typesInfo = new Label(t("types.info"));
         typesInfo.getStyleClass().add("hint");
         typesInfo.setWrapText(true);
         editTypes.setOnAction(e -> openTypes(browser, AircraftTypeList.FILE.toUri().toString(), typesInfo));
         openFolder.setOnAction(e -> openTypes(browser, AircraftTypeList.FILE.getParent().toUri().toString(), typesInfo));
         VBox typesSection = new VBox(10, typesTitle, typesPath, new HBox(10, editTypes, openFolder), typesInfo);
 
-        Label keysTitle = new Label("Dostęp do OpenSky Network");
+        Label lookTitle = new Label(t("look.title"));
+        lookTitle.getStyleClass().add("section-title");
+        ToggleGroup theme = new ToggleGroup();
+        RadioButton day = new RadioButton(t("look.day"));
+        RadioButton night = new RadioButton(t("look.night"));
+        day.setToggleGroup(theme);
+        night.setToggleGroup(theme);
+        (Theme.isNight(config) ? night : day).setSelected(true);
+        ComboBox<String> language = new ComboBox<>();
+        language.getItems().setAll(I18n.LANGUAGES);
+        language.setValue(I18n.code());
+        language.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(String code) {
+                return code == null ? "" : I18n.label(code);
+            }
+
+            @Override
+            public String fromString(String s) {
+                return s;
+            }
+        });
+        Label languageNote = new Label(t("look.languageNote"));
+        languageNote.getStyleClass().add("hint");
+        languageNote.setVisible(false);
+        HBox languageBox = new HBox(10, new Label(t("look.language")), language);
+        languageBox.setAlignment(Pos.CENTER_LEFT);
+        HBox lookRow = new HBox(24, day, night, new Separator(Orientation.VERTICAL), languageBox);
+        lookRow.setAlignment(Pos.CENTER_LEFT);
+        VBox lookSection = new VBox(10, lookTitle, lookRow, languageNote);
+
+        Label keysTitle = new Label(t("keys.title"));
         keysTitle.getStyleClass().add("section-title");
         VBox keysSection = new VBox(10, keysTitle, grid, info);
 
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.initOwner(owner);
-        dialog.setTitle("Ustawienia");
+        dialog.setTitle(t("settings"));
         dialog.setHeaderText(null);
-        ButtonType save = new ButtonType("Zapisz", ButtonBar.ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(save, new ButtonType("Anuluj", ButtonBar.ButtonData.CANCEL_CLOSE));
-        dialog.getDialogPane().setContent(new VBox(18, keysSection, new Separator(), typesSection));
+        ButtonType save = new ButtonType(t("save"), ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(save, new ButtonType(t("cancel"), ButtonBar.ButtonData.CANCEL_CLOSE));
+        dialog.getDialogPane().setContent(
+                new VBox(18, lookSection, new Separator(), keysSection, new Separator(), typesSection));
         dialog.getDialogPane().getStylesheets().addAll(owner.getScene().getStylesheets());
+        // applied and saved at once: no need to press Save, which is about the keys
+        theme.selectedToggleProperty().addListener((o, was, now) -> {
+            if (now == null) {
+                was.setSelected(true); // a radio group must keep one choice
+                return;
+            }
+            boolean isNight = now == night;
+            Theme.apply(owner.getScene().getStylesheets(), isNight);
+            Theme.apply(dialog.getDialogPane().getStylesheets(), isNight);
+            saveLook(Theme.KEY, Theme.value(isNight));
+        });
+        language.valueProperty().addListener((o, was, now) -> {
+            I18n.use(now); // the main window is rebuilt in the new language when this dialog closes
+            languageNote.setVisible(true);
+            saveLook(I18n.KEY, now);
+        });
         dialog.getDialogPane().lookupButton(save).getStyleClass().add("primary");
         dialog.getDialogPane().lookupButton(save).disableProperty().bind(clientId.textProperty().isEmpty()
                 .or(secret.textProperty().isEmpty().and(javafx.beans.binding.Bindings.createBooleanBinding(() -> !hasSecret))));
@@ -101,8 +155,16 @@ final class SettingsDialog {
             Config.save(values);
             return true;
         } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, "Nie można zapisać ustawień: " + e.getMessage()).showAndWait();
+            new Alert(Alert.AlertType.ERROR, t("settings.saveFailed", e.getMessage())).showAndWait();
             return false;
+        }
+    }
+
+    private static void saveLook(String key, String value) {
+        try {
+            Config.save(Map.of(key, value));
+        } catch (Exception e) {
+            new Alert(Alert.AlertType.ERROR, t("look.saveFailed", e.getMessage())).showAndWait();
         }
     }
 
@@ -111,7 +173,7 @@ final class SettingsDialog {
             AircraftTypeList.ensureExists(AircraftTypeList.FILE);
             browser.showDocument(uri);
         } catch (Exception e) {
-            feedback.setText("Nie można otworzyć listy typów: " + e.getMessage());
+            feedback.setText(t("types.openFailed", e.getMessage()));
         }
     }
 }

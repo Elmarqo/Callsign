@@ -1,6 +1,8 @@
 target/
 .callsign/
 *.properties
+# UI translations are not secrets
+!src/main/resources/callsign/i18n/*.properties
 cache/
 .vscode/
 .idea/
