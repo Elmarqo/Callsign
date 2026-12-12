@@ -1,0 +1,171 @@
+# CLAUDE.md — FlightFinder
+
+> Nazwa robocza „FlightFinder” — do zmiany. Ten plik opisuje cel projektu, decyzje i zasady pracy. Czytaj go na początku każdej sesji.
+
+## Cel
+
+Desktopowa aplikacja dla pilota wirtualnego (VATSIM, MSFS), która szybko odpowiada na pytanie:
+**„Jakie realne loty wylatują z lotniska X samolotem typu Y — dokąd i pod jakim numerem/callsignem?”**
+
+Wynik służy do planowania realistycznych lotów w symulatorze (callsign do flight planu, trasa, typ samolotu).
+
+### Scenariusz użycia
+
+1. Użytkownik wpisuje **ICAO lotniska wylotowego** (np. `KPHX`).
+2. Wybiera / wpisuje **typ samolotu** (np. `A321`, `A320 family`, `A350`, `A220`).
+3. Wybiera **okres** (domyślnie ostatnie 7 dni; max 7 dni na jedno zapytanie).
+4. Dostaje tabelę zgrupowanych rejsów.
+
+### Kolumny wyniku
+
+| Kolumna | Przykład | Uwagi |
+|---|---|---|
+| Callsign | `AAL1234` | z danych; to wpisuje się w flight plan VATSIM |
+| Nr lotu | `AA1234` | wyliczany z callsignu (ICAO linii → IATA) |
+| Linia | American Airlines | z prefiksu callsignu |
+| Destynacja | `KORD` (+ nazwa, jeśli dostępna) | szacowana przez źródło danych; może być pusta |
+| Typ dokładny | `A21N` | kod ICAO typu |
+| Widziany | `7×` | ile razy ten rejs w wybranym okresie |
+| Ostatnio | `2026-12-11` | data ostatniego lotu |
+| Rejestracja | `N400AN` | opcjonalnie, ostatnia widziana |
+
+Grupowanie: ten sam callsign + ta sama destynacja = jeden wiersz.
+Sortowanie domyślne: po liczbie wystąpień malejąco.
+
+## Stack i środowisko
+
+- **Java 21** (Temurin 21 na Macu M1 / arm64, Red Hat OpenJDK 21 na Windows). Nie podnosić wersji JDK.
+- **Maven**, **JavaFX 21** (`org.openjfx`, `javafx-maven-plugin`) — musi działać na macOS arm64 i Windows x64.
+- **VS Code** na dwóch komputerach, synchronizacja przez **GitHub**.
+- HTTP: `java.net.http.HttpClient` (bez dodatkowych bibliotek HTTP).
+- JSON: Jackson (`jackson-databind`).
+- CSV (baza samolotów): Apache Commons CSV albo ręczny parser — bez ciężkich zależności.
+- Testy: JUnit 5.
+
+Uruchamianie: `mvn javafx:run`. Build musi przechodzić `mvn clean verify` na obu systemach.
+
+## Architektura
+
+```
+ui/            JavaFX: formularz (lotnisko, typ, okres), tabela wyników, pasek statusu
+core/          logika: filtr typów, grupowanie, mapowanie callsign → nr lotu
+source/        interfejs FlightDataSource + implementacje
+  OpenSkySource      (domyślne, darmowe)
+  Fr24Source         (opcjonalne, płatne — dopiero później)
+data/          AircraftDatabase (icao24 → typ, rejestracja), AirlineDirectory (ICAO ↔ IATA, nazwa)
+cache/         lokalny cache odpowiedzi API i bazy samolotów
+config/        ładowanie ustawień i sekretów
+```
+
+**Kluczowa zasada:** źródło danych jest wymienne. Cała aplikacja zna tylko `FlightDataSource`:
+
+```java
+public interface FlightDataSource {
+    List<FlightRecord> departures(String airportIcao, Instant from, Instant to, TypeFilter types);
+    String name();
+}
+```
+
+`FlightRecord` jest wspólnym modelem (callsign, icao24, typ, rejestracja, origin, destination, czas odlotu). Każde źródło mapuje swoje dane do tego modelu.
+
+## Źródło 1: OpenSky Network (domyślne, darmowe)
+
+- Użytek niekomercyjny, darmowe konto. Zalogowany użytkownik ma **4000 kredytów API dziennie**.
+- **Autoryzacja: OAuth2 client credentials** (client ID + secret wygenerowane na koncie OpenSky):
+  `POST https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token`
+  z `grant_type=client_credentials`, `client_id`, `client_secret` → `access_token`, potem nagłówek `Authorization: Bearer <token>`. Token cache'ować do wygaśnięcia.
+- **Odloty:** `GET https://opensky-network.org/api/flights/departure?airport=KPHX&begin=<unix>&end=<unix>`
+  - okno `end - begin` maks. **7 dni**,
+  - pola odpowiedzi m.in.: `icao24`, `callsign` (z białymi znakami — trimować), `firstSeen`, `lastSeen`, `estDepartureAirport`, `estArrivalAirport` (może być `null`),
+  - 404 = brak lotów w oknie (to nie błąd),
+  - 429 = wyczerpane kredyty → pokazać komunikat z nagłówka `X-Rate-Limit-Retry-After-Seconds`.
+- **Typu samolotu NIE ma w odpowiedzi.** Dopasowanie po `icao24` z publicznej bazy samolotów OpenSky (CSV, pobierana raz i trzymana lokalnie, odświeżana ręcznie z UI). Brak wpisu → typ „nieznany” (pokazywać, nie ukrywać — przełącznik „pokaż nieznane typy”).
+
+### Do zweryfikowania przy implementacji (nie zgadywać)
+
+- Aktualny URL i format pliku bazy samolotów OpenSky (nazwy kolumn: `icao24`, `typecode`, `registration`, `operatoricao` itd.).
+- Czy dane `flights/departure` są dostępne na bieżąco, czy dopiero po nocnym przetwarzaniu (wtedy domyślne okno kończy się wczoraj).
+- Aktualny koszt kredytowy endpointu `flights/departure`.
+
+Sprawdź w oficjalnej dokumentacji: https://openskynetwork.github.io/opensky-api/rest.html
+
+## Źródło 2: Flightradar24 API (opcjonalne, później)
+
+- Płatne osobno (plan Explorer ~9 USD/mies., 30 000 kredytów). Abonament Silver/Gold **nie** daje dostępu do API.
+- Nie implementować, dopóki użytkownik nie zdecyduje. Ale interfejs musi to umożliwiać.
+- Przewidywany endpoint: `GET https://fr24api.flightradar24.com/api/flight-summary/light?airports=outbound:KPHX&aircraft=A321,A21N&flight_datetime_from=...&flight_datetime_to=...`, nagłówek `Authorization: Bearer <token>` (sprawdzić, czy wymagany jest też `Accept-Version`).
+- Zwraca od razu typ, operatora, lotnisko docelowe → nie potrzebuje bazy samolotów.
+- Jest darmowy sandbox do testów kodu.
+- **Nigdy nie scrapować strony flightradar24.com** (łamie regulamin).
+
+## Filtr typów (TypeFilter)
+
+Użytkownik wpisuje nazwę „ludzką”, aplikacja rozwija ją do kodów ICAO. Mapowanie trzymać w pliku zasobów (`src/main/resources/type-families.json`), nie w kodzie.
+
+| Wpis | Kody ICAO |
+|---|---|
+| A220 | BCS1, BCS3 |
+| A319 | A319, A19N |
+| A320 | A320, A20N |
+| A321 | A321, A21N |
+| A320 family | A318, A319, A19N, A320, A20N, A321, A21N |
+| A330 | A332, A333, A338, A339 |
+| A340 | A342, A343, A345, A346 |
+| A350 | A359, A35K |
+| A380 | A388 |
+| Airbus (wszystkie) | suma powyższych |
+
+Uwaga: **A220 ma kody BCS1/BCS3, nie „A2xx”** — łatwo to przeoczyć.
+Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo te same rodziny dla Boeinga/Embraera.
+
+## Callsign → numer lotu
+
+- Prefiks 3 litery = ICAO linii (`AAL` → `AA`, nazwa „American Airlines”).
+- Słownik ICAO ↔ IATA ↔ nazwa w zasobach (`airlines.csv`). Źródło startowe np. OpenFlights `airlines.dat` — bywa nieaktualne, więc plik ma być łatwy do ręcznej poprawy.
+- Gdy nie da się zmapować (prywatne, wojsko, callsign ≠ numer lotu u niektórych linii) → kolumna „Nr lotu” pusta, callsign zostaje.
+
+## Konfiguracja i sekrety
+
+- Sekrety **nigdy w repo**. Plik ustawień w katalogu użytkownika: `~/.flightfinder/config.properties` (`opensky.clientId`, `opensky.clientSecret`, później `fr24.token`).
+- Alternatywnie zmienne środowiskowe (`OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET`, `FR24_API_TOKEN`) — mają pierwszeństwo.
+- `.gitignore`: `target/`, `.flightfinder/`, `*.properties` z sekretami, cache.
+- Okno ustawień w UI do wpisania kluczy.
+
+## Cache
+
+- Katalog `~/.flightfinder/cache/`.
+- Odpowiedzi API cache'owane po kluczu (źródło, lotnisko, początek okna, koniec okna). Loty z przeszłości się nie zmieniają → cache bez wygasania dla zakończonych dni.
+- Baza samolotów i słownik linii trzymane lokalnie, odświeżane ręcznie.
+- Cel: nie marnować kredytów na powtórne zapytania.
+
+## UI (JavaFX)
+
+- Jedno okno: pola Lotnisko (ICAO, walidacja 4 znaki), Typ (ComboBox z rodzinami + wpis ręczny), Okres (DatePicker od/do lub szybkie 1/3/7 dni), przycisk **Szukaj**.
+- Tabela z sortowaniem po kolumnach, filtr tekstowy nad tabelą.
+- Pasek statusu: źródło danych, liczba lotów, ile bez typu/destynacji, stan kredytów (jeśli dostępny).
+- Zapytania w tle (`Task`/`Service`), UI nigdy nie zamarza; przycisk Anuluj.
+- Kopiowanie callsignu do schowka (dwuklik lub menu kontekstowe).
+- Eksport wyniku do CSV.
+- Język UI: polski. Kod, nazwy klas i komentarze: angielski.
+
+## Zasady pracy
+
+- Najpierw działający pion: CLI/test, który dla `KPHX` + `A321` + ostatnie 7 dni wypisuje wynik z OpenSky. Dopiero potem UI.
+- Testy jednostkowe dla: TypeFilter, mapowania callsign → nr lotu, grupowania, parsowania odpowiedzi (na zapisanych przykładowych JSON-ach w `src/test/resources`, bez sieci).
+- Nie zgadywać szczegółów API — przy wątpliwości sprawdzić dokumentację i zapisać ustalenie w tym pliku (sekcja „Ustalenia”).
+- Zmiany małymi commitami; projekt edytowany na dwóch komputerach, więc żadnych ścieżek absolutnych ani ustawień zależnych od systemu w repo.
+
+## Kolejność prac
+
+1. Szkielet Maven + JavaFX, build na Mac arm64 i Windows.
+2. Config + OAuth2 OpenSky + wywołanie `flights/departure`.
+3. Baza samolotów (pobranie, parsowanie, lookup po `icao24`).
+4. TypeFilter + słownik linii + grupowanie.
+5. Cache.
+6. UI.
+7. Eksport CSV, kopiowanie callsignu.
+8. (Opcjonalnie) `Fr24Source`.
+
+## Ustalenia
+
+_(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_

@@ -1,0 +1,8 @@
+target/
+.flightfinder/
+*.properties
+cache/
+.vscode/
+.idea/
+*.iml
+.DS_Store
