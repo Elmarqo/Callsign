@@ -4,6 +4,7 @@ import callsign.config.Config;
 import callsign.core.FlightGrouper;
 import callsign.core.FlightRow;
 import callsign.data.AircraftDatabase;
+import callsign.data.AirlineDirectory;
 import callsign.source.FlightRecord;
 import callsign.source.OpenSkySource;
 import java.nio.file.Files;
@@ -15,6 +16,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
@@ -32,12 +34,12 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -64,6 +66,7 @@ import javafx.stage.Window;
 /** The single main window: search form, results table, status bar. */
 public final class MainView {
     private static final int MAX_DAYS = 7;
+    private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
     private static final DateTimeFormatter SHORT_DAY = DateTimeFormatter.ofPattern("d.MM").withZone(ZoneOffset.UTC);
     private static final NumberFormat NUM = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pl-PL"));
@@ -72,6 +75,7 @@ public final class MainView {
 
     private final TextField airport = new TextField();
     private final TextField types = new TextField();
+    private final TextField destination = new TextField();
     private final DatePicker fromDate = new DatePicker();
     private final DatePicker toDate = new DatePicker();
     private final ToggleGroup quickRange = new ToggleGroup();
@@ -81,27 +85,32 @@ public final class MainView {
     private final Label formHint = new Label();
 
     private final TextField filter = new TextField();
-    private final CheckBox showUnknown = new CheckBox("Pokaż nieznane typy");
-    private final Label count = new Label();
+    private final Label kpiCredits = new Label("—");
+    private final Label kpiCreditsNote = new Label("pojawi się po pierwszym wyszukiwaniu");
+    private final ProgressBar kpiCreditsBar = new ProgressBar(0);
+    private final Label kpiRoutes = new Label("—");
+    private final Label kpiFlights = new Label("—");
+    private final Label kpiFlightsNote = new Label(" ");
+    private final Label kpiAirlines = new Label("—");
     private final TableView<FlightRow> table = new TableView<>();
     private final Label placeholder = new Label("Wpisz lotnisko (ICAO) i naciśnij Szukaj");
     private final ObservableList<FlightRow> rows = FXCollections.observableArrayList();
     private final FilteredList<FlightRow> filtered = new FilteredList<>(rows);
 
     private final Label status = new Label("Gotowe");
-    private final Label credits = new Label();
     private final Label dbInfo = new Label();
     private final Hyperlink refreshDb = new Hyperlink("Odśwież");
 
     private final SimpleBooleanProperty running = new SimpleBooleanProperty(false);
     private final SimpleBooleanProperty dbReady = new SimpleBooleanProperty(false);
     private volatile AircraftDatabase aircraft;
+    private final AirlineDirectory airlines = AirlineDirectory.bundled();
     private Task<?> currentTask;
     private List<FlightRecord> flights = List.of();
     private String lastQuery = "";
 
     public MainView() {
-        root.setTop(new VBox(header(), searchBar()));
+        root.setTop(new VBox(header(), searchBar(), kpis()));
         root.setCenter(results());
         root.setBottom(statusBar());
         wireBehaviour();
@@ -135,10 +144,7 @@ public final class MainView {
     private Node searchBar() {
         airport.setPromptText("KPHX");
         airport.setPrefColumnCount(5);
-        airport.setTextFormatter(new TextFormatter<String>(c -> {
-            c.setText(c.getText().toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]", ""));
-            return c.getControlNewText().length() <= 4 ? c : null;
-        }));
+        airport.setTextFormatter(icaoFormatter());
         airport.setTooltip(new Tooltip("Kod ICAO lotniska wylotu, 4 znaki"));
 
         types.setPromptText("np. A21N, A321 — puste = wszystkie");
@@ -175,8 +181,14 @@ public final class MainView {
         actions.setAlignment(Pos.CENTER_LEFT);
         formHint.getStyleClass().add("hint");
 
+        destination.setPromptText("np. KORD");
+        destination.setPrefColumnCount(7);
+        destination.setTextFormatter(icaoFormatter());
+        destination.setTooltip(new Tooltip("Opcjonalnie: tylko loty do tego lotniska (wystarczy początek kodu, np. KL). Działa od razu."));
+
         HBox bar = new HBox(
-                field("LOTNISKO", airport),
+                field("LOTNISKO WYLOTU", airport),
+                field("DESTYNACJA (OPCJA)", destination),
                 field("TYP SAMOLOTU", types),
                 field("OKRES (UTC)", period),
                 field(" ", actions));
@@ -188,10 +200,9 @@ public final class MainView {
     private Node results() {
         filter.setPromptText("Filtruj: callsign, destynacja, typ, rejestracja…");
         filter.getStyleClass().add("filter-field");
-        showUnknown.setSelected(true);
-        showUnknown.setTooltip(new Tooltip("Loty samolotów, których nie ma w bazie OpenSky (typ nieznany)"));
-        count.getStyleClass().add("count");
-        HBox toolbar = new HBox(filter, showUnknown, spacer(), count);
+        Label hidden = new Label("Loty o nieznanym typie samolotu są pomijane");
+        hidden.getStyleClass().add("hint");
+        HBox toolbar = new HBox(filter, spacer(), hidden);
         toolbar.getStyleClass().add("results-toolbar");
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
@@ -204,12 +215,12 @@ public final class MainView {
 
     private void buildTable() {
         table.getColumns().addAll(List.of(
-                column("CALLSIGN", FlightRow::callsign, s -> s, 120, "strong", "mono"),
-                column("NR LOTU", FlightRow::flightNumber, s -> s, 90, "mono"),
+                column("CALLSIGN", FlightRow::callsign, s -> s, 110, "strong", "mono", "c-callsign"),
+                column("NR LOTU", FlightRow::flightNumber, s -> s, 90, "mono", "c-flight"),
                 column("LINIA", FlightRow::airline, s -> s, 200),
                 column("DESTYNACJA", FlightRow::destination, s -> s, 110, "mono"),
-                column("TYP", FlightRow::typeCodes, s -> s, 120, "mono"),
-                column("WIDZIANY", FlightRow::count, n -> n + "×", 90, "numeric"),
+                column("TYP", FlightRow::typeCodes, s -> s, 120, "mono", "c-type"),
+                column("WIDZIANY", FlightRow::count, n -> n + "×", 90, "numeric", "strong"),
                 column("OSTATNIO", FlightRow::lastSeen, DAY::format, 110, "mono"),
                 column("REJESTRACJA", FlightRow::registration, s -> s, 120, "mono")));
         table.getColumns().get(5).getStyleClass().add("numeric");
@@ -243,12 +254,9 @@ public final class MainView {
     }
 
     private Node statusBar() {
-        HBox bar = new HBox(status, spacer(), new Label("Źródło: OpenSky Network"), separator(), credits, separator(),
-                dbInfo, refreshDb);
+        HBox bar = new HBox(status, spacer(), new Label("Źródło: OpenSky Network"), separator(), dbInfo, refreshDb);
         bar.getStyleClass().add("status-bar");
         bar.setAlignment(Pos.CENTER_LEFT);
-        credits.setText("Kredyty: —");
-        credits.setTooltip(new Tooltip("Pozostałe kredyty OpenSky na dziś (limit 4000)"));
         refreshDb.setTooltip(new Tooltip("Pobierz najnowszą bazę samolotów OpenSky (~100 MB)"));
         refreshDb.setOnAction(e -> loadAircraft(true));
         return bar;
@@ -276,10 +284,10 @@ public final class MainView {
         dbReady.addListener((o, a, b) -> validate());
 
         types.textProperty().addListener((o, a, b) -> regroup());
-        showUnknown.selectedProperty().addListener((o, a, b) -> regroup());
-        filter.textProperty().addListener((o, a, b) -> applyTextFilter());
-        filtered.addListener((javafx.collections.ListChangeListener<FlightRow>) c -> updateCount());
-        updateCount();
+        filter.textProperty().addListener((o, a, b) -> applyFilters());
+        destination.textProperty().addListener((o, a, b) -> applyFilters());
+        filtered.addListener((javafx.collections.ListChangeListener<FlightRow>) c -> updateKpis());
+        updateKpis();
     }
 
     private void setRange(int days) {
@@ -376,33 +384,40 @@ public final class MainView {
     private void regroup() {
         Set<String> wanted = Arrays.stream(types.getText().toUpperCase(Locale.ROOT).split("[,;\\s]+"))
                 .filter(s -> !s.isEmpty()).collect(Collectors.toSet());
-        boolean unknown = showUnknown.isSelected();
+        // unknown type = not in the aircraft database: never listed
         List<FlightRecord> selected = flights.stream()
-                .filter(f -> f.typeCode() == null ? unknown : wanted.isEmpty() || wanted.contains(f.typeCode()))
+                .filter(f -> f.typeCode() != null && (wanted.isEmpty() || wanted.contains(f.typeCode())))
                 .toList();
-        rows.setAll(FlightGrouper.group(selected));
+        rows.setAll(FlightGrouper.group(selected, airlines));
         if (!flights.isEmpty()) {
             setStatus(summary(), false);
         }
     }
 
-    private void applyTextFilter() {
+    private void applyFilters() {
         String q = filter.getText().trim().toLowerCase(Locale.ROOT);
-        filtered.setPredicate(q.isEmpty() ? null : r -> Stream.of(
+        String dest = destination.getText();
+        filtered.setPredicate(r -> (dest.isEmpty() || (r.destination() != null && r.destination().startsWith(dest)))
+                && (q.isEmpty() || Stream.of(
                         r.callsign(), r.flightNumber(), r.airline(), r.destination(), r.typeCodes(), r.registration())
-                .anyMatch(v -> v != null && v.toLowerCase(Locale.ROOT).contains(q)));
+                .anyMatch(v -> v != null && v.toLowerCase(Locale.ROOT).contains(q))));
     }
 
-    private void updateCount() {
-        int flightsShown = filtered.stream().mapToInt(FlightRow::count).sum();
-        count.setText(rows.isEmpty() ? "" : NUM.format(filtered.size()) + " rejsów · " + NUM.format(flightsShown) + " lotów");
+    private void updateKpis() {
+        boolean any = !flights.isEmpty();
+        kpiRoutes.setText(any ? NUM.format(filtered.size()) : "—");
+        kpiFlights.setText(any ? NUM.format(filtered.stream().mapToInt(FlightRow::count).sum()) : "—");
+        kpiAirlines.setText(any ? NUM.format(filtered.stream().map(FlightRow::airline).filter(Objects::nonNull)
+                .distinct().count()) : "—");
+        long hidden = flights.stream().filter(f -> f.typeCode() == null).count();
+        kpiFlightsNote.setText(any ? "pominięto " + NUM.format(hidden) + " o nieznanym typie" : " ");
     }
 
     private String summary() {
         long noType = flights.stream().filter(f -> f.typeCode() == null).count();
         long noDest = flights.stream().filter(f -> f.destination() == null).count();
-        return lastQuery + " — " + NUM.format(flights.size()) + " lotów, bez typu: " + NUM.format(noType)
-                + ", bez destynacji: " + NUM.format(noDest);
+        return lastQuery + " — pobrano " + NUM.format(flights.size()) + " lotów, bez typu (pominięte): "
+                + NUM.format(noType) + ", bez destynacji: " + NUM.format(noDest);
     }
 
     private void copySelectedCallsign() {
@@ -476,7 +491,15 @@ public final class MainView {
 
     private void showCredits(OpenSkySource source) {
         if (source != null) {
-            source.remainingCredits().ifPresent(c -> credits.setText("Kredyty: " + NUM.format(c)));
+            source.remainingCredits().ifPresent(c -> {
+                kpiCredits.setText(NUM.format(c));
+                kpiCreditsNote.setText("z " + NUM.format(DAILY_CREDITS) + " dziennie");
+                kpiCreditsBar.setProgress(Math.min(1, c / (double) DAILY_CREDITS));
+                kpiCreditsBar.getStyleClass().remove("low");
+                if (c < 500) {
+                    kpiCreditsBar.getStyleClass().add("low");
+                }
+            });
         }
     }
 
@@ -522,6 +545,39 @@ public final class MainView {
         });
         col.setPrefWidth(width);
         return col;
+    }
+
+    private Node kpis() {
+        kpiCreditsBar.setMaxWidth(Double.MAX_VALUE);
+        HBox box = new HBox(
+                kpi("kpi-purple", "KREDYTY OPENSKY", kpiCredits, new VBox(6, kpiCreditsBar, kpiCreditsNote)),
+                kpi("kpi-blue", "REJSY", kpiRoutes, new Label("callsign + destynacja")),
+                kpi("kpi-green", "LOTY", kpiFlights, kpiFlightsNote),
+                kpi("kpi-violet", "LINIE LOTNICZE", kpiAirlines, new Label("rozpoznane po callsignie")));
+        box.getStyleClass().add("kpi-strip");
+        box.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
+        return box;
+    }
+
+    private static Node kpi(String colorClass, String caption, Label value, Node note) {
+        Label c = new Label(caption);
+        c.getStyleClass().add("kpi-caption");
+        value.getStyleClass().add("kpi-value");
+        note.getStyleClass().add("kpi-note");
+        if (note instanceof VBox v) {
+            v.getChildren().get(1).getStyleClass().add("kpi-note");
+        }
+        VBox tile = new VBox(2, c, value, note);
+        tile.getStyleClass().addAll("kpi", colorClass);
+        tile.setMaxWidth(Double.MAX_VALUE);
+        return tile;
+    }
+
+    private static TextFormatter<String> icaoFormatter() {
+        return new TextFormatter<>(c -> {
+            c.setText(c.getText().toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]", ""));
+            return c.getControlNewText().length() <= 4 ? c : null;
+        });
     }
 
     private static Node field(String label, Node control) {

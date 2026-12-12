@@ -79,7 +79,7 @@ public interface FlightDataSource {
   - pola odpowiedzi m.in.: `icao24`, `callsign` (z białymi znakami — trimować), `firstSeen`, `lastSeen`, `estDepartureAirport`, `estArrivalAirport` (może być `null`),
   - 404 = brak lotów w oknie (to nie błąd),
   - 429 = wyczerpane kredyty → pokazać komunikat z nagłówka `X-Rate-Limit-Retry-After-Seconds`.
-- **Typu samolotu NIE ma w odpowiedzi.** Dopasowanie po `icao24` z publicznej bazy samolotów OpenSky (CSV, pobierana raz i trzymana lokalnie, odświeżana ręcznie z UI). Brak wpisu → typ „nieznany” (pokazywać, nie ukrywać — przełącznik „pokaż nieznane typy”).
+- **Typu samolotu NIE ma w odpowiedzi.** Dopasowanie po `icao24` z publicznej bazy samolotów OpenSky (CSV, pobierana raz i trzymana lokalnie, odświeżana ręcznie z UI). Brak wpisu → lot **pomijany na liście** (decyzja użytkownika 2026-12-12, zamiast przełącznika „pokaż nieznane typy”); liczba pominiętych widoczna w KPI i pasku statusu.
 
 ### Do zweryfikowania przy implementacji (nie zgadywać)
 
@@ -121,7 +121,7 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 ## Callsign → numer lotu
 
 - Prefiks 3 litery = ICAO linii (`AAL` → `AA`, nazwa „American Airlines”).
-- Słownik ICAO ↔ IATA ↔ nazwa w zasobach (`airlines.csv`). Źródło startowe np. OpenFlights `airlines.dat` — bywa nieaktualne, więc plik ma być łatwy do ręcznej poprawy.
+- Słownik ICAO ↔ IATA ↔ nazwa w zasobach (`src/main/resources/callsign/data/airlines.csv`, format `icao,iata,name`, nazwa = reszta linii). Źródło startowe np. OpenFlights `airlines.dat` — bywa nieaktualne, więc plik ma być łatwy do ręcznej poprawy.
 - Gdy nie da się zmapować (prywatne, wojsko, callsign ≠ numer lotu u niektórych linii) → kolumna „Nr lotu” pusta, callsign zostaje.
 
 ## Konfiguracja i sekrety
@@ -198,6 +198,15 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 
 - `OpenSkySource.departures` dzieli okno na kawałki mieszczące się w 2 dniach UTC (koniec kawałka −1 s, żeby nie dotknąć trzeciego dnia). **7 dni = 4 zapytania = 120 kredytów** (zmierzone: 3850 → 3730), zamiast ~480 jednym zapytaniem.
 - KPHX, 6–12.12 (7 dni): 4190 lotów, 478 bez typu, 121 bez destynacji, 1329 grup callsign+destynacja.
+
+### Kredyty — niezgodność do wyjaśnienia (2026-12-12)
+
+- Zapytanie GUI o 1 pełny dzień (KPHX, 11.12, jedno zapytanie) obniżyło `X-Rate-Limit-Remaining` z 3730 do 3580 (**150, nie 30**). Wcześniejsze pomiary (1 dzień = 30, 7 dni w 4 kawałkach = 120) się zgadzały. Przyczyna nieznana (opóźnione naliczanie? inna cena dla starszych dni?). Sprawdzić przed kolejną optymalizacją kosztów.
+
+### Słownik linii
+
+- `airlines.csv` wygenerowany z OpenFlights `airlines.dat` (ODbL): 5774 kody ICAO; przy duplikatach wygrywa wpis aktywny z kodem IATA. Część linii nie ma IATA (np. `ENY` Envoy) → „Nr lotu” puste. Brakuje niektórych operatorów (np. `WSN`).
+- Callsign → linia: `^[A-Z]{3}\d[A-Z0-9]*$`; nr lotu tylko gdy po prefiksie same cyfry (zera wiodące usuwane: `AAL0123` → `AA123`).
 
 ### SimBrief (dokumentacja Navigraph, sprawdzone 2026-12-12)
 
