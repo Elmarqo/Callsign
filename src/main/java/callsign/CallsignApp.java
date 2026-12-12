@@ -22,7 +22,7 @@ public class CallsignApp extends Application {
                 CallsignApp.class.getResource("/callsign/ui/app.css").toExternalForm(),
                 monoStylesheet());
         stage.setTitle("Callsign");
-        stage.setMinWidth(980);
+        stage.setMinWidth(1100);
         stage.setMinHeight(560);
         stage.setScene(scene);
         stage.show();

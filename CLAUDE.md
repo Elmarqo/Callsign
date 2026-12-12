@@ -199,9 +199,9 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - `OpenSkySource.departures` dzieli okno na kawałki mieszczące się w 2 dniach UTC (koniec kawałka −1 s, żeby nie dotknąć trzeciego dnia). **7 dni = 4 zapytania = 120 kredytów** (zmierzone: 3850 → 3730), zamiast ~480 jednym zapytaniem.
 - KPHX, 6–12.12 (7 dni): 4190 lotów, 478 bez typu, 121 bez destynacji, 1329 grup callsign+destynacja.
 
-### Kredyty — niezgodność do wyjaśnienia (2026-12-12)
+### Kredyty — pozorna niezgodność (wyjaśniona 2026-12-12)
 
-- Zapytanie GUI o 1 pełny dzień (KPHX, 11.12, jedno zapytanie) obniżyło `X-Rate-Limit-Remaining` z 3730 do 3580 (**150, nie 30**). Wcześniejsze pomiary (1 dzień = 30, 7 dni w 4 kawałkach = 120) się zgadzały. Przyczyna nieznana (opóźnione naliczanie? inna cena dla starszych dni?). Sprawdzić przed kolejną optymalizacją kosztów.
+- Raz spadek był większy niż koszt zapytania (150 zamiast 30), bo w tym samym czasie użytkownik szukał w uruchomionej aplikacji — kredyty są wspólne dla konta. Kolejny pomiar w spokoju: 1 dzień = 30 (3190 → 3160). Koszty z sekcji wyżej obowiązują.
 
 ### Słownik linii
 

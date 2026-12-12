@@ -18,7 +18,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Locale;
+import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -34,6 +36,11 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.CustomMenuItem;
+import javafx.scene.control.MenuButton;
+import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Hyperlink;
@@ -58,8 +65,10 @@ import javafx.scene.input.KeyCombination;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 
@@ -67,6 +76,20 @@ import javafx.stage.Window;
 public final class MainView {
     private static final int MAX_DAYS = 7;
     private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
+    private static final String ALL_AIRLINES = "Wszystkie linie";
+    // ICAO type code → label; the user's selectable list
+    private static final List<String[]> TYPE_CHOICES = List.<String[]>of(
+            new String[] {"A319", "Airbus A319"},
+            new String[] {"A320", "Airbus A320"},
+            new String[] {"A20N", "Airbus A320neo"},
+            new String[] {"A21N", "Airbus A321neo"},
+            new String[] {"A339", "Airbus A330-900neo"},
+            new String[] {"A359", "Airbus A350-900"},
+            new String[] {"A35K", "Airbus A350-1000"},
+            new String[] {"B738", "Boeing 737-800"},
+            new String[] {"B77W", "Boeing 777-300ER"},
+            new String[] {"B77L", "Boeing 777-200LR / 777F"},
+            new String[] {"MD11", "McDonnell Douglas MD-11"});
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
     private static final DateTimeFormatter SHORT_DAY = DateTimeFormatter.ofPattern("d.MM").withZone(ZoneOffset.UTC);
     private static final NumberFormat NUM = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pl-PL"));
@@ -74,7 +97,9 @@ public final class MainView {
     private final BorderPane root = new BorderPane();
 
     private final TextField airport = new TextField();
-    private final TextField types = new TextField();
+    private final MenuButton typeMenu = new MenuButton();
+    private final Set<String> selectedTypes = new LinkedHashSet<>();
+    private final ComboBox<String> airlineFilter = new ComboBox<>();
     private final TextField destination = new TextField();
     private final DatePicker fromDate = new DatePicker();
     private final DatePicker toDate = new DatePicker();
@@ -147,9 +172,7 @@ public final class MainView {
         airport.setTextFormatter(icaoFormatter());
         airport.setTooltip(new Tooltip("Kod ICAO lotniska wylotu, 4 znaki"));
 
-        types.setPromptText("np. A21N, A321 — puste = wszystkie");
-        types.setPrefColumnCount(20);
-        types.setTooltip(new Tooltip("Kody ICAO typów oddzielone przecinkiem. Filtr działa od razu, bez ponownego pobierania."));
+        buildTypeMenu();
 
         HBox segmented = new HBox();
         segmented.getStyleClass().add("segmented");
@@ -176,10 +199,18 @@ public final class MainView {
         search.setDefaultButton(true);
         cancel.setCancelButton(true);
         busy.setPrefSize(20, 20);
+        busy.setMinSize(20, 20);
         busy.setMaxSize(20, 20);
-        HBox actions = new HBox(10, search, cancel, busy, formHint);
+        // Search and Cancel share one slot, so starting a search does not move anything in the bar
+        search.setPrefWidth(104);
+        cancel.setPrefWidth(104);
+        HBox actions = new HBox(10, new StackPane(search, cancel), busy);
         actions.setAlignment(Pos.CENTER_LEFT);
         formHint.getStyleClass().add("hint");
+        // a Pane does not grow with its child: a long hint overflows to the empty right side instead of
+        // widening the column
+        Pane hintSlot = new Pane(formHint);
+        hintSlot.setPrefSize(0, 16);
 
         destination.setPromptText("np. KORD");
         destination.setPrefColumnCount(7);
@@ -189,11 +220,12 @@ public final class MainView {
         HBox bar = new HBox(
                 field("LOTNISKO WYLOTU", airport),
                 field("DESTYNACJA (OPCJA)", destination),
-                field("TYP SAMOLOTU", types),
+                field("TYP SAMOLOTU", typeMenu),
                 field("OKRES (UTC)", period),
-                field(" ", actions));
+                new VBox(6, hintSlot, actions));
         bar.getStyleClass().add("search-bar");
         bar.setAlignment(Pos.BOTTOM_LEFT);
+        bar.getChildren().forEach(n -> ((Region) n).setMinWidth(Region.USE_PREF_SIZE)); // never squeeze fields
         return bar;
     }
 
@@ -202,7 +234,12 @@ public final class MainView {
         filter.getStyleClass().add("filter-field");
         Label hidden = new Label("Loty o nieznanym typie samolotu są pomijane");
         hidden.getStyleClass().add("hint");
-        HBox toolbar = new HBox(filter, spacer(), hidden);
+        airlineFilter.getItems().setAll(ALL_AIRLINES);
+        airlineFilter.setValue(ALL_AIRLINES);
+        airlineFilter.setPrefWidth(240);
+        airlineFilter.setVisibleRowCount(16);
+        airlineFilter.setTooltip(new Tooltip("Pokaż tylko jedną linię lotniczą"));
+        HBox toolbar = new HBox(filter, airlineFilter, spacer(), hidden);
         toolbar.getStyleClass().add("results-toolbar");
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
@@ -272,9 +309,8 @@ public final class MainView {
             }
         });
         cancel.visibleProperty().bind(running);
-        cancel.managedProperty().bind(running);
+        search.visibleProperty().bind(running.not());
         busy.visibleProperty().bind(running);
-        busy.managedProperty().bind(running);
         refreshDb.disableProperty().bind(running.or(dbReady.not()));
 
         airport.textProperty().addListener((o, a, b) -> validate());
@@ -283,7 +319,7 @@ public final class MainView {
         running.addListener((o, a, b) -> validate());
         dbReady.addListener((o, a, b) -> validate());
 
-        types.textProperty().addListener((o, a, b) -> regroup());
+        airlineFilter.valueProperty().addListener((o, a, b) -> applyFilters());
         filter.textProperty().addListener((o, a, b) -> applyFilters());
         destination.textProperty().addListener((o, a, b) -> applyFilters());
         filtered.addListener((javafx.collections.ListChangeListener<FlightRow>) c -> updateKpis());
@@ -382,22 +418,69 @@ public final class MainView {
     }
 
     private void regroup() {
-        Set<String> wanted = Arrays.stream(types.getText().toUpperCase(Locale.ROOT).split("[,;\\s]+"))
-                .filter(s -> !s.isEmpty()).collect(Collectors.toSet());
-        // unknown type = not in the aircraft database: never listed
+        // unknown type = not in the aircraft database: never listed; no ticks = every known type
         List<FlightRecord> selected = flights.stream()
-                .filter(f -> f.typeCode() != null && (wanted.isEmpty() || wanted.contains(f.typeCode())))
+                .filter(f -> f.typeCode() != null && (selectedTypes.isEmpty() || selectedTypes.contains(f.typeCode())))
                 .toList();
         rows.setAll(FlightGrouper.group(selected, airlines));
+        updateAirlineChoices();
         if (!flights.isEmpty()) {
             setStatus(summary(), false);
         }
     }
 
+    /** Airline choices = airlines present in the current rows; keeps the choice while still present. */
+    private void updateAirlineChoices() {
+        String current = airlineFilter.getValue();
+        TreeSet<String> names = rows.stream().map(FlightRow::airline).filter(Objects::nonNull)
+                .collect(Collectors.toCollection(TreeSet::new));
+        airlineFilter.getItems().setAll(ALL_AIRLINES);
+        airlineFilter.getItems().addAll(names);
+        airlineFilter.setValue(names.contains(current) ? current : ALL_AIRLINES);
+    }
+
+    private void buildTypeMenu() {
+        typeMenu.setPrefWidth(210);
+        typeMenu.getStyleClass().add("type-menu");
+        typeMenu.setTooltip(new Tooltip("Zaznacz jeden lub więcej typów. Nic nie zaznaczone = wszystkie typy."));
+        List<CheckBox> boxes = new java.util.ArrayList<>();
+        for (String[] t : TYPE_CHOICES) {
+            CheckBox box = new CheckBox(t[0] + "   " + t[1]);
+            box.getStyleClass().add("type-check");
+            box.selectedProperty().addListener((o, was, on) -> {
+                if (on) {
+                    selectedTypes.add(t[0]);
+                } else {
+                    selectedTypes.remove(t[0]);
+                }
+                updateTypeMenuText();
+                regroup();
+            });
+            boxes.add(box);
+            CustomMenuItem item = new CustomMenuItem(box);
+            item.setHideOnClick(false); // tick several types without reopening the menu
+            typeMenu.getItems().add(item);
+        }
+        Button clear = new Button("Wyczyść — wszystkie typy");
+        clear.getStyleClass().add("link-button");
+        clear.setOnAction(e -> boxes.forEach(b -> b.setSelected(false)));
+        CustomMenuItem clearItem = new CustomMenuItem(clear);
+        clearItem.setHideOnClick(false);
+        typeMenu.getItems().addAll(new SeparatorMenuItem(), clearItem);
+        updateTypeMenuText();
+    }
+
+    private void updateTypeMenuText() {
+        typeMenu.setText(selectedTypes.isEmpty() ? "Wszystkie typy" : String.join(", ", selectedTypes));
+    }
+
     private void applyFilters() {
         String q = filter.getText().trim().toLowerCase(Locale.ROOT);
         String dest = destination.getText();
+        String airline = airlineFilter.getValue();
+        boolean anyAirline = airline == null || ALL_AIRLINES.equals(airline);
         filtered.setPredicate(r -> (dest.isEmpty() || (r.destination() != null && r.destination().startsWith(dest)))
+                && (anyAirline || airline.equals(r.airline()))
                 && (q.isEmpty() || Stream.of(
                         r.callsign(), r.flightNumber(), r.airline(), r.destination(), r.typeCodes(), r.registration())
                 .anyMatch(v -> v != null && v.toLowerCase(Locale.ROOT).contains(q))));
@@ -570,6 +653,7 @@ public final class MainView {
         VBox tile = new VBox(2, c, value, note);
         tile.getStyleClass().addAll("kpi", colorClass);
         tile.setMaxWidth(Double.MAX_VALUE);
+        tile.setPrefWidth(0); // equal pref widths → HBox shares space equally, whatever the content
         return tile;
     }
 
