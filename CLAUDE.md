@@ -178,8 +178,12 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
   - Wniosek: 7 dni jednym zapytaniem ≈ 420–480 kredytów, a 4 zapytania po 2 dni = 120. **Dzielić okno na kawałki po ≤ 2 dni UTC** (pasuje też do cache po zakończonych dniach — krok 5).
 - Nagłówek `X-Rate-Limit-Remaining` = pozostałe kredyty (do paska statusu). 429 + `X-Rate-Limit-Retry-After-Seconds` przy wyczerpaniu.
 - **Maks. okno `flights/departure` — niejasne:** dokumentacja pisze „must cover more than two days” (prawdopodobnie błąd w dokumentacji; przy arrivals stoi „not be larger than two days”). Do sprawdzenia na prawdziwym koncie. Przy dzieleniu na ≤ 2 dni problem znika.
-- Dostępność danych (bieżące vs. po nocnym przetwarzaniu) dla departures: dokumentacja nie mówi (dla arrivals: „tylko poprzedni dzień lub wcześniej”). Do sprawdzenia; CLI na razie bierze pełne dni UTC kończące się dziś o 00:00.
-- Pola odpowiedzi w teście (`src/test/resources/opensky/departures-KPHX.json`) wpisane ręcznie wg znanego formatu OpenSky — **podmienić na prawdziwą odpowiedź** po pierwszym zapytaniu z kluczami.
+- **Dane departures są na bieżąco** (sprawdzone 2026-12-12 ok. 10:00 UTC: w odpowiedzi lot z `firstSeen` 09:27 UTC tego dnia). Dzisiejszy dzień można odpytywać, ale nie cache'ować go na stałe.
+- Zmierzony koszt: okno 1 pełnego dnia = 30 kredytów; okno „dziś od 00:00 do teraz” też = 30 (nie 4). `X-Rate-Limit-Remaining` przychodzi przy 200.
+- Kolejność rekordów w odpowiedzi nie jest posortowana po `firstSeen` — sortować samemu.
+- Token: odpowiedź ma `expires_in=1800`, `token_type="Bearer"`.
+- **Pola odpowiedzi potwierdzone** na prawdziwym zapytaniu, identyczne jak w `src/test/resources/opensky/departures-KPHX.json`: `icao24`, `firstSeen`, `estDepartureAirport`, `lastSeen`, `estArrivalAirport` (bywa `null`), `callsign` (ze spacjami na końcu), `estDepartureAirportHorizDistance`, `estDepartureAirportVertDistance`, `estArrivalAirportHorizDistance`, `estArrivalAirportVertDistance`, `departureAirportCandidatesCount`, `arrivalAirportCandidatesCount`.
+- Skala: KPHX, 1 dzień = 622 odloty (wszystkie typy, w tym GA i biznesowe).
 
 ### Uruchamianie CLI
 
