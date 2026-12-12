@@ -240,7 +240,8 @@ public final class MainView {
         airlineFilter.setValue(ALL_AIRLINES);
         airlineFilter.setPrefWidth(240);
         airlineFilter.setVisibleRowCount(16);
-        airlineFilter.setTooltip(new Tooltip("Pokaż tylko jedną linię lotniczą"));
+        airlineFilter.setTooltip(new Tooltip("Pokaż tylko jedną linię lotniczą. Lista linii pojawi się po wyszukaniu."));
+        airlineFilter.setDisable(true); // only "all airlines" until there are results
         HBox toolbar = new HBox(filter, airlineFilter, spacer(), hidden);
         toolbar.getStyleClass().add("results-toolbar");
         toolbar.setAlignment(Pos.CENTER_LEFT);
@@ -439,6 +440,7 @@ public final class MainView {
         airlineFilter.getItems().setAll(ALL_AIRLINES);
         airlineFilter.getItems().addAll(names);
         airlineFilter.setValue(names.contains(current) ? current : ALL_AIRLINES);
+        airlineFilter.setDisable(names.isEmpty());
     }
 
     private void buildTypeMenu() {
