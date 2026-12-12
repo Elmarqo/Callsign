@@ -79,11 +79,13 @@ import javafx.stage.Window;
 
 /** The single main window: search form, results table, status bar. */
 public final class MainView {
+    // shortcut: version typed in by hand; move to pom.xml (Libra-style versioning) when it is switched on
+    private static final String VERSION = "0.9.9";
+    private static final String AUTHOR = "Marek Śliwiński";
     private static final int MAX_DAYS = 7;
     private static final int DEFAULT_DAYS = 3; // period selected at start-up
     private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
-    private static final DateTimeFormatter SHORT_DAY = DateTimeFormatter.ofPattern("d.MM").withZone(ZoneOffset.UTC);
 
     private final BorderPane root = new BorderPane();
     private final String allAirlines = t("airlines.all");
@@ -109,7 +111,6 @@ public final class MainView {
     private final ProgressBar kpiCreditsBar = new ProgressBar(0);
     private final Label kpiRoutes = new Label("—");
     private final Label kpiFlights = new Label("—");
-    private final Label kpiFlightsNote = new Label(" ");
     private final Label kpiAirlines = new Label("—");
     private final TableView<FlightRow> table = new TableView<>();
     private final Label placeholder = new Label(t("placeholder.start"));
@@ -126,7 +127,6 @@ public final class MainView {
     private final AirlineDirectory airlines = AirlineDirectory.bundled();
     private Task<?> currentTask;
     private List<FlightRecord> flights = List.of();
-    private String lastQuery = "";
     private String lastAirport;
     private final HostServices browser;
 
@@ -163,7 +163,6 @@ public final class MainView {
         toDate.setValue(p.toDate.getValue());
         filter.setText(p.filter.getText());
         flights = p.flights;
-        lastQuery = p.lastQuery;
         lastAirport = p.lastAirport;
         regroup();
         int airline = p.airlineFilter.getSelectionModel().getSelectedIndex(); // 0 = "all", named differently now
@@ -199,7 +198,11 @@ public final class MainView {
         subtitle.getStyleClass().add("app-subtitle");
         Button settings = new Button(t("settings"));
         settings.setOnAction(e -> openSettings());
-        HBox box = new HBox(title, subtitle, spacer(), settings);
+        Label credit = new Label(AUTHOR + " · v" + VERSION);
+        credit.getStyleClass().add("app-credit");
+        HBox right = new HBox(16, credit, settings);
+        right.setAlignment(Pos.CENTER_RIGHT);
+        HBox box = new HBox(title, subtitle, spacer(), right);
         box.setAlignment(Pos.BASELINE_LEFT);
         box.getStyleClass().add("header");
         return box;
@@ -335,7 +338,12 @@ public final class MainView {
     }
 
     private Node statusBar() {
-        HBox bar = new HBox(status, spacer(), new Label(t("status.source")), separator(), dbInfo, refreshDb);
+        status.setMinWidth(0); // a long message is cut short instead of pushing the right side out
+        Label source = new Label(t("status.source"));
+        source.setMinWidth(Region.USE_PREF_SIZE);
+        dbInfo.setMinWidth(Region.USE_PREF_SIZE);
+        refreshDb.setMinWidth(Region.USE_PREF_SIZE);
+        HBox bar = new HBox(status, separator(), source, spacer(), dbInfo, refreshDb);
         bar.getStyleClass().add("status-bar");
         bar.setAlignment(Pos.CENTER_LEFT);
         refreshDb.setTooltip(new Tooltip(t("db.refresh.tooltip")));
@@ -431,7 +439,6 @@ public final class MainView {
         task.setOnSucceeded(e -> {
             flights = task.getValue();
             lastAirport = apt;
-            lastQuery = apt + " · " + SHORT_DAY.format(from) + "–" + SHORT_DAY.format(toDay.atStartOfDay(ZoneOffset.UTC));
             regroup();
             placeholder.setText(t("placeholder.none"));
             setStatus(summary(), false);
@@ -594,8 +601,6 @@ public final class MainView {
         kpiFlights.setText(any ? I18n.number(filtered.stream().mapToInt(FlightRow::count).sum()) : "—");
         kpiAirlines.setText(any ? I18n.number(filtered.stream().map(FlightRow::airline).filter(Objects::nonNull)
                 .distinct().count()) : "—");
-        long hidden = flights.stream().filter(f -> !listable(f)).count();
-        kpiFlightsNote.setText(any ? t("kpi.flights.skipped", I18n.number(hidden)) : " ");
     }
 
     /** Shown at all: known type from the list file, a known destination and a recognised airline. */
@@ -605,14 +610,7 @@ public final class MainView {
     }
 
     private String summary() {
-        long noType = flights.stream().filter(f -> f.typeCode() == null).count();
-        long noDest = flights.stream().filter(f -> f.destination() == null).count();
-        long offList = flights.stream()
-                .filter(f -> f.typeCode() != null && f.destination() != null && !typeCodes.contains(f.typeCode()))
-                .count();
-        long noAirline = flights.stream().filter(f -> airlines.airline(f.callsign()).isEmpty()).count();
-        return t("status.summary", lastQuery, I18n.number(flights.size()), I18n.number(noType),
-                I18n.number(noDest), I18n.number(offList), I18n.number(noAirline));
+        return t("status.summary", I18n.number(flights.size()));
     }
 
     private void copySelectedCallsign() {
@@ -815,9 +813,9 @@ public final class MainView {
         kpiCreditsBar.setMaxWidth(Double.MAX_VALUE);
         HBox box = new HBox(
                 kpi("kpi-purple", t("kpi.credits"), kpiCredits, new VBox(6, kpiCreditsBar, kpiCreditsNote)),
-                kpi("kpi-blue", t("kpi.routes"), kpiRoutes, new Label(t("kpi.routes.note"))),
-                kpi("kpi-green", t("kpi.flights"), kpiFlights, kpiFlightsNote),
-                kpi("kpi-violet", t("kpi.airlines"), kpiAirlines, new Label(t("kpi.airlines.note"))));
+                kpi("kpi-blue", t("kpi.routes"), kpiRoutes, null),
+                kpi("kpi-green", t("kpi.flights"), kpiFlights, null),
+                kpi("kpi-violet", t("kpi.airlines"), kpiAirlines, null));
         box.getStyleClass().add("kpi-strip");
         box.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
         return box;
@@ -827,11 +825,14 @@ public final class MainView {
         Label c = new Label(caption);
         c.getStyleClass().add("kpi-caption");
         value.getStyleClass().add("kpi-value");
-        note.getStyleClass().add("kpi-note");
-        if (note instanceof VBox v) {
-            v.getChildren().get(1).getStyleClass().add("kpi-note");
+        VBox tile = new VBox(2, c, value);
+        if (note != null) {
+            note.getStyleClass().add("kpi-note");
+            if (note instanceof VBox v) {
+                v.getChildren().get(1).getStyleClass().add("kpi-note");
+            }
+            tile.getChildren().add(note);
         }
-        VBox tile = new VBox(2, c, value, note);
         tile.getStyleClass().addAll("kpi", colorClass);
         tile.setMaxWidth(Double.MAX_VALUE);
         tile.setPrefWidth(0); // equal pref widths → HBox shares space equally, whatever the content

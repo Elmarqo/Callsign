@@ -30,6 +30,7 @@
 }
 .app-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white; }
 .app-subtitle { -fx-text-fill: rgba(255, 255, 255, 0.78); }
+.app-credit { -fx-text-fill: rgba(255, 255, 255, 0.7); -fx-font-size: 13px; }
 .header .button {
     -fx-background-color: rgba(255, 255, 255, 0.16);
     -fx-background-insets: 0;

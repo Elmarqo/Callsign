@@ -152,6 +152,8 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 - Eksport wyniku do CSV.
 - Języki UI (decyzja użytkownika 2026-12-12): CS, DE, EN (domyślny), ES, FR, IT, PL — wybór w Ustawieniach → „Wygląd”, lista alfabetycznie, zapis `ui.language` w `config.properties`; zmiana przebudowuje okno po zamknięciu ustawień, wyniki zostają. Teksty w `src/main/resources/callsign/i18n/messages*.properties` (plik bazowy = angielski), `config/I18n`. Tłumaczenia FR/IT/CS/DE do przejrzenia przez znającego język. Daty zawsze `yyyy-MM-dd`.
 - Motyw dzień/noc: Ustawienia → „Wygląd”, `ui.theme` (`day`/`night`), `night.css` nakładany na `app.css`.
+- Nagłówek: „Marek Śliwiński · v0.9.9”. Wersja wpisana roboczo w `MainView.VERSION`; docelowo wersjonowanie jak w Libra (numer tylko w `pom.xml`, czytany z `version.properties`, +1 w trzeciej cyfrze i tag `vX.Y.Z` przy każdym „commit i push” ze zmianą kodu) — jeszcze nie uruchomione (decyzja użytkownika 2026-12-12).
+- Pasek statusu po wyszukaniu: tylko „Pobrano N lotów”; kafelki Rejsy/Loty/Linie bez podpisów.
 - Kod, nazwy klas i komentarze: angielski.
 
 ## Zasady pracy
