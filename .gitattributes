@@ -1,0 +1,2 @@
+# LF everywhere so Mac and Windows checkouts produce identical diffs
+* text=auto eol=lf
