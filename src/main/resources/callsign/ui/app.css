@@ -252,10 +252,23 @@
 .placeholder { -fx-text-fill: -c-muted; -fx-font-size: 16px; -fx-text-alignment: center; }
 .placeholder.error { -fx-text-fill: -c-danger; }
 
-.scroll-bar { -fx-background-color: transparent; }
-.scroll-bar .thumb { -fx-background-color: #c9d1db; -fx-background-radius: 4; }
-.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; }
-.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
+.scroll-bar { -fx-background-color: #f1f3f6; -fx-background-insets: 0; -fx-padding: 2; }
+.scroll-bar:vertical { -fx-pref-width: 14; }
+.scroll-bar:horizontal { -fx-pref-height: 14; }
+.scroll-bar > .track { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-bar > .thumb {
+    -fx-background-color: #a7b0bd;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+}
+.scroll-bar > .thumb:hover, .scroll-bar > .thumb:pressed { -fx-background-color: -c-violet; }
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 3;
+}
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow { -fx-background-color: #8b95a3; }
+.table-view .corner { -fx-background-color: #f1f3f6; }
 
 /* ---------- status bar ---------- */
 .status-bar {
