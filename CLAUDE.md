@@ -185,6 +185,15 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - **Pola odpowiedzi potwierdzone** na prawdziwym zapytaniu, identyczne jak w `src/test/resources/opensky/departures-KPHX.json`: `icao24`, `firstSeen`, `estDepartureAirport`, `lastSeen`, `estArrivalAirport` (bywa `null`), `callsign` (ze spacjami na końcu), `estDepartureAirportHorizDistance`, `estDepartureAirportVertDistance`, `estArrivalAirportHorizDistance`, `estArrivalAirportVertDistance`, `departureAirportCandidatesCount`, `arrivalAirportCandidatesCount`.
 - Skala: KPHX, 1 dzień = 622 odloty (wszystkie typy, w tym GA i biznesowe).
 
+### Baza samolotów OpenSky (sprawdzone 2026-12-12)
+
+- Pliki w publicznym buckecie S3: `https://s3.opensky-network.org/data-samples/metadata/` (listing: `?list-type=2&prefix=metadata/`). Stary link `opensky-network.org/datasets/metadata/aircraftDatabase.csv` przekierowuje tam.
+- README w buckecie: **kompletne są tylko miesięczne `aircraft-database-complete-YYYY-MM.csv`**; `aircraftDatabase.csv` (dzienny) i `aircraftDatabase-YYYY-MM.csv` są niekompletne i mają inny układ kolumn.
+- Najnowszy kompletny zrzut na dziś: **`aircraft-database-complete-2025-08.csv`** (108 MB, 616 675 wierszy) — ponad rok stary, nowsze samoloty brak. Aplikacja przy pobieraniu wybiera najnowszy zrzut z listingu.
+- Format: 32 kolumny, nagłówek w apostrofach (`'icao24'`, `'typecode'`, `'registration'`, `'model'`, `'operatorIcao'`, …). Cudzysłów = `'`, w środku `''` (np. `'VAN''S'`), pola w cudzysłowie mogą zawierać przecinki i **znaki nowej linii**. Pola bez cudzysłowu występują (np. `a0de99`, `A321`).
+- Pokrycie: KPHX 2026-12-11 — **550 z 622 lotów (88%) ma typ**; 72 bez typu (brak w bazie lub pusty `typecode`).
+- Lokalna kopia: `~/.callsign/aircraft-database.csv`; wczytanie ~1,6 s (587 tys. wpisów z typem lub rejestracją).
+
 ### Uruchamianie CLI
 
 `mvn -q compile exec:java -Dexec.mainClass=callsign.DeparturesCli -Dexec.args="KPHX 1"` (lotnisko, liczba pełnych dni UTC).

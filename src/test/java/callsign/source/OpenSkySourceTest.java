@@ -3,32 +3,51 @@ package callsign.source;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import callsign.data.AircraftDatabase;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.List;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 class OpenSkySourceTest {
+    private static AircraftDatabase aircraft;
+
+    @BeforeAll
+    static void loadAircraft() throws Exception {
+        try (Reader in = new InputStreamReader(
+                OpenSkySourceTest.class.getResourceAsStream("/opensky/aircraft-database-sample.csv"),
+                StandardCharsets.UTF_8)) {
+            aircraft = AircraftDatabase.parse(in);
+        }
+    }
+
     @Test
-    void parsesDeparturesTrimmingCallsignsAndKeepingNulls() throws Exception {
+    void parsesDeparturesAndFillsTypeFromAircraftDatabase() throws Exception {
         String json;
-        try (InputStream in = getClass().getResourceAsStream("/opensky/departures-KPHX.json")) {
+        try (InputStream in = OpenSkySourceTest.class.getResourceAsStream("/opensky/departures-KPHX.json")) {
             json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
         }
 
-        List<FlightRecord> flights = OpenSkySource.parseDepartures(json);
+        List<FlightRecord> flights = OpenSkySource.parseDepartures(json, aircraft);
 
         assertEquals(3, flights.size());
-        assertEquals(new FlightRecord("AAL1234", "a4b1c2", null, null, "KPHX", "KORD",
+        assertEquals(new FlightRecord("AAL1234", "a4b1c2", "A321", "N155UW", "KPHX", "KORD",
                 Instant.ofEpochSecond(1765324800)), flights.get(0));
-        assertEquals("SWA77", flights.get(1).callsign());
-        assertNull(flights.get(1).destination());
+        // trimmed callsign, unknown destination, registration known but type not
+        assertEquals(new FlightRecord("SWA77", "a0f3e1", null, "N999XX", "KPHX", null,
+                Instant.ofEpochSecond(1765328400)), flights.get(1));
+        // aircraft missing from the database: type stays unknown, flight is kept
         assertNull(flights.get(2).callsign());
+        assertNull(flights.get(2).typeCode());
+        assertNull(flights.get(2).registration());
     }
 
     @Test
     void parsesEmptyArray() throws Exception {
-        assertEquals(List.of(), OpenSkySource.parseDepartures("[]"));
+        assertEquals(List.of(), OpenSkySource.parseDepartures("[]", aircraft));
     }
 }

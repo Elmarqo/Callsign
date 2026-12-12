@@ -1,0 +1,163 @@
+package callsign.data;
+
+import callsign.config.Config;
+import java.io.IOException;
+import java.io.Reader;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** icao24 → type code and registration, from the OpenSky aircraft database kept locally. */
+public final class AircraftDatabase {
+    public static final Path FILE = Config.DIR.resolve("aircraft-database.csv");
+
+    private static final String BUCKET = "https://s3.opensky-network.org/data-samples";
+    // Only the monthly "complete" dumps are complete (see the bucket's metadata/README.TXT).
+    private static final Pattern COMPLETE_DUMP =
+            Pattern.compile("<Key>(metadata/aircraft-database-complete-\\d{4}-\\d{2}\\.csv)</Key>");
+    private static final char QUOTE = '\'';
+
+    public record Aircraft(String typeCode, String registration) {
+    }
+
+    private final Map<String, Aircraft> byIcao24;
+
+    private AircraftDatabase(Map<String, Aircraft> byIcao24) {
+        this.byIcao24 = byIcao24;
+    }
+
+    public Optional<Aircraft> find(String icao24) {
+        return icao24 == null ? Optional.empty() : Optional.ofNullable(byIcao24.get(icao24.toLowerCase(Locale.ROOT)));
+    }
+
+    public int size() {
+        return byIcao24.size();
+    }
+
+    public static AircraftDatabase load(Path file) throws IOException {
+        try (Reader in = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+            return parse(in);
+        }
+    }
+
+    public static AircraftDatabase parse(Reader in) throws IOException {
+        List<String> header = readRecord(in);
+        int icao = header == null ? -1 : header.indexOf("icao24");
+        int type = header == null ? -1 : header.indexOf("typecode");
+        int reg = header == null ? -1 : header.indexOf("registration");
+        if (icao < 0 || type < 0 || reg < 0) {
+            throw new IOException("Nieznany format bazy samolotów (brak kolumn icao24/typecode/registration).");
+        }
+        int needed = Math.max(icao, Math.max(type, reg)) + 1;
+        Map<String, Aircraft> map = new HashMap<>(1 << 20);
+        Map<String, String> typeCodes = new HashMap<>(); // few thousand distinct codes: share the strings
+        List<String> rec;
+        while ((rec = readRecord(in)) != null) {
+            if (rec.size() < needed) {
+                continue;
+            }
+            String t = rec.get(type).trim();
+            String r = rec.get(reg).trim();
+            if (t.isEmpty() && r.isEmpty()) {
+                continue;
+            }
+            map.put(rec.get(icao).trim().toLowerCase(Locale.ROOT), new Aircraft(
+                    t.isEmpty() ? null : typeCodes.computeIfAbsent(t, k -> k),
+                    r.isEmpty() ? null : r));
+        }
+        return new AircraftDatabase(map);
+    }
+
+    /**
+     * One CSV record: ',' separates fields, a field starting with ' is quoted, '' inside quotes is
+     * a literal ', quoted fields may contain newlines. Returns null at end of input.
+     */
+    static List<String> readRecord(Reader in) throws IOException {
+        int c = in.read();
+        if (c == -1) {
+            return null;
+        }
+        List<String> fields = new ArrayList<>();
+        StringBuilder field = new StringBuilder();
+        boolean quoted = false;
+        boolean fieldStart = true;
+        for (;; c = in.read()) {
+            if (quoted) {
+                if (c == -1) {
+                    throw new IOException("Uszkodzona baza samolotów: niezamknięty cudzysłów.");
+                }
+                if (c != QUOTE) {
+                    field.append((char) c);
+                    continue;
+                }
+                c = in.read();
+                if (c == QUOTE) {
+                    field.append(QUOTE);
+                    continue;
+                }
+                quoted = false; // closing quote; handle c below as unquoted
+            }
+            if (c == QUOTE && fieldStart) {
+                quoted = true;
+                fieldStart = false;
+            } else if (c == ',') {
+                fields.add(field.toString());
+                field.setLength(0);
+                fieldStart = true;
+            } else if (c == '\n' || c == -1) {
+                fields.add(field.toString());
+                return fields;
+            } else if (c != '\r') {
+                field.append((char) c);
+                fieldStart = false;
+            }
+        }
+    }
+
+    /** Downloads the newest complete monthly dump to {@code file}; returns the dump's name. */
+    public static String download(Path file) throws IOException, InterruptedException {
+        HttpClient http = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(20))
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+        HttpResponse<String> listing = http.send(HttpRequest.newBuilder(
+                        URI.create(BUCKET + "?list-type=2&prefix=metadata/aircraft-database-complete-")).build(),
+                HttpResponse.BodyHandlers.ofString());
+        String newest = null;
+        Matcher m = COMPLETE_DUMP.matcher(listing.body());
+        while (m.find()) {
+            if (newest == null || m.group(1).compareTo(newest) > 0) { // names end in yyyy-MM, so sort by date
+                newest = m.group(1);
+            }
+        }
+        if (listing.statusCode() != 200 || newest == null) {
+            throw new IOException("Nie znaleziono bazy samolotów OpenSky (HTTP " + listing.statusCode() + ").");
+        }
+
+        Files.createDirectories(file.getParent());
+        Path part = file.resolveSibling(file.getFileName() + ".part");
+        HttpResponse<Path> resp = http.send(HttpRequest.newBuilder(URI.create(BUCKET + "/" + newest)).build(),
+                HttpResponse.BodyHandlers.ofFile(part));
+        if (resp.statusCode() != 200) {
+            Files.deleteIfExists(part);
+            throw new IOException("Pobieranie bazy samolotów nieudane (HTTP " + resp.statusCode() + ").");
+        }
+        // keep the previous copy usable until the new one is complete
+        Files.move(part, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        return newest.substring(newest.lastIndexOf('/') + 1);
+    }
+}

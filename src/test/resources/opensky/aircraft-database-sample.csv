@@ -1,0 +1,6 @@
+'icao24','timestamp','acars','adsb','built','categoryDescription','country','engines','firstFlightDate','firstSeen','icaoAircraftClass','lineNumber','manufacturerIcao','manufacturerName','model','modes','nextReg','notes','operator','operatorCallsign','operatorIata','operatorIcao','owner','prevReg','regUntil','registered','registration','selCal','serialNumber','status','typecode','vdl'
+'000000','2017-10-19 18:30:18',0,0,,'',,'',,,'','','','',unknow,0,'','','','','','','','',,,'','','','','',0
+a4b1c2,'2021-10-24 19:00:00',0,0,,'',United States,CFM INTL CFM56-5B3/P,,,L2J,'',AIRBUS,Airbus,A321-211,0,'','','',AMERICAN,'',AAL,American Airlines Inc,'','2028-12-31',,N155UW,'','5659','',A321,0
+A39ADC,'2021-08-19 19:00:00',0,0,,'',United States,ROTAX 912ULS SERIES,,,L1P,'','VAN''S',Vans Aircraft Inc,RV-12,0,'','line one
+line two, with comma','','','','',Panchesine John P,'','2028-10-31',,N331PS,'','120331','',RV12,0
+a0f3e1,'2020-01-01 00:00:00',0,0,,'',United States,'',,,'','','','','',0,'','','','','','','','',,,N999XX,'','','','',0
