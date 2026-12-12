@@ -79,8 +79,7 @@ import javafx.stage.Window;
 
 /** The single main window: search form, results table, status bar. */
 public final class MainView {
-    // shortcut: version typed in by hand; move to pom.xml (Libra-style versioning) when it is switched on
-    private static final String VERSION = "0.9.9";
+    private static final String VERSION = readVersion(); // from <version> in pom.xml
     private static final String AUTHOR = "Marek Śliwiński";
     private static final int MAX_DAYS = 7;
     private static final int DEFAULT_DAYS = 3; // period selected at start-up
@@ -850,6 +849,16 @@ public final class MainView {
         Label l = new Label(label);
         l.getStyleClass().add("field-label");
         return new VBox(6, l, control);
+    }
+
+    private static String readVersion() {
+        try (var in = MainView.class.getResourceAsStream("/callsign/version.properties")) {
+            var p = new java.util.Properties();
+            p.load(in);
+            return p.getProperty("version");
+        } catch (Exception e) {
+            return "?";
+        }
     }
 
     private static Region spacer() {

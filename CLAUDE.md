@@ -152,7 +152,7 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 - Eksport wyniku do CSV.
 - Języki UI (decyzja użytkownika 2026-12-12): CS, DE, EN (domyślny), ES, FR, IT, PL — wybór w Ustawieniach → „Wygląd”, lista alfabetycznie, zapis `ui.language` w `config.properties`; zmiana przebudowuje okno po zamknięciu ustawień, wyniki zostają. Teksty w `src/main/resources/callsign/i18n/messages*.properties` (plik bazowy = angielski), `config/I18n`. Tłumaczenia FR/IT/CS/DE do przejrzenia przez znającego język. Daty zawsze `yyyy-MM-dd`.
 - Motyw dzień/noc: Ustawienia → „Wygląd”, `ui.theme` (`day`/`night`), `night.css` nakładany na `app.css`.
-- Nagłówek: „Marek Śliwiński · v0.9.9”. Wersja wpisana roboczo w `MainView.VERSION`; docelowo wersjonowanie jak w Libra (numer tylko w `pom.xml`, czytany z `version.properties`, +1 w trzeciej cyfrze i tag `vX.Y.Z` przy każdym „commit i push” ze zmianą kodu) — jeszcze nie uruchomione (decyzja użytkownika 2026-12-12).
+- Nagłówek: „Marek Śliwiński · v<wersja>”, wersja z `version.properties`.
 - Pasek statusu po wyszukaniu: tylko „Pobrano N lotów”; kafelki Rejsy/Loty/Linie bez podpisów.
 - Kod, nazwy klas i komentarze: angielski.
 
@@ -224,6 +224,15 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Dostęp deweloperski Navigraph (client ID/secret) jest **osobny od subskrypcji użytkownika**: mail do dev@navigraph.com z opisem aplikacji, akceptuje zespół Navigraph (darmowe, kwalifikacja projektów hobbystycznych nie jest opisana). Logowanie użytkowników w aplikacji desktopowej: Device Authorization Flow. Subskrypcja użytkownika daje aktualne dane nawigacyjne (AIRAC) „w jego imieniu”, ale nie zastępuje kluczy deweloperskich ani klucza SimBrief API (zgłoszenie przez support SimBrief).
 - Pobranie ostatniego OFP użytkownika: `https://www.simbrief.com/api/xml.fetcher.php?username=…` (`&json=1`), bez klucza.
 - OpenSky nie daje trasy (waypointów) — tylko lotnisko wylotu i szacowaną destynację; trasę układa SimBrief.
+
+### Wersje i instalator (od 2026-12-12, decyzja użytkownika: jak w Libra)
+
+- Numer wersji tylko w `<version>` w `pom.xml`; okno czyta go z `src/main/resources/callsign/version.properties` (filtrowany przez Mavena). Start: **1.0.0** (tag `v1.0.0`).
+- Przy każdym „commit i push” ze zmianą kodu Claude sam podnosi trzecią cyfrę o 1 (1.0.0 → 1.0.1; po 9 następna druga cyfra i trzecia 0: 1.0.9 → 1.1.0), buduje instalator, robi commit, tag `vX.Y.Z` z opisem i wypycha gałąź oraz tag. Zmiany samej notatki lub ustawień bez zmiany działania: bez nowej wersji. Wypchniętych tagów nie przesuwać.
+- Instalator: `pwsh -File build-installer.ps1` → `target\dist\Callsign-<wersja>.exe` (jpackage, instalacja tylko dla użytkownika bez uprawnień administratora, skróty w menu Start i na pulpicie, wbudowana Java, stały `--win-upgrade-uuid`, więc nowa wersja zastępuje starą). Skrypt przerywa, gdy działa `Callsign.exe`.
+- Wymaga **WiX Toolset 3.14** (jpackage z JDK 21 nie obsługuje WiX 4+). Instalacja przez winget wymaga administratora i .NET 3.5, więc użyte są rozpakowane binaria `wix314-binaries.zip` z github.com/wixtoolset/wix3 w `%USERPROFILE%\tools\wix314` (skrypt dopisuje je do PATH tylko na czas budowy). Na drugim komputerze z Windows trzeba je rozpakować tak samo.
+- Wydawca w instalatorze: `Marek Sliwinski` bez polskich znaków (WiX 3 zapisuje MSI w stronie kodowej 1252, „Ś” daje błąd light 311).
+- Ikona instalatora i exe: `callsign.ico` (z ikon PNG aplikacji). Wersja na Maca: później.
 
 ### Uruchamianie
 
