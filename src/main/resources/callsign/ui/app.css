@@ -147,8 +147,7 @@
 .segmented .toggle-button:hover { -fx-background-color: -c-border, #f7f9fb; }
 .segmented .toggle-button:selected {
     -fx-background-color: -c-accent, -c-accent-soft;
-    -fx-text-fill: -c-accent-dark;
-    -fx-font-weight: bold;
+    -fx-text-fill: -c-accent-dark; /* no bold: a wider label would shift the bar */
 }
 
 /* ---------- KPI tiles ---------- */

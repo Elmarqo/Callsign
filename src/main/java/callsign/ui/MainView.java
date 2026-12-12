@@ -10,11 +10,11 @@ import callsign.source.OpenSkySource;
 import java.nio.file.Files;
 import java.text.NumberFormat;
 import java.time.Instant;
+import java.time.ZoneId;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Locale;
@@ -141,6 +141,7 @@ public final class MainView {
         wireBehaviour();
         setRange(MAX_DAYS);
         loadAircraft(false);
+        showSavedCredits();
     }
 
     public Parent root() {
@@ -347,7 +348,7 @@ public final class MainView {
         LocalDate from = fromDate.getValue();
         LocalDate to = toDate.getValue();
         if (airport.getText().length() != 4) {
-            problem = airport.getText().isEmpty() ? "" : "Kod ICAO ma 4 znaki";
+            problem = ""; // the disabled button says enough while the code is being typed
         } else if (from == null || to == null) {
             problem = "Wybierz okres";
         } else if (from.isAfter(to)) {
@@ -572,17 +573,49 @@ public final class MainView {
         running.set(false);
     }
 
+    /**
+     * OpenSky reports credits only in the response to a paid request (min. 30 credits), so on start we
+     * show the last value seen, with its time.
+     */
+    private void showSavedCredits() {
+        try {
+            var state = Config.read(Config.STATE);
+            String credits = state.getProperty("opensky.credits");
+            String at = state.getProperty("opensky.creditsAt");
+            if (credits != null && at != null) {
+                setCredits(Long.parseLong(credits), Instant.parse(at));
+            }
+        } catch (Exception e) {
+            // no or unreadable state: the tile keeps its placeholder
+        }
+    }
+
     private void showCredits(OpenSkySource source) {
         if (source != null) {
             source.remainingCredits().ifPresent(c -> {
-                kpiCredits.setText(NUM.format(c));
-                kpiCreditsNote.setText("z " + NUM.format(DAILY_CREDITS) + " dziennie");
-                kpiCreditsBar.setProgress(Math.min(1, c / (double) DAILY_CREDITS));
-                kpiCreditsBar.getStyleClass().remove("low");
-                if (c < 500) {
-                    kpiCreditsBar.getStyleClass().add("low");
+                Instant now = Instant.now();
+                setCredits(c, now);
+                try {
+                    Config.write(Config.STATE, java.util.Map.of(
+                            "opensky.credits", Long.toString(c), "opensky.creditsAt", now.toString()));
+                } catch (Exception e) {
+                    // not critical: only the start-up value is lost
                 }
             });
+        }
+    }
+
+    private void setCredits(long c, Instant at) {
+        var local = at.atZone(ZoneId.systemDefault());
+        boolean today = local.toLocalDate().equals(LocalDate.now());
+        String when = today ? DateTimeFormatter.ofPattern("HH:mm").format(local)
+                : DateTimeFormatter.ofPattern("d.MM HH:mm").format(local);
+        kpiCredits.setText(NUM.format(c));
+        kpiCreditsNote.setText("z " + NUM.format(DAILY_CREDITS) + " dziennie · stan z " + when);
+        kpiCreditsBar.setProgress(Math.min(1, c / (double) DAILY_CREDITS));
+        kpiCreditsBar.getStyleClass().remove("low");
+        if (c < 500) {
+            kpiCreditsBar.getStyleClass().add("low");
         }
     }
 
