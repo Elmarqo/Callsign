@@ -1,0 +1,17 @@
+# Callsign — typy samolotów na liście wyboru.
+# Jedna linia = jeden typ: kod ICAO (2–4 znaki), potem opcjonalnie nazwa.
+# Linie zaczynające się od # są pomijane. Tylko typy z tej listy są pokazywane w wynikach.
+# Po zapisaniu wybierz „Wczytaj ponownie” na liście typów (albo uruchom aplikację ponownie).
+A319  Airbus A319
+A320  Airbus A320
+A20N  Airbus A320neo
+A321  Airbus A321
+A21N  Airbus A321neo
+A339  Airbus A330-900neo
+A359  Airbus A350-900
+A35K  Airbus A350-1000
+B738  Boeing 737-800
+B38M  Boeing 737 MAX 8
+B77W  Boeing 777-300ER
+B77L  Boeing 777-200LR / 777F
+MD11  McDonnell Douglas MD-11

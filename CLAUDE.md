@@ -101,7 +101,9 @@ Sprawdź w oficjalnej dokumentacji: https://openskynetwork.github.io/opensky-api
 
 ## Filtr typów (TypeFilter)
 
-Użytkownik wpisuje nazwę „ludzką”, aplikacja rozwija ją do kodów ICAO. Mapowanie trzymać w pliku zasobów (`src/main/resources/type-families.json`), nie w kodzie.
+**Decyzja użytkownika 2026-12-12 (zastępuje rodziny poniżej):** typy wybiera się z listy z ptaszkami; lista jest w edytowalnym pliku `~/.callsign/aircraft-types.txt` (jedna linia: kod ICAO + opcjonalna nazwa, `#` = komentarz), tworzonym przy pierwszym uruchomieniu z `src/main/resources/callsign/data/aircraft-types.txt`. Edycja: lista typów → „Edytuj listę…” / „Wczytaj ponownie” albo Ustawienia → „Lista typów samolotów”. Nic nie zaznaczone = wszystkie typy z pliku; typy spoza pliku nigdy nie są pokazywane (liczone jako pominięte).
+
+Pierwotny plan (nieużywany): użytkownik wpisuje nazwę „ludzką”, aplikacja rozwija ją do kodów ICAO. Mapowanie trzymać w pliku zasobów (`src/main/resources/type-families.json`), nie w kodzie.
 
 | Wpis | Kody ICAO |
 |---|---|
@@ -213,7 +215,7 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 
 - Oficjalne API generowania planu wymaga **klucza API od SimBrief** (na wniosek, opisane pod strony WWW) i formularza POST przez ich JS; warunki Navigraph (Developer ToS) ograniczają użycie do symulatorów, wymagają m.in. weryfikacji konta Navigraph użytkownika.
 - Udokumentowane nazwy pól: `orig`, `dest`, `type`, `airline`, `fltnum`, `callsign`, `reg`, `route`, `date`, `deph`/`depm`.
-- **Nieudokumentowane:** `https://www.simbrief.com/system/dispatch.php?orig=…` przekierowuje (302) z zachowaniem parametrów na `https://dispatch.simbrief.com/options/custom?orig=KPHX&dest=KORD&type=A21N&airline=AAL&fltnum=1234` (strona odpowiada 200). Czy pola się wypełniają — niezweryfikowane (wymaga zalogowania w SimBrief w przeglądarce).
+- **Nieudokumentowane:** `https://www.simbrief.com/system/dispatch.php?orig=…` przekierowuje (302) z zachowaniem parametrów na `https://dispatch.simbrief.com/options/custom?orig=KPHX&dest=KORD&type=A21N&airline=AAL&fltnum=1234` (strona odpowiada 200). **Pola się wypełniają — potwierdzone przez użytkownika 2026-12-12** (zalogowany w SimBrief w przeglądarce). Używane przez przycisk „SimBrief” w tabeli (`core/SimBrief`).
 - Dostęp deweloperski Navigraph (client ID/secret) jest **osobny od subskrypcji użytkownika**: mail do dev@navigraph.com z opisem aplikacji, akceptuje zespół Navigraph (darmowe, kwalifikacja projektów hobbystycznych nie jest opisana). Logowanie użytkowników w aplikacji desktopowej: Device Authorization Flow. Subskrypcja użytkownika daje aktualne dane nawigacyjne (AIRAC) „w jego imieniu”, ale nie zastępuje kluczy deweloperskich ani klucza SimBrief API (zgłoszenie przez support SimBrief).
 - Pobranie ostatniego OFP użytkownika: `https://www.simbrief.com/api/xml.fetcher.php?username=…` (`&json=1`), bez klucza.
 - OpenSky nie daje trasy (waypointów) — tylko lotnisko wylotu i szacowaną destynację; trasę układa SimBrief.

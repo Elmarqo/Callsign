@@ -5,6 +5,7 @@ import callsign.core.FlightGrouper;
 import callsign.core.FlightRow;
 import callsign.core.SimBrief;
 import callsign.data.AircraftDatabase;
+import callsign.data.AircraftTypeList;
 import callsign.data.AirlineDirectory;
 import callsign.source.FlightRecord;
 import callsign.source.OpenSkySource;
@@ -79,21 +80,6 @@ public final class MainView {
     private static final int MAX_DAYS = 7;
     private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
     private static final String ALL_AIRLINES = "Wszystkie linie";
-    // ICAO type code → label; the user's selectable list
-    private static final List<String[]> TYPE_CHOICES = List.<String[]>of(
-            new String[] {"A319", "Airbus A319"},
-            new String[] {"A320", "Airbus A320"},
-            new String[] {"A20N", "Airbus A320neo"},
-            new String[] {"A321", "Airbus A321"},
-            new String[] {"A21N", "Airbus A321neo"},
-            new String[] {"A339", "Airbus A330-900neo"},
-            new String[] {"A359", "Airbus A350-900"},
-            new String[] {"A35K", "Airbus A350-1000"},
-            new String[] {"B738", "Boeing 737-800"},
-            new String[] {"B38M", "Boeing 737 MAX 8"},
-            new String[] {"B77W", "Boeing 777-300ER"},
-            new String[] {"B77L", "Boeing 777-200LR / 777F"},
-            new String[] {"MD11", "McDonnell Douglas MD-11"});
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
     private static final DateTimeFormatter SHORT_DAY = DateTimeFormatter.ofPattern("d.MM").withZone(ZoneOffset.UTC);
     private static final NumberFormat NUM = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pl-PL"));
@@ -103,6 +89,8 @@ public final class MainView {
     private final TextField airport = new TextField();
     private final MenuButton typeMenu = new MenuButton();
     private final Set<String> selectedTypes = new LinkedHashSet<>();
+    private List<AircraftTypeList.Type> typeList = List.of();
+    private Set<String> typeCodes = Set.of(); // codes of typeList
     private final ComboBox<String> airlineFilter = new ComboBox<>();
     private final TextField destination = new TextField();
     private final DatePicker fromDate = new DatePicker();
@@ -240,7 +228,7 @@ public final class MainView {
     private Node results() {
         filter.setPromptText("Filtruj: callsign, destynacja, typ, rejestracja…");
         filter.getStyleClass().add("filter-field");
-        Label hidden = new Label("Pomijane są loty bez rozpoznanego typu lub destynacji");
+        Label hidden = new Label("Pomijane są loty bez typu, bez destynacji lub spoza listy typów");
         hidden.getStyleClass().add("hint");
         airlineFilter.getItems().setAll(ALL_AIRLINES);
         airlineFilter.setValue(ALL_AIRLINES);
@@ -427,10 +415,11 @@ public final class MainView {
     }
 
     private void regroup() {
-        // flights without a known type or destination are never listed; no ticks = every known type
+        // only types from the list file are ever shown; no ticks = every type on the list
+        Set<String> allowed = selectedTypes.isEmpty() ? typeCodes : selectedTypes;
         List<FlightRecord> selected = flights.stream()
-                .filter(MainView::listable)
-                .filter(f -> selectedTypes.isEmpty() || selectedTypes.contains(f.typeCode()))
+                .filter(this::listable)
+                .filter(f -> allowed.contains(f.typeCode()))
                 .toList();
         rows.setAll(FlightGrouper.group(selected, airlines));
         updateAirlineChoices();
@@ -446,23 +435,59 @@ public final class MainView {
                 .collect(Collectors.toCollection(TreeSet::new));
         airlineFilter.getItems().setAll(ALL_AIRLINES);
         airlineFilter.getItems().addAll(names);
-        airlineFilter.setValue(names.contains(current) ? current : ALL_AIRLINES);
+        airlineFilter.setValue(current != null && names.contains(current) ? current : ALL_AIRLINES);
         airlineFilter.setDisable(names.isEmpty());
     }
 
     private void buildTypeMenu() {
         typeMenu.setPrefWidth(220);
         typeMenu.getStyleClass().add("type-menu");
-        typeMenu.setTooltip(new Tooltip("Zaznacz jeden lub więcej typów. Nic nie zaznaczone = wszystkie typy."));
+        typeMenu.setTooltip(new Tooltip("Zaznacz jeden lub więcej typów. Nic nie zaznaczone = wszystkie z listy.\n"
+                + "Listę edytujesz w pliku " + AircraftTypeList.FILE));
+        loadTypeList();
+    }
+
+    /** (Re)reads ~/.callsign/aircraft-types.txt, creating it from the default list on first run. */
+    private void loadTypeList() {
+        String problem = null;
+        List<AircraftTypeList.Type> types;
+        try {
+            AircraftTypeList.ensureExists(AircraftTypeList.FILE);
+            AircraftTypeList.Loaded loaded = AircraftTypeList.load(AircraftTypeList.FILE);
+            types = loaded.types();
+            if (loaded.skipped() > 0) {
+                problem = "Lista typów: pominięto " + loaded.skipped() + " błędnych linii w " + AircraftTypeList.FILE;
+            }
+        } catch (Exception e) {
+            types = List.of();
+            problem = "Nie można wczytać listy typów (" + e.getMessage() + ")";
+        }
+        if (types.isEmpty()) { // an empty list would hide every flight
+            types = AircraftTypeList.defaults();
+            problem = (problem == null ? "Lista typów jest pusta" : problem) + " — użyto domyślnej listy";
+        }
+        typeList = types;
+        typeCodes = types.stream().map(AircraftTypeList.Type::code).collect(Collectors.toSet());
+        selectedTypes.retainAll(typeCodes);
+        rebuildTypeMenu();
+        regroup();
+        if (problem != null) {
+            setStatus(problem, true);
+        }
+    }
+
+    private void rebuildTypeMenu() {
+        typeMenu.getItems().clear();
         List<CheckBox> boxes = new java.util.ArrayList<>();
-        for (String[] t : TYPE_CHOICES) {
-            CheckBox box = new CheckBox(t[0] + "   " + t[1]);
+        for (AircraftTypeList.Type t : typeList) {
+            CheckBox box = new CheckBox(t.name().isEmpty() ? t.code() : t.code() + "   " + t.name());
             box.getStyleClass().add("type-check");
+            box.setSelected(selectedTypes.contains(t.code()));
             box.selectedProperty().addListener((o, was, on) -> {
                 if (on) {
-                    selectedTypes.add(t[0]);
+                    selectedTypes.add(t.code());
                 } else {
-                    selectedTypes.remove(t[0]);
+                    selectedTypes.remove(t.code());
                 }
                 updateTypeMenuText();
                 regroup();
@@ -472,17 +497,36 @@ public final class MainView {
             item.setHideOnClick(false); // tick several types without reopening the menu
             typeMenu.getItems().add(item);
         }
-        Button clear = new Button("Wyczyść — wszystkie typy");
+        Button clear = new Button("Wyczyść — wszystkie z listy");
         clear.getStyleClass().add("link-button");
         clear.setOnAction(e -> boxes.forEach(b -> b.setSelected(false)));
         CustomMenuItem clearItem = new CustomMenuItem(clear);
         clearItem.setHideOnClick(false);
-        typeMenu.getItems().addAll(new SeparatorMenuItem(), clearItem);
+        MenuItem edit = new MenuItem("Edytuj listę…");
+        edit.setOnAction(e -> openTypeFile());
+        MenuItem reload = new MenuItem("Wczytaj ponownie");
+        reload.setOnAction(e -> {
+            loadTypeList();
+            if (!status.getStyleClass().contains("error")) {
+                setStatus("Wczytano listę typów: " + typeList.size(), false);
+            }
+        });
+        typeMenu.getItems().addAll(new SeparatorMenuItem(), clearItem, new SeparatorMenuItem(), edit, reload);
         updateTypeMenuText();
     }
 
+    private void openTypeFile() {
+        try {
+            AircraftTypeList.ensureExists(AircraftTypeList.FILE);
+            browser.showDocument(AircraftTypeList.FILE.toUri().toString()); // opens in the system text editor
+            setStatus("Po zapisaniu pliku wybierz „Wczytaj ponownie” na liście typów", false);
+        } catch (Exception e) {
+            setStatus("Nie można otworzyć listy typów: " + e.getMessage(), true);
+        }
+    }
+
     private void updateTypeMenuText() {
-        typeMenu.setText(selectedTypes.isEmpty() ? "Wszystkie typy" : String.join(", ", selectedTypes));
+        typeMenu.setText(selectedTypes.isEmpty() ? "Wszystkie z listy" : String.join(", ", selectedTypes));
     }
 
     private void applyFilters() {
@@ -504,18 +548,22 @@ public final class MainView {
         kpiAirlines.setText(any ? NUM.format(filtered.stream().map(FlightRow::airline).filter(Objects::nonNull)
                 .distinct().count()) : "—");
         long hidden = flights.stream().filter(f -> !listable(f)).count();
-        kpiFlightsNote.setText(any ? "pominięto " + NUM.format(hidden) + " bez typu lub destynacji" : " ");
+        kpiFlightsNote.setText(any ? "pominięto " + NUM.format(hidden) + " (bez typu/destynacji, spoza listy)" : " ");
     }
 
-    private static boolean listable(FlightRecord f) {
-        return f.typeCode() != null && f.destination() != null;
+    /** Shown at all: known type from the list file and a known destination. */
+    private boolean listable(FlightRecord f) {
+        return f.typeCode() != null && f.destination() != null && typeCodes.contains(f.typeCode());
     }
 
     private String summary() {
         long noType = flights.stream().filter(f -> f.typeCode() == null).count();
         long noDest = flights.stream().filter(f -> f.destination() == null).count();
+        long offList = flights.stream()
+                .filter(f -> f.typeCode() != null && f.destination() != null && !typeCodes.contains(f.typeCode()))
+                .count();
         return lastQuery + " — pobrano " + NUM.format(flights.size()) + " lotów; pominięte: bez typu "
-                + NUM.format(noType) + ", bez destynacji " + NUM.format(noDest);
+                + NUM.format(noType) + ", bez destynacji " + NUM.format(noDest) + ", spoza listy " + NUM.format(offList);
     }
 
     private void copySelectedCallsign() {
@@ -643,7 +691,9 @@ public final class MainView {
 
     private void openSettings() {
         Window owner = root.getScene().getWindow();
-        if (SettingsDialog.show(owner)) {
+        boolean saved = SettingsDialog.show(owner, browser);
+        loadTypeList(); // the list file may have been edited from the settings
+        if (saved) {
             setStatus("Zapisano ustawienia", false);
         }
     }

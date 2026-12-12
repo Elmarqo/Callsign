@@ -293,5 +293,6 @@
 
 /* ---------- dialog ---------- */
 .dialog-pane { -fx-background-color: -c-surface; }
+.section-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
 .dialog-pane > .content { -fx-padding: 18 20 8 20; }
 .dialog-pane .header-panel { -fx-background-color: -c-bg; }
