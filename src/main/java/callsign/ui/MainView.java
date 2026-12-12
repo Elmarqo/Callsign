@@ -204,8 +204,8 @@ public final class MainView {
         busy.setMinSize(20, 20);
         busy.setMaxSize(20, 20);
         // Search and Cancel share one slot, so starting a search does not move anything in the bar
-        search.setPrefWidth(104);
-        cancel.setPrefWidth(104);
+        search.setPrefWidth(112);
+        cancel.setPrefWidth(112);
         HBox actions = new HBox(10, new StackPane(search, cancel), busy);
         actions.setAlignment(Pos.CENTER_LEFT);
         formHint.getStyleClass().add("hint");
@@ -238,7 +238,7 @@ public final class MainView {
         hidden.getStyleClass().add("hint");
         airlineFilter.getItems().setAll(ALL_AIRLINES);
         airlineFilter.setValue(ALL_AIRLINES);
-        airlineFilter.setPrefWidth(240);
+        airlineFilter.setPrefWidth(260);
         airlineFilter.setVisibleRowCount(16);
         airlineFilter.setTooltip(new Tooltip("Pokaż tylko jedną linię lotniczą. Lista linii pojawi się po wyszukaniu."));
         airlineFilter.setDisable(true); // only "all airlines" until there are results
@@ -444,7 +444,7 @@ public final class MainView {
     }
 
     private void buildTypeMenu() {
-        typeMenu.setPrefWidth(210);
+        typeMenu.setPrefWidth(220);
         typeMenu.getStyleClass().add("type-menu");
         typeMenu.setTooltip(new Tooltip("Zaznacz jeden lub więcej typów. Nic nie zaznaczone = wszystkie typy."));
         List<CheckBox> boxes = new java.util.ArrayList<>();
