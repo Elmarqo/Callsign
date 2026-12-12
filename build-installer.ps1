@@ -1,5 +1,5 @@
 # Builds the jar and the Windows installer; the version comes only from <version> in pom.xml.
-# Run: pwsh -File build-installer.ps1   (result: target\dist\Callsign-<version>.exe)
+# Run: pwsh -File build-installer.ps1   (result: target\dist\Callsign-Setup-<version>.exe)
 # Needs WiX Toolset 3.14 (jpackage in JDK 21 does not work with WiX 4+): on PATH, or unpacked binaries
 # (wix314-binaries.zip from github.com/wixtoolset/wix3) in %USERPROFILE%\tools\wix314.
 $ErrorActionPreference = 'Stop'
@@ -29,5 +29,7 @@ jpackage --type exe --name Callsign --app-version $version --icon callsign.ico `
     --win-per-user-install --win-menu --win-menu-group Callsign --win-shortcut `
     --win-upgrade-uuid 0ee4531d-d31d-482d-956d-5d2e9911ce0b
 if ($LASTEXITCODE -ne 0) { throw "jpackage: exit code $LASTEXITCODE" }
+# jpackage names it Callsign-<version>.exe; "Setup" says it is the installer
+Move-Item -Force "target\dist\Callsign-$version.exe" "target\dist\Callsign-Setup-$version.exe"
 
-Write-Host "Built Callsign ${version}: target\dist\Callsign-$version.exe"
+Write-Host "Built Callsign ${version}: target\dist\Callsign-Setup-$version.exe"
