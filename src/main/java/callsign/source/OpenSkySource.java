@@ -12,8 +12,10 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.OptionalLong;
 
 /** OpenSky Network REST API with OAuth2 client credentials. */
 public final class OpenSkySource implements FlightDataSource {
@@ -29,6 +31,7 @@ public final class OpenSkySource implements FlightDataSource {
     private final AircraftDatabase aircraft;
     private String token;
     private Instant tokenExpiry = Instant.EPOCH;
+    private volatile Long remainingCredits;
 
     public OpenSkySource(String clientId, String clientSecret, AircraftDatabase aircraft) {
         this.clientId = clientId;
@@ -51,8 +54,30 @@ public final class OpenSkySource implements FlightDataSource {
         return "OpenSky Network";
     }
 
+    /** Credits left in the flights bucket after the last request, if OpenSky reported it. */
+    public OptionalLong remainingCredits() {
+        Long r = remainingCredits;
+        return r == null ? OptionalLong.empty() : OptionalLong.of(r);
+    }
+
+    /**
+     * Splits the window into chunks within two UTC calendar days: a chunk touching 1-2 days costs
+     * 30 credits, one window over 7 days ~480 (see CLAUDE.md, "Ustalenia").
+     */
     @Override
     public List<FlightRecord> departures(String airportIcao, Instant from, Instant to)
+            throws IOException, InterruptedException {
+        List<FlightRecord> all = new ArrayList<>();
+        for (Instant start = from; start.isBefore(to); ) {
+            Instant next = start.truncatedTo(ChronoUnit.DAYS).plus(2, ChronoUnit.DAYS);
+            Instant end = next.isBefore(to) ? next : to;
+            all.addAll(fetchDepartures(airportIcao, start, end.minusSeconds(1))); // end is inclusive
+            start = end;
+        }
+        return all;
+    }
+
+    private List<FlightRecord> fetchDepartures(String airportIcao, Instant from, Instant to)
             throws IOException, InterruptedException {
         URI uri = URI.create(API + "/flights/departure?airport=" + enc(airportIcao)
                 + "&begin=" + from.getEpochSecond() + "&end=" + to.getEpochSecond());
@@ -63,6 +88,7 @@ public final class OpenSkySource implements FlightDataSource {
             }
             resp = get(uri);
         }
+        resp.headers().firstValueAsLong("X-Rate-Limit-Remaining").ifPresent(r -> remainingCredits = r);
         return switch (resp.statusCode()) {
             case 200 -> parseDepartures(resp.body(), aircraft);
             case 404 -> List.of(); // no flights in the window

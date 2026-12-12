@@ -1,0 +1,544 @@
+package callsign.ui;
+
+import callsign.config.Config;
+import callsign.core.FlightGrouper;
+import callsign.core.FlightRow;
+import callsign.data.AircraftDatabase;
+import callsign.source.FlightRecord;
+import callsign.source.OpenSkySource;
+import java.nio.file.Files;
+import java.text.NumberFormat;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
+import javafx.concurrent.Task;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Hyperlink;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.Tooltip;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
+import javafx.scene.input.MouseButton;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.stage.Window;
+
+/** The single main window: search form, results table, status bar. */
+public final class MainView {
+    private static final int MAX_DAYS = 7;
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
+    private static final DateTimeFormatter SHORT_DAY = DateTimeFormatter.ofPattern("d.MM").withZone(ZoneOffset.UTC);
+    private static final NumberFormat NUM = NumberFormat.getIntegerInstance(Locale.forLanguageTag("pl-PL"));
+
+    private final BorderPane root = new BorderPane();
+
+    private final TextField airport = new TextField();
+    private final TextField types = new TextField();
+    private final DatePicker fromDate = new DatePicker();
+    private final DatePicker toDate = new DatePicker();
+    private final ToggleGroup quickRange = new ToggleGroup();
+    private final Button search = new Button("Szukaj");
+    private final Button cancel = new Button("Anuluj");
+    private final ProgressIndicator busy = new ProgressIndicator();
+    private final Label formHint = new Label();
+
+    private final TextField filter = new TextField();
+    private final CheckBox showUnknown = new CheckBox("Pokaż nieznane typy");
+    private final Label count = new Label();
+    private final TableView<FlightRow> table = new TableView<>();
+    private final Label placeholder = new Label("Wpisz lotnisko (ICAO) i naciśnij Szukaj");
+    private final ObservableList<FlightRow> rows = FXCollections.observableArrayList();
+    private final FilteredList<FlightRow> filtered = new FilteredList<>(rows);
+
+    private final Label status = new Label("Gotowe");
+    private final Label credits = new Label();
+    private final Label dbInfo = new Label();
+    private final Hyperlink refreshDb = new Hyperlink("Odśwież");
+
+    private final SimpleBooleanProperty running = new SimpleBooleanProperty(false);
+    private final SimpleBooleanProperty dbReady = new SimpleBooleanProperty(false);
+    private volatile AircraftDatabase aircraft;
+    private Task<?> currentTask;
+    private List<FlightRecord> flights = List.of();
+    private String lastQuery = "";
+
+    public MainView() {
+        root.setTop(new VBox(header(), searchBar()));
+        root.setCenter(results());
+        root.setBottom(statusBar());
+        wireBehaviour();
+        setRange(MAX_DAYS);
+        loadAircraft(false);
+    }
+
+    public Parent root() {
+        return root;
+    }
+
+    public Node initialFocus() {
+        return airport;
+    }
+
+    // ---------------------------------------------------------------- layout
+
+    private Node header() {
+        Label title = new Label("Callsign");
+        title.getStyleClass().add("app-title");
+        Label subtitle = new Label("Realne rejsy z lotniska — do planowania lotów VATSIM / MSFS");
+        subtitle.getStyleClass().add("app-subtitle");
+        Button settings = new Button("Ustawienia");
+        settings.setOnAction(e -> openSettings());
+        HBox box = new HBox(title, subtitle, spacer(), settings);
+        box.setAlignment(Pos.BASELINE_LEFT);
+        box.getStyleClass().add("header");
+        return box;
+    }
+
+    private Node searchBar() {
+        airport.setPromptText("KPHX");
+        airport.setPrefColumnCount(5);
+        airport.setTextFormatter(new TextFormatter<String>(c -> {
+            c.setText(c.getText().toUpperCase(Locale.ROOT).replaceAll("[^A-Z0-9]", ""));
+            return c.getControlNewText().length() <= 4 ? c : null;
+        }));
+        airport.setTooltip(new Tooltip("Kod ICAO lotniska wylotu, 4 znaki"));
+
+        types.setPromptText("np. A21N, A321 — puste = wszystkie");
+        types.setPrefColumnCount(20);
+        types.setTooltip(new Tooltip("Kody ICAO typów oddzielone przecinkiem. Filtr działa od razu, bez ponownego pobierania."));
+
+        HBox segmented = new HBox();
+        segmented.getStyleClass().add("segmented");
+        for (int days : new int[] {1, 3, 7}) {
+            ToggleButton b = new ToggleButton(days == 1 ? "1 dzień" : days + " dni");
+            b.setUserData(days);
+            b.setToggleGroup(quickRange);
+            b.setOnAction(e -> {
+                setRange(days);
+                b.setSelected(true); // clicking the active segment must not leave none selected
+            });
+            segmented.getChildren().add(b);
+        }
+        segmented.getChildren().get(0).getStyleClass().add("first");
+        segmented.getChildren().get(2).getStyleClass().add("last");
+
+        Label dash = new Label("–");
+        HBox dates = new HBox(8, fromDate, dash, toDate);
+        dates.setAlignment(Pos.CENTER_LEFT);
+        HBox period = new HBox(12, segmented, dates);
+        period.setAlignment(Pos.CENTER_LEFT);
+
+        search.getStyleClass().add("primary");
+        search.setDefaultButton(true);
+        cancel.setCancelButton(true);
+        busy.setPrefSize(20, 20);
+        busy.setMaxSize(20, 20);
+        HBox actions = new HBox(10, search, cancel, busy, formHint);
+        actions.setAlignment(Pos.CENTER_LEFT);
+        formHint.getStyleClass().add("hint");
+
+        HBox bar = new HBox(
+                field("LOTNISKO", airport),
+                field("TYP SAMOLOTU", types),
+                field("OKRES (UTC)", period),
+                field(" ", actions));
+        bar.getStyleClass().add("search-bar");
+        bar.setAlignment(Pos.BOTTOM_LEFT);
+        return bar;
+    }
+
+    private Node results() {
+        filter.setPromptText("Filtruj: callsign, destynacja, typ, rejestracja…");
+        filter.getStyleClass().add("filter-field");
+        showUnknown.setSelected(true);
+        showUnknown.setTooltip(new Tooltip("Loty samolotów, których nie ma w bazie OpenSky (typ nieznany)"));
+        count.getStyleClass().add("count");
+        HBox toolbar = new HBox(filter, showUnknown, spacer(), count);
+        toolbar.getStyleClass().add("results-toolbar");
+        toolbar.setAlignment(Pos.CENTER_LEFT);
+
+        buildTable();
+        VBox box = new VBox(toolbar, table);
+        VBox.setVgrow(table, Priority.ALWAYS);
+        box.getStyleClass().add("results");
+        return box;
+    }
+
+    private void buildTable() {
+        table.getColumns().addAll(List.of(
+                column("CALLSIGN", FlightRow::callsign, s -> s, 120, "strong", "mono"),
+                column("NR LOTU", FlightRow::flightNumber, s -> s, 90, "mono"),
+                column("LINIA", FlightRow::airline, s -> s, 200),
+                column("DESTYNACJA", FlightRow::destination, s -> s, 110, "mono"),
+                column("TYP", FlightRow::typeCodes, s -> s, 120, "mono"),
+                column("WIDZIANY", FlightRow::count, n -> n + "×", 90, "numeric"),
+                column("OSTATNIO", FlightRow::lastSeen, DAY::format, 110, "mono"),
+                column("REJESTRACJA", FlightRow::registration, s -> s, 120, "mono")));
+        table.getColumns().get(5).getStyleClass().add("numeric");
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+
+        SortedList<FlightRow> sorted = new SortedList<>(filtered); // unsorted = grouper order (most seen first)
+        sorted.comparatorProperty().bind(table.comparatorProperty());
+        table.setItems(sorted);
+        placeholder.getStyleClass().add("placeholder");
+        placeholder.setWrapText(true);
+        table.setPlaceholder(placeholder);
+
+        MenuItem copy = new MenuItem("Kopiuj callsign");
+        copy.setAccelerator(new KeyCodeCombination(KeyCode.C, KeyCombination.SHORTCUT_DOWN));
+        copy.setOnAction(e -> copySelectedCallsign());
+        table.setContextMenu(new ContextMenu(copy));
+        table.setRowFactory(tv -> {
+            TableRow<FlightRow> row = new TableRow<>();
+            row.setOnMouseClicked(e -> {
+                if (e.getButton() == MouseButton.PRIMARY && e.getClickCount() == 2 && !row.isEmpty()) {
+                    copySelectedCallsign();
+                }
+            });
+            return row;
+        });
+        table.setOnKeyPressed(e -> {
+            if (copy.getAccelerator().match(e)) {
+                copySelectedCallsign();
+            }
+        });
+    }
+
+    private Node statusBar() {
+        HBox bar = new HBox(status, spacer(), new Label("Źródło: OpenSky Network"), separator(), credits, separator(),
+                dbInfo, refreshDb);
+        bar.getStyleClass().add("status-bar");
+        bar.setAlignment(Pos.CENTER_LEFT);
+        credits.setText("Kredyty: —");
+        credits.setTooltip(new Tooltip("Pozostałe kredyty OpenSky na dziś (limit 4000)"));
+        refreshDb.setTooltip(new Tooltip("Pobierz najnowszą bazę samolotów OpenSky (~100 MB)"));
+        refreshDb.setOnAction(e -> loadAircraft(true));
+        return bar;
+    }
+
+    // ---------------------------------------------------------------- behaviour
+
+    private void wireBehaviour() {
+        search.setOnAction(e -> search());
+        cancel.setOnAction(e -> {
+            if (currentTask != null) {
+                currentTask.cancel();
+            }
+        });
+        cancel.visibleProperty().bind(running);
+        cancel.managedProperty().bind(running);
+        busy.visibleProperty().bind(running);
+        busy.managedProperty().bind(running);
+        refreshDb.disableProperty().bind(running.or(dbReady.not()));
+
+        airport.textProperty().addListener((o, a, b) -> validate());
+        fromDate.valueProperty().addListener((o, a, b) -> onDatesChanged());
+        toDate.valueProperty().addListener((o, a, b) -> onDatesChanged());
+        running.addListener((o, a, b) -> validate());
+        dbReady.addListener((o, a, b) -> validate());
+
+        types.textProperty().addListener((o, a, b) -> regroup());
+        showUnknown.selectedProperty().addListener((o, a, b) -> regroup());
+        filter.textProperty().addListener((o, a, b) -> applyTextFilter());
+        filtered.addListener((javafx.collections.ListChangeListener<FlightRow>) c -> updateCount());
+        updateCount();
+    }
+
+    private void setRange(int days) {
+        LocalDate today = LocalDate.now(ZoneOffset.UTC);
+        toDate.setValue(today);
+        fromDate.setValue(today.minusDays(days - 1));
+    }
+
+    private void onDatesChanged() {
+        LocalDate from = fromDate.getValue();
+        LocalDate to = toDate.getValue();
+        int days = from == null || to == null ? -1 : (int) ChronoUnit.DAYS.between(from, to) + 1;
+        boolean endsToday = LocalDate.now(ZoneOffset.UTC).equals(to);
+        quickRange.getToggles().forEach(t -> t.setSelected(endsToday && t.getUserData().equals(days)));
+        validate();
+    }
+
+    /** Enables Search only for a complete, valid query and says why not otherwise. */
+    private void validate() {
+        String problem = null;
+        LocalDate from = fromDate.getValue();
+        LocalDate to = toDate.getValue();
+        if (airport.getText().length() != 4) {
+            problem = airport.getText().isEmpty() ? "" : "Kod ICAO ma 4 znaki";
+        } else if (from == null || to == null) {
+            problem = "Wybierz okres";
+        } else if (from.isAfter(to)) {
+            problem = "Data „od” jest po dacie „do”";
+        } else if (to.isAfter(LocalDate.now(ZoneOffset.UTC))) {
+            problem = "Okres nie może kończyć się w przyszłości";
+        } else if (ChronoUnit.DAYS.between(from, to) + 1 > MAX_DAYS) {
+            problem = "Maksymalnie " + MAX_DAYS + " dni";
+        } else if (!dbReady.get()) {
+            problem = "Czekam na bazę samolotów…";
+        }
+        search.setDisable(problem != null || running.get());
+        formHint.setText(running.get() || problem == null ? "" : problem);
+        formHint.getStyleClass().remove("error");
+        if (problem != null && !problem.isEmpty() && dbReady.get()) {
+            formHint.getStyleClass().add("error");
+        }
+    }
+
+    private void search() {
+        String apt = airport.getText();
+        LocalDate fromDay = fromDate.getValue();
+        LocalDate toDay = toDate.getValue();
+        Instant from = fromDay.atStartOfDay(ZoneOffset.UTC).toInstant();
+        Instant dayAfter = toDay.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
+        Instant to = dayAfter.isAfter(Instant.now()) ? Instant.now() : dayAfter;
+        AircraftDatabase db = aircraft;
+
+        AtomicReference<OpenSkySource> source = new AtomicReference<>();
+        Task<List<FlightRecord>> task = new Task<>() {
+            @Override
+            protected List<FlightRecord> call() throws Exception {
+                source.set(OpenSkySource.fromConfig(Config.load(), db));
+                return source.get().departures(apt, from, to);
+            }
+        };
+        task.setOnSucceeded(e -> {
+            flights = task.getValue();
+            lastQuery = apt + " · " + SHORT_DAY.format(from) + "–" + SHORT_DAY.format(toDay.atStartOfDay(ZoneOffset.UTC));
+            regroup();
+            placeholder.setText("Brak lotów dla tych kryteriów");
+            setStatus(summary(), false);
+            showCredits(source.get());
+            finish();
+        });
+        task.setOnFailed(e -> {
+            String msg = task.getException().getMessage();
+            setStatus(msg == null ? task.getException().toString() : msg, true);
+            showCredits(source.get());
+            if (rows.isEmpty()) {
+                placeholder.setText(status.getText());
+                placeholder.getStyleClass().add("error");
+            }
+            finish();
+        });
+        task.setOnCancelled(e -> {
+            setStatus("Anulowano", false);
+            if (rows.isEmpty()) {
+                placeholder.setText("Wyszukiwanie anulowane");
+            }
+            finish();
+        });
+
+        placeholder.getStyleClass().remove("error");
+        placeholder.setText("Pobieranie odlotów z " + apt + "…");
+        setStatus("Pobieranie odlotów z OpenSky…", false);
+        start(task, "opensky-search");
+    }
+
+    private void regroup() {
+        Set<String> wanted = Arrays.stream(types.getText().toUpperCase(Locale.ROOT).split("[,;\\s]+"))
+                .filter(s -> !s.isEmpty()).collect(Collectors.toSet());
+        boolean unknown = showUnknown.isSelected();
+        List<FlightRecord> selected = flights.stream()
+                .filter(f -> f.typeCode() == null ? unknown : wanted.isEmpty() || wanted.contains(f.typeCode()))
+                .toList();
+        rows.setAll(FlightGrouper.group(selected));
+        if (!flights.isEmpty()) {
+            setStatus(summary(), false);
+        }
+    }
+
+    private void applyTextFilter() {
+        String q = filter.getText().trim().toLowerCase(Locale.ROOT);
+        filtered.setPredicate(q.isEmpty() ? null : r -> Stream.of(
+                        r.callsign(), r.flightNumber(), r.airline(), r.destination(), r.typeCodes(), r.registration())
+                .anyMatch(v -> v != null && v.toLowerCase(Locale.ROOT).contains(q)));
+    }
+
+    private void updateCount() {
+        int flightsShown = filtered.stream().mapToInt(FlightRow::count).sum();
+        count.setText(rows.isEmpty() ? "" : NUM.format(filtered.size()) + " rejsów · " + NUM.format(flightsShown) + " lotów");
+    }
+
+    private String summary() {
+        long noType = flights.stream().filter(f -> f.typeCode() == null).count();
+        long noDest = flights.stream().filter(f -> f.destination() == null).count();
+        return lastQuery + " — " + NUM.format(flights.size()) + " lotów, bez typu: " + NUM.format(noType)
+                + ", bez destynacji: " + NUM.format(noDest);
+    }
+
+    private void copySelectedCallsign() {
+        FlightRow row = table.getSelectionModel().getSelectedItem();
+        if (row == null || row.callsign() == null) {
+            return;
+        }
+        ClipboardContent content = new ClipboardContent();
+        content.putString(row.callsign());
+        Clipboard.getSystemClipboard().setContent(content);
+        setStatus("Skopiowano " + row.callsign() + " do schowka", false);
+    }
+
+    private void loadAircraft(boolean download) {
+        dbReady.set(false);
+        Task<AircraftDatabase> task = new Task<>() {
+            @Override
+            protected AircraftDatabase call() throws Exception {
+                if (download || !Files.exists(AircraftDatabase.FILE)) {
+                    updateMessage("Pobieranie bazy samolotów (~100 MB)…");
+                    AircraftDatabase.download(AircraftDatabase.FILE);
+                }
+                updateMessage("Wczytywanie bazy samolotów…");
+                return AircraftDatabase.load(AircraftDatabase.FILE);
+            }
+        };
+        dbInfo.textProperty().bind(task.messageProperty());
+        task.setOnSucceeded(e -> {
+            aircraft = task.getValue();
+            dbInfo.textProperty().unbind();
+            dbInfo.setText("Baza samolotów: " + NUM.format(aircraft.size()));
+            dbReady.set(true);
+            finish();
+        });
+        task.setOnFailed(e -> {
+            if (aircraft == null) {
+                aircraft = AircraftDatabase.empty(); // still usable, just without types
+            }
+            dbInfo.textProperty().unbind();
+            dbInfo.setText("Baza samolotów niedostępna");
+            setStatus("Baza samolotów: " + task.getException().getMessage(), true);
+            dbReady.set(true);
+            finish();
+        });
+        task.setOnCancelled(e -> {
+            if (aircraft == null) {
+                aircraft = AircraftDatabase.empty();
+            }
+            dbInfo.textProperty().unbind();
+            dbInfo.setText(aircraft.size() > 0 ? "Baza samolotów: " + NUM.format(aircraft.size())
+                    : "Baza samolotów niedostępna");
+            setStatus("Przerwano pobieranie bazy samolotów", false);
+            dbReady.set(true);
+            finish();
+        });
+        start(task, "aircraft-db");
+    }
+
+    private void start(Task<?> task, String name) {
+        currentTask = task;
+        running.set(true);
+        Thread t = new Thread(task, name);
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private void finish() {
+        currentTask = null;
+        running.set(false);
+    }
+
+    private void showCredits(OpenSkySource source) {
+        if (source != null) {
+            source.remainingCredits().ifPresent(c -> credits.setText("Kredyty: " + NUM.format(c)));
+        }
+    }
+
+    private void setStatus(String text, boolean error) {
+        status.setText(text);
+        status.getStyleClass().remove("error");
+        if (error) {
+            status.getStyleClass().add("error");
+        }
+    }
+
+    private void openSettings() {
+        Window owner = root.getScene().getWindow();
+        if (SettingsDialog.show(owner)) {
+            setStatus("Zapisano ustawienia", false);
+        }
+    }
+
+    // ---------------------------------------------------------------- helpers
+
+    private static <T> TableColumn<FlightRow, T> column(String title, Function<FlightRow, T> value,
+            Function<T, String> format, double width, String... cellClasses) {
+        TableColumn<FlightRow, T> col = new TableColumn<>(title);
+        col.setCellValueFactory(cd -> new ReadOnlyObjectWrapper<>(value.apply(cd.getValue())));
+        col.setCellFactory(c -> new TableCell<>() {
+            {
+                getStyleClass().addAll(cellClasses);
+            }
+
+            @Override
+            protected void updateItem(T item, boolean empty) {
+                super.updateItem(item, empty);
+                getStyleClass().remove("missing");
+                if (empty) {
+                    setText(null);
+                } else if (item == null) {
+                    setText("—");
+                    getStyleClass().add("missing");
+                } else {
+                    setText(format.apply(item));
+                }
+            }
+        });
+        col.setPrefWidth(width);
+        return col;
+    }
+
+    private static Node field(String label, Node control) {
+        Label l = new Label(label);
+        l.getStyleClass().add("field-label");
+        return new VBox(6, l, control);
+    }
+
+    private static Region spacer() {
+        Region r = new Region();
+        HBox.setHgrow(r, Priority.ALWAYS);
+        return r;
+    }
+
+    private static Region separator() {
+        Region r = new Region();
+        r.getStyleClass().add("status-sep");
+        return r;
+    }
+}

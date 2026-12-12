@@ -40,6 +40,11 @@ public final class AircraftDatabase {
         this.byIcao24 = byIcao24;
     }
 
+    /** Used when the database cannot be loaded: every type is then unknown. */
+    public static AircraftDatabase empty() {
+        return new AircraftDatabase(Map.of());
+    }
+
     public Optional<Aircraft> find(String icao24) {
         return icao24 == null ? Optional.empty() : Optional.ofNullable(byIcao24.get(icao24.toLowerCase(Locale.ROOT)));
     }

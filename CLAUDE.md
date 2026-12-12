@@ -194,6 +194,22 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Pokrycie: KPHX 2026-12-11 — **550 z 622 lotów (88%) ma typ**; 72 bez typu (brak w bazie lub pusty `typecode`).
 - Lokalna kopia: `~/.callsign/aircraft-database.csv`; wczytanie ~1,6 s (587 tys. wpisów z typem lub rejestracją).
 
-### Uruchamianie CLI
+### Dzielenie okna na kawałki (zmierzone 2026-12-12)
+
+- `OpenSkySource.departures` dzieli okno na kawałki mieszczące się w 2 dniach UTC (koniec kawałka −1 s, żeby nie dotknąć trzeciego dnia). **7 dni = 4 zapytania = 120 kredytów** (zmierzone: 3850 → 3730), zamiast ~480 jednym zapytaniem.
+- KPHX, 6–12.12 (7 dni): 4190 lotów, 478 bez typu, 121 bez destynacji, 1329 grup callsign+destynacja.
+
+### SimBrief (dokumentacja Navigraph, sprawdzone 2026-12-12)
+
+- Oficjalne API generowania planu wymaga **klucza API od SimBrief** (na wniosek, opisane pod strony WWW) i formularza POST przez ich JS; warunki Navigraph (Developer ToS) ograniczają użycie do symulatorów, wymagają m.in. weryfikacji konta Navigraph użytkownika.
+- Udokumentowane nazwy pól: `orig`, `dest`, `type`, `airline`, `fltnum`, `callsign`, `reg`, `route`, `date`, `deph`/`depm`.
+- **Nieudokumentowane:** `https://www.simbrief.com/system/dispatch.php?orig=…` przekierowuje (302) z zachowaniem parametrów na `https://dispatch.simbrief.com/options/custom?orig=KPHX&dest=KORD&type=A21N&airline=AAL&fltnum=1234` (strona odpowiada 200). Czy pola się wypełniają — niezweryfikowane (wymaga zalogowania w SimBrief w przeglądarce).
+- Pobranie ostatniego OFP użytkownika: `https://www.simbrief.com/api/xml.fetcher.php?username=…` (`&json=1`), bez klucza.
+- OpenSky nie daje trasy (waypointów) — tylko lotnisko wylotu i szacowaną destynację; trasę układa SimBrief.
+
+### Uruchamianie
+
+- GUI: `mvn javafx:run`
+- CLI
 
 `mvn -q compile exec:java -Dexec.mainClass=callsign.DeparturesCli -Dexec.args="KPHX 1"` (lotnisko, liczba pełnych dni UTC).

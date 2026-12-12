@@ -32,6 +32,22 @@ public final class Config {
         return new Config(props, System.getenv());
     }
 
+    /** Writes the given keys into config.properties, keeping the other entries already there. */
+    public static void save(Map<String, String> values) throws IOException {
+        Path path = DIR.resolve("config.properties");
+        Properties props = new Properties();
+        if (Files.exists(path)) {
+            try (Reader r = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+                props.load(r);
+            }
+        }
+        props.putAll(values);
+        Files.createDirectories(DIR);
+        try (var w = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+            props.store(w, "Callsign settings");
+        }
+    }
+
     public Optional<String> get(String key, String envVar) {
         String value = env.get(envVar);
         if (value == null || value.isBlank()) {
