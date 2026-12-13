@@ -1,0 +1,52 @@
+package callsign.data;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+/** Airport ICAO code → label (city and name), from the bundled airports.csv (OurAirports, public domain). */
+public final class AirportDirectory {
+    private final Map<String, String> byIcao;
+
+    private AirportDirectory(Map<String, String> byIcao) {
+        this.byIcao = byIcao;
+    }
+
+    public static AirportDirectory bundled() {
+        try (Reader in = new InputStreamReader(
+                AirportDirectory.class.getResourceAsStream("/callsign/data/airports.csv"), StandardCharsets.UTF_8)) {
+            return parse(in);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** Lines "icao,label"; the label is the rest of the line, so it may contain commas. */
+    static AirportDirectory parse(Reader in) throws IOException {
+        Map<String, String> map = new HashMap<>();
+        BufferedReader r = new BufferedReader(in);
+        for (String line; (line = r.readLine()) != null; ) {
+            String[] p = line.split(",", 2);
+            if (line.startsWith("#") || line.startsWith("icao,") || p.length < 2 || p[0].isBlank()) {
+                continue;
+            }
+            map.put(p[0].trim(), p[1].trim());
+        }
+        return new AirportDirectory(map);
+    }
+
+    public Optional<String> label(String icao) {
+        return icao == null ? Optional.empty() : Optional.ofNullable(byIcao.get(icao));
+    }
+
+    /** "LIRF – Rome–Fiumicino Leonardo da Vinci", or just the code when the airport is not known. */
+    public String describe(String icao) {
+        return label(icao).map(l -> icao + " – " + l).orElse(icao);
+    }
+}

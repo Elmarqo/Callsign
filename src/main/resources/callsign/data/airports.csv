@@ -1,0 +1,5803 @@
+# Airport ICAO -> label (city + name). Source: OurAirports, https://ourairports.com/data/ (public domain).
+# Kept: 4-letter ICAO codes of large/medium airports or with scheduled service. Edit by hand if needed.
+icao,label
+AGGA,Auki Gwaunaru'u
+AGGB,Bellona/Anua
+AGGC,Choiseul Bay
+AGGE,Ballalae
+AGGF,Fera Island Fera/Maringe
+AGGH,Honiara
+AGGK,Kirakira Ngorangora
+AGGL,Santa Cruz/Graciosa Bay/Luova
+AGGM,Munda
+AGGN,Gizo Nusatupe
+AGGO,Stirling Island Mono
+AGGR,Rennell Island Rennell/Tingoa
+AGGT,Santa Ana Island Santa Ana
+AGGU,Marau
+AGGV,Suavanao
+AGGY,Yandina
+AGKG,Kagau Island Kaghau
+AGOB,Manaoba
+AGOK,Gatokae Aerodrome
+AGRM,Ramata
+ANYN,Yaren Nauru
+AQBC,Zucchelli Station Boulder Clay Runway
+AYBA,Baimuru
+AYBK,Buka Island Buka
+AYBM,Balimo
+AYCH,Kundiawa Chimbu
+AYDU,Daru
+AYET,Bosset
+AYGA,Goronka Goroka
+AYGN,Gurney
+AYGR,Popondetta Girua
+AYGT,Gasmata Island
+AYHK,Kimbe Hoskins
+AYIQ,Kieta Aropa
+AYKA,Losuia
+AYKI,Kiunga
+AYKK,Kikori
+AYKM,Kerema
+AYKV,Kavieng
+AYKY,Londolovit
+AYLM,Lake Murray
+AYMD,Madang
+AYMH,Mount Hagen Kagamuga
+AYMN,Mendi
+AYMO,Manus Island Momote
+AYMR,Moro
+AYMS,Misima Island
+AYNZ,Lae Nadzab Tomodachi
+AYOB,Obo
+AYPY,Port Moresby Jacksons
+AYSS,Sasereme
+AYTA,Tari
+AYTB,Tabubil
+AYTI,Tapini
+AYTK,Kokopo Tokua
+AYTU,Tufi
+AYVN,Vanimo
+AYWD,Wapenamanda
+AYWK,Wewak
+BGAA,Aasiaat
+BGAG,Aappilattoq Heliport
+BGAM,Tasiilaq Heliport
+BGAP,Alluitsup Paa Heliport
+BGAQ,Aappilattoq Heliport
+BGAS,Ammassivik Heliport
+BGAT,Attu Heliport
+BGBW,Narsarsuaq
+BGCH,Qasigiannguit Heliport
+BGCO,Neerlerit Inaat
+BGET,Eqalugaarsuit Heliport
+BGFD,Narsarmijit Heliport
+BGGD,Kangilinnguit Heliport
+BGGH,Nuuk
+BGGN,Qeqertarsuaq Heliport
+BGIA,Ikerasak Heliport
+BGIG,Iginniarfik Heliport
+BGIK,Ikerassaarsuk Heliport
+BGIL,Ilimanaq Heliport
+BGIN,Innarsuit Heliport
+BGIS,Isortoq Heliport
+BGIT,Ikamiut Heliport
+BGJN,Ilulissat
+BGKA,Kangaatsiaq Heliport
+BGKK,Kulusuk
+BGKL,Upernavik Kujalleq Heliport
+BGKM,Kuummiut Heliport
+BGKS,Kangersuatsiaq Heliport
+BGKT,Kitsissuarsuit Heliport
+BGLL,Illorsuit Heliport
+BGMQ,Maniitsoq
+BGNK,Niaqornaarsuk Heliport
+BGNN,Nanortalik Heliport
+BGNQ,Nuugaatsiaq Heliport
+BGNS,Narsaq Heliport
+BGNT,Niaqornat Heliport
+BGPT,Paamiut
+BGQE,Qeqertaq Heliport
+BGQO,Qaqortoq
+BGQQ,Qaanaaq
+BGQT,Qassimiut Heliport
+BGSC,Ittoqqortoormiit Heliport
+BGSF,Kangerlussuaq
+BGSG,Sermiligaaq Heliport
+BGSI,Siorapaluk Heliport
+BGSO,Saarloq Heliport
+BGSQ,Saqqaq Heliport
+BGSS,Sisimiut
+BGST,Saattut Heliport
+BGSV,Savissivik Heliport
+BGTA,Tasiusaq Heliport
+BGTL,Pituffik Space Base
+BGTN,Tiniteqilaaq Heliport
+BGTQ,Tasiusak Tasiusaq Heliport
+BGUK,Upernavik
+BGUM,Uummannaq Heliport
+BGUQ,Uummannaq Qaarsut
+BGUT,Ukkusissat Heliport
+BIAR,Akureyri
+BIBD,Bildudalur
+BIEG,Egilsstaðir
+BIGR,Grímsey/Sandvík Grímsey
+BIHN,Höfn Hornafjörður
+BIHU,Húsavík
+BIIS,Ísafjörður
+BIKF,Reykjavík Keflavik
+BIRK,Reykjavík Domestic
+BIRL,Myvatn Mývatn
+BISI,Siglufjörður
+BITN,Þórshöfn
+BIVM,Vestmannaeyjar
+BIVO,Vopnafjörður
+BKPR,Prishtina Priština Adem Jashari
+CBBC,Bella Bella (Campbell Island)
+CRHA,Streatham Reef Hueston Airfield
+CYAB,Arctic Bay
+CYAC,Cat Lake
+CYAG,Fort Frances Municipal
+CYAH,La Grande-4
+CYAL,Alert Bay
+CYAM,Sault Ste Marie
+CYAQ,Kasabonika
+CYAS,Kangirsuk
+CYAT,Attawapiskat
+CYAV,Winnipeg/Saint Andrews Winnipeg / St. Andrews
+CYAY,St. Anthony
+CYAZ,Tofino / Long Beach
+CYBB,Kugaaruk
+CYBC,Baie-Comeau
+CYBD,Bella Coola
+CYBE,Uranium City
+CYBF,Bonnyville
+CYBG,Saguenay-Bagotville
+CYBK,Baker Lake
+CYBL,Campbell River
+CYBQ,Tadoule Lake
+CYBR,Brandon Municipal
+CYBT,Brochet
+CYBU,Nipawin
+CYBV,Berens River
+CYBW,Calgary / Springbank
+CYBX,Lourdes-de-Blanc-Sablon
+CYCA,Cartwright
+CYCB,Cambridge Bay
+CYCC,Cornwall
+CYCD,Nanaimo
+CYCE,Huron Park Centralia / James T. Field Memorial Aerodrome
+CYCG,Castlegar/West Kootenay
+CYCH,Miramichi
+CYCL,Charlo
+CYCN,Cochrane
+CYCO,Kugluktuk
+CYCP,Blue River
+CYCQ,Chetwynd
+CYCR,Cross Lake (Charlie Sinclair Memorial)
+CYCS,Chesterfield Inlet
+CYCY,Clyde River
+CYDA,Dawson City
+CYDB,Burwash Landing Burwash
+CYDF,Deer Lake
+CYDL,Dease Lake
+CYDM,Ross River
+CYDN,Dauphin Barker
+CYDO,Dolbeau-Saint-Felicien
+CYDP,Nain
+CYDQ,Dawson Creek
+CYEE,Midland Huronia
+CYEG,Edmonton
+CYEK,Arviat
+CYEL,Elliot Lake Municipal
+CYEM,Sheguiandah Manitoulin East Municipal
+CYEN,Estevan
+CYER,Fort Severn
+CYET,Edson
+CYEV,Inuvik Mike Zubko
+CYEY,Amos/Magny
+CYFA,Fort Albany
+CYFB,Iqaluit
+CYFC,Fredericton
+CYFD,Brantford Municipal
+CYFE,Forestville
+CYFH,Fort Hope
+CYFJ,La Macaza Mont-Tremblant
+CYFO,Flin Flon
+CYFR,Fort Resolution
+CYFS,Fort Simpson
+CYFT,Makkovik
+CYGD,Goderich
+CYGE,Golden
+CYGH,Fort Good Hope
+CYGK,Kingston Norman Rogers
+CYGL,La Grande Rivière
+CYGM,Gimli Industrial Park
+CYGO,Gods Lake Narrows
+CYGP,Michel-Pouliot Gaspé
+CYGQ,Geraldton Greenstone
+CYGR,Les Îles-de-la-Madeleine Îles-de-la-Madeleine
+CYGT,Igloolik
+CYGV,Havre-Saint-Pierre
+CYGW,Kuujjuarapik
+CYGX,Gillam
+CYGZ,Grise Fiord
+CYHA,Quaqtaq
+CYHC,Vancouver Harbour Water Aerodrome
+CYHD,Dryden
+CYHF,Hearst René Fontaine Municipal
+CYHH,Nemiscau
+CYHI,Ulukhaktok Holman
+CYHK,Gjoa Haven
+CYHM,John C. Munro Hamilton
+CYHN,Hornepayne Municipal
+CYHO,Hopedale
+CYHP,Poplar Hill
+CYHR,Chevery
+CYHT,Haines Junction
+CYHU,Montréal / Saint-Hubert Metropolitan
+CYHY,Hay River / Merlyn Carter
+CYHZ,Halifax / Stanfield
+CYIB,Atikokan Municipal
+CYID,Digby / Annapolis
+CYIF,St-Augustin St Augustin
+CYIK,Ivujivik
+CYIO,Pond Inlet
+CYIV,Island Lake
+CYJF,Fort Liard
+CYJN,St Jean
+CYKA,Kamloops John Moose Fulton Field
+CYKD,Aklavik/Freddie Carmichael
+CYKF,Breslau Region of Waterloo
+CYKG,Kangiqsujuaq (Wakeham Bay)
+CYKJ,Key Lake
+CYKL,Schefferville
+CYKM,Kincardine Municipal
+CYKO,Akulivik
+CYKP,Ogoki Post
+CYKQ,Waskaganish
+CYKX,Kirkland Lake
+CYKY,Kindersley
+CYLA,Aupaluk
+CYLC,Kimmirut
+CYLD,Chapleau
+CYLH,Lansdowne House
+CYLJ,Meadow Lake
+CYLK,Lutselk'e
+CYLL,Lloydminster
+CYLR,Leaf Rapids
+CYLS,Barrie-Lake Simcoe
+CYLT,Alert
+CYLU,Kangiqsualujjuaq (Georges River)
+CYLW,Kelowna
+CYMA,Mayo
+CYME,Matane
+CYMG,Manitouwadge
+CYMH,Mary's Harbour
+CYMJ,Moose Jaw Air Vice Marshal C. M. McEwen
+CYML,Charlevoix
+CYMM,Fort McMurray
+CYMO,Moosonee
+CYMT,Chibougamau Chapais
+CYMU,Umiujaq
+CYMX,Montréal Montreal Mirabel
+CYNA,Natashquan
+CYNC,Wemindji
+CYND,Ottawa / Gatineau
+CYNE,Norway House
+CYNJ,Langley
+CYNL,Points North Landing
+CYNM,Matagami
+CYNN,Nejanilini Lake
+CYOA,Ekati
+CYOC,Old Crow
+CYOD,CFB Cold Lake
+CYOH,Oxford House
+CYOJ,High Level
+CYOO,Oshawa Executive
+CYOP,Rainbow Lake
+CYOS,Owen Sound / Billy Bishop
+CYOW,Ottawa Macdonald-Cartier
+CYPA,Prince Albert Glass Field
+CYPC,Paulatuk (Nora Aliqatchialuk Ruben)
+CYPD,Port Hawkesbury
+CYPE,Peace River
+CYPG,Portage la Prairie Portage-la-Prairie / Southport
+CYPH,Inukjuak
+CYPK,Pitt Meadows
+CYPL,Pickle Lake
+CYPM,Pikangikum
+CYPN,Port-Menier
+CYPO,Peawanuck
+CYPQ,Peterborough
+CYPR,Prince Rupert
+CYPT,Pelee Island
+CYPW,Powell River
+CYPX,Puvirnituq
+CYPY,Fort Chipewyan
+CYPZ,Burns Lake
+CYQA,Gravenhurst Muskoka
+CYQB,Quebec Jean Lesage
+CYQD,The Pas
+CYQF,Springbrook Red Deer
+CYQG,Windsor
+CYQH,Watson Lake
+CYQI,Yarmouth
+CYQK,Kenora
+CYQL,Lethbridge County
+CYQM,Greater Moncton Roméo LeBlanc
+CYQN,Nakina
+CYQQ,Comox Valley International Airport / CFB Comox
+CYQR,Regina
+CYQS,St Thomas Municipal
+CYQT,Thunder Bay
+CYQU,Grande Prairie
+CYQV,Yorkton Municipal
+CYQW,North Battleford
+CYQX,Gander
+CYQY,Sydney / J.A. Douglas McCurdy
+CYQZ,Quesnel
+CYRA,Gamètì Rae Lakes
+CYRB,Resolute Bay
+CYRI,Rivière-du-Loup
+CYRJ,Roberval
+CYRL,Red Lake
+CYRO,Ottawa / Rockcliffe
+CYRP,Ottawa / Carp
+CYRQ,Trois-Rivières
+CYRS,Red Sucker Lake
+CYRT,Rankin Inlet
+CYRV,Revelstoke
+CYSB,Sudbury
+CYSC,Sherbrooke
+CYSF,Stony Rapids
+CYSG,Saint-Georges
+CYSH,Smiths Falls-Montague (Russ Beach)
+CYSJ,Saint John
+CYSK,Sanikiluaq
+CYSL,Saint-Léonard
+CYSM,Fort Smith
+CYSN,Niagara-on-the-Lake Niagara District
+CYSP,Marathon
+CYST,St. Theresa Point
+CYSU,Slemon Park Summerside
+CYSY,Sachs Harbour (David Nasogaluak Jr. Saaryuaq)
+CYTA,Pembroke
+CYTE,Kinngait Cape Dorset
+CYTF,Alma
+CYTH,Thompson
+CYTL,Big Trout Lake
+CYTQ,Tasiujaq
+CYTR,CFB Trenton
+CYTS,Timmins/Victor M. Power
+CYTZ,Billy Bishop Toronto City
+CYUL,Montréal Montreal / Pierre Elliott Trudeau
+CYUT,Repulse Bay Naujaat
+CYUX,Sanirajak Hall Beach
+CYUY,Rouyn-Noranda Rouyn Noranda
+CYVB,Bonaventure
+CYVC,La Ronge
+CYVD,Virden / RJ (Bob) Andrew Field Regional Aerodrome
+CYVK,Vernon
+CYVL,Colville Lake Tommy Kochon
+CYVM,Qikiqtarjuaq
+CYVO,Val-d'Or
+CYVP,Kuujjuaq
+CYVQ,Norman Wells
+CYVR,Vancouver
+CYVV,Wiarton
+CYVZ,Deer Lake
+CYWE,Wekweètì
+CYWG,Winnipeg / James Armstrong Richardson
+CYWH,Victoria Harbour Seaplane Base
+CYWJ,Déline
+CYWK,Wabush
+CYWL,Williams Lake
+CYWP,Webequie
+CYWY,Wrigley
+CYXC,Cranbrook/Canadian Rockies
+CYXE,Saskatoon John G. Diefenbaker
+CYXH,Medicine Hat
+CYXJ,Fort Saint John Fort St John / North Peace
+CYXK,Rimouski
+CYXL,Sioux Lookout
+CYXN,Whale Cove
+CYXP,Pangnirtung
+CYXQ,Beaver Creek
+CYXR,Earlton (Timiskaming Regional)
+CYXS,Prince George (International)
+CYXT,Northwest Regional Airport Terrace-Kitimat
+CYXU,London
+CYXX,Abbotsford
+CYXY,Whitehorse / Erik Nielsen
+CYXZ,Wawa
+CYYB,North Bay Jack Garland
+CYYC,Calgary
+CYYD,Smithers
+CYYE,Fort Nelson
+CYYF,Penticton
+CYYG,Charlottetown
+CYYH,Taloyoak
+CYYJ,Victoria
+CYYL,Lynn Lake
+CYYN,Swift Current
+CYYQ,Churchill
+CYYR,Goose Bay
+CYYT,St. John's
+CYYU,Kapuskasing
+CYYW,Armstrong
+CYYY,Mont-Joli Mont Joli
+CYYZ,Toronto Pearson
+CYZE,Gore Bay Manitoulin
+CYZF,Yellowknife
+CYZG,Salluit
+CYZH,Slave Lake
+CYZP,Sandspit
+CYZR,Sarnia Chris Hadfield
+CYZS,Coral Harbour
+CYZT,Port Hardy
+CYZU,Whitecourt
+CYZV,Sept-Îles
+CYZW,Teslin
+CYZX,CFB Greenwood
+CYZY,Mackenzie
+CZAM,Salmon Arm Shuswap
+CZBB,Delta Boundary Bay
+CZBD,Ilford
+CZBF,South Tetagouche Bathurst
+CZBM,Bromont (Roland Désourdy)
+CZEE,Kelsey
+CZEM,Eastmain River
+CZFA,Faro
+CZFD,Fond-du-Lac
+CZFG,Pukatawagan
+CZFM,Fort Mcpherson
+CZFN,Tulita
+CZGF,Grand Forks
+CZGI,Gods River
+CZJG,Jenpeg
+CZJN,Swan River
+CZKE,Kashechewan
+CZLQ,Thicket Portage
+CZMD,Muskrat Dam
+CZMN,Pikwitonei
+CZMT,Masset
+CZPB,Sachigo Lake
+CZPC,Pincher Creek
+CZRJ,Round Lake (Weagamow Lake)
+CZSJ,Sandy Lake
+CZSN,South Indian Lake
+CZST,Stewart
+CZTA,Bloodvein River
+CZTM,Shamattawa
+CZUC,Ignace Municipal
+CZUM,Churchill Falls
+CZWH,Lac Brochet
+CZWL,Wollaston Lake
+DAAB,Blida
+DAAD,Ouled Sidi Brahim Bou Saada
+DAAE,Béjaïa Soummam–Abane Ramdane
+DAAG,Algiers Houari Boumediene
+DAAJ,Tiska Djanet
+DAAK,Boufarik Air Base
+DAAP,Illizi Takhamalt
+DAAS,Sétif Ain Arnat
+DAAT,Tamanrasset Aguenar – Hadj Bey Akhamok
+DAAV,Tahir Jijel Ferhat Abbas
+DAAY,Mecheria
+DAAZ,Relizane
+DABB,Annaba Rabah Bitat
+DABC,Constantine Mohamed Boudiaf
+DABS,Cheikh Larbi Tébessi
+DABT,Batna Mostefa Ben Boulaid
+DAFH,Hassi R'Mel
+DAOB,Tiaret Abdelhafid Boussouf Bou Chekif
+DAOF,Tindouf
+DAOI,Chlef Aboubakr Belkaid
+DAOL,Oran Tafraoui
+DAON,Zenata – Messali El Hadj
+DAOO,Oran Es-Sénia (Ahmed Ben Bella)
+DAOR,Béchar Boudghene Ben Ali Lotfi
+DAOV,Ghriss
+DAOY,El Bayadh
+DATM,Bordj Badji Mokhtar
+DAUA,Adrar Touat-Cheikh Sidi Mohamed Belkebir
+DAUB,Biskra - Mohamed Khider
+DAUE,El Menia El Golea
+DAUG,El Atteuf Noumérat - Moufdi Zakaria
+DAUH,Hassi Messaoud-Oued Irara Krim Belkacem
+DAUI,In Salah
+DAUK,Touggourt Sidi Madhi
+DAUL,Laghouat - Molay Ahmed Medeghri
+DAUO,Guemar Airport - مطار قمار بالوادي
+DAUT,Timimoun
+DAUU,Ouargla Ain Beida
+DAUZ,Zarzaitine - In Aménas
+DBBB,Cotonou Cadjehoun
+DFFD,Ouagadougou Thomas Sankara
+DFOO,Bobo Dioulasso
+DGAA,Accra Kotoka
+DGAH,Ho
+DGLE,Tamale Yakubu Tali
+DGSI,Kumasi Prempeh I
+DGSN,Sunyani
+DGTK,Sekondi-Takoradi Takoradi
+DIAP,Abidjan Félix-Houphouët-Boigny
+DIBK,Bouaké
+DIDL,Daloa
+DIKO,Korhogo
+DIMN,Man
+DISP,San Pedro
+DIYO,Yamoussoukro
+DNAA,Abuja Nnamdi Azikiwe
+DNAI,Uyo Akwa Ibom
+DNAK,Akure
+DNAN,Umuleri Chinua Achebe
+DNAS,Asaba
+DNBC,Sir Abubakar Tafawa Balewa Bauchi State
+DNBE,Benin
+DNBK,Birinin Kebbi Sir Ahmadu Bello
+DNBY,Yenagoa Bayelsa
+DNCA,Calabar Margaret Ekpo
+DNEN,Enegu Akanu Ibiam
+DNGO,Gombe Lawanti
+DNGU,Gusau
+DNIB,Ibadan
+DNIL,Ilorin/Ogbomosho General Tunde Idiagbon
+DNIM,Owerri Sam Mbakwe International Cargo
+DNJO,Jos Yakubu Gowon
+DNKA,Kaduna
+DNKN,Mallam Aminu Kano
+DNKT,Katsina Umaru Musa Yar'adua
+DNMA,Maiduguri
+DNMK,Makurdi
+DNMM,Lagos Murtala Muhammed
+DNMN,Minna
+DNPM,Port Harcourt City Airport / Port Harcourt Air Force Base
+DNPO,Port Harcourt
+DNSO,Sokoto Sadiq Abubakar III
+DNSU,Okpe Warri
+DNYO,Yola
+DNZA,Zaria
+DRRM,Maradi
+DRRN,Niamey Diori Hamani
+DRRT,Tahoua
+DRZA,Agadez Mano Dayak
+DRZR,Zinder
+DTKA,Tabarka-Aïn Draham
+DTMB,Monastir Habib Bourguiba
+DTNH,Enfidha - Hammamet
+DTTA,Tunis Carthage
+DTTB,Borj Challouf Bizerte Sidi Ahmed Air Base
+DTTD,Remada Air Base
+DTTF,Gafsa Ksar
+DTTG,Gabès Matmata
+DTTJ,Mellita Djerba Zarzis
+DTTR,El Borma
+DTTX,Sfax Thyna
+DTTZ,Tozeur Nefta
+DXNG,Niamtougou
+DXXX,Lomé–Tokoin
+EBAW,Antwerp International Airport (Deurne)
+EBBE,Beauvechain Air Base
+EBBL,Kleine Brogel Air Base
+EBBR,Zaventem Brussels
+EBCI,Brussels South Charleroi
+EBCV,Chièvres Air Base
+EBFN,Koksijde Air Base
+EBFS,Florennes Air Base
+EBKT,Kortrijk-Wevelgem
+EBLG,Grâce-Hollogne Liège
+EBOS,Oostende Ostend-Bruges
+EDAC,Nobitz Leipzig–Altenburg
+EDAH,Zirchow Heringsdorf
+EDBN,Neubrandenburg Trollenhagen
+EDBR,Rothenburg/Oberlausitz Rothenburg/Görlitz Airfield
+EDDB,Berlin Brandenburg
+EDDC,Dresden
+EDDE,Erfurt-Weimar
+EDDF,Frankfurt am Main Frankfurt Main
+EDDG,Greven Münster Osnabrück
+EDDH,Hamburg Helmut Schmidt
+EDDK,Köln Cologne Bonn
+EDDL,Düsseldorf
+EDDM,Munich
+EDDN,Nuremberg
+EDDP,Schkeuditz Leipzig/Halle
+EDDR,Saarbrücken
+EDDS,Stuttgart
+EDDV,Hannover
+EDDW,Bremen
+EDFE,Frankfurt-Egelsbach
+EDFH,Frankfurt am Main Frankfurt-Hahn
+EDFM,Mannheim-City
+EDFZ,Mainz-Finthen Airfield
+EDGE,Hörselberg-Hainich Eisenach-Kindel
+EDGS,Burbach Siegerland
+EDHI,Hamburg-Finkenwerder
+EDHK,Kiel-Holtenau
+EDHL,Lübeck Blankensee
+EDJA,Memmingen Allgau
+EDLI,Bielefeld
+EDLN,Mönchengladbach
+EDLP,Büren Paderborn Lippstadt
+EDLV,Weeze (Niederrhein)
+EDLW,Dortmund
+EDMA,Augsburg
+EDML,Landshut Airfield
+EDMO,Weßling Oberpfaffenhofen
+EDNY,Bodensee Airport Friedrichshafen
+EDQA,Bamberg-Breitenau Airfield
+EDQD,Bindlach Bayreuth
+EDQM,Hof-Plauen
+EDSB,Rheinmünster Karlsruhe Baden-Baden
+EDTD,Donaueschingen-Villingen Airfield
+EDTL,Lahr/Schwarzwald Lahr
+EDTM,Mengen-Hohentengen Airfield
+EDTY,Schwäbisch Hall Adolf Würth
+EDUZ,Straguth Zerbst Airfield
+EDVE,Braunschweig-Wolfsburg
+EDVK,Calden Kassel
+EDWE,Emden
+EDWG,Wangerooge
+EDWJ,Juist
+EDWR,Borkum
+EDWS,Norden-Norddeich
+EDWY,Norderney
+EDWZ,Baltrum
+EDXB,Oesterdeichstrich Heide-Büsum
+EDXH,Helgoland-Düne
+EDXP,Harlesiel Harle Airfield
+EDXW,Westerland Sylt
+EECL,Tallinn Linnahall Heliport
+EEEI,Keila Ämari Air Base
+EEKA,Kärdla
+EEKE,Kuressaare
+EEPU,Pärnu
+EERU,Ringsu Ruhnu Airfield
+EETN,Lennart Meri Tallinn
+EETU,Tartu
+EFET,Enontekio
+EFHA,Jämsä Halli
+EFHK,Helsinki Vantaa
+EFIT,Kitee
+EFIV,Ivalo
+EFJO,Joensuu
+EFJY,Jyväskylän Maalaiskunta Jyväskylä
+EFKA,Kauhava Airfield
+EFKE,Kemi / Tornio Kemi-Tornio
+EFKI,Kajaani
+EFKJ,Kauhajoki Airfield
+EFKK,Kokkola / Kruunupyy Kokkola-Pietarsaari
+EFKS,Kuusamo
+EFKT,Kittilä
+EFKU,Kuopio / Siilinjärvi Kuopio
+EFLP,Lappeenranta
+EFMA,Mariehamn
+EFMI,Mikkeli
+EFOU,Oulu / Oulunsalo Oulu
+EFPO,Pori
+EFPR,Helsinki East-Redstone Aerodrome
+EFRO,Rovaniemi
+EFSA,Savonlinna
+EFSI,Seinäjoki / Ilmajoki Seinäjoki
+EFSO,Sodankyla
+EFTP,Tampere / Pirkkala Tampere-Pirkkala
+EFTU,Turku
+EFUT,Utti / Valkeala Utti Air Base
+EFVA,Vaasa
+EFVR,Varkaus / Joroinen Varkaus
+EFYL,Ylivieska Airfield
+EGAA,Belfast
+EGAB,Enniskillen, Fermanagh and Omagh Enniskillen/St Angelo
+EGAC,George Best Belfast City
+EGAE,Derry, Derry and Strabane City of Derry
+EGBB,Birmingham, West Midlands Birmingham
+EGBJ,Staverton, Gloucestershire Gloucestershire
+EGBN,Nottingham, Nottinghamshire Nottingham City
+EGCC,Manchester, Greater Manchester Manchester
+EGCM,Tadcaster, North Yorkshire Leeds East
+EGDC,Chivenor, Devon Royal Marines Base Chivenor
+EGDM,Salisbury, Wiltshire MoD Boscombe Down
+EGDR,Helston, Cornwall RNAS Culdrose
+EGDY,Yeovil, Somerset RNAS Yeovilton
+EGEC,Campbeltown
+EGED,Eday
+EGEF,Fair Isle
+EGEL,Coll Island Coll
+EGEN,North Ronaldsay
+EGEO,North Connel Oban
+EGEP,Papa Westray, Orkney Islands Papa Westray
+EGER,Stronsay
+EGES,Sanday
+EGET,Lerwick, Shetland Islands Lerwick / Tingwall
+EGEW,Westray, Orkney Islands Westray
+EGEY,Colonsay Airstrip
+EGFE,Haverfordwest
+EGFF,Cardiff
+EGFH,Swansea
+EGGD,Bristol
+EGGP,Liverpool John Lennon
+EGGW,Luton, Luton London Luton
+EGHC,Land's End, Cornwall Land's End
+EGHE,St. Mary's, Isles of Scilly St. Mary's
+EGHH,Bournemouth
+EGHI,Southampton
+EGHK,Penzance, Cornwall Penzance Heliport
+EGHL,Alton, Hampshire Lasham Airfield
+EGHQ,Newquay, Cornwall Cornwall Airport Newquay
+EGHT,Tresco, Isles of Scilly Tresco Heliport
+EGJA,Saint Anne Alderney
+EGJB,Saint Peter Port Guernsey
+EGJJ,St. Peter Jersey
+EGKA,Brighton, East Sussex Brighton City
+EGKB,London Biggin Hill
+EGKK,London Gatwick
+EGLC,London City
+EGLF,Farnborough, Hampshire Farnborough
+EGLK,Camberley, Surrey Blackbushe
+EGLL,London Heathrow
+EGMC,Southend-on-Sea, Essex London Southend
+EGMD,Romney Marsh, Kent Lydd London Ashford
+EGNC,Carlisle, Cumbria Carlisle Lake District
+EGNH,Blackpool
+EGNJ,Grimsby, Lincolnshire Humberside
+EGNL,Barrow-in-Furness Barrow Walney Island
+EGNM,Leeds, West Yorkshire Leeds Bradford
+EGNO,Warton Aerodrome
+EGNR,Broughton Hawarden
+EGNS,Castletown, Rushen Isle of Man
+EGNT,Newcastle upon Tyne, Tyne and Wear Newcastle
+EGNV,Darlington, Durham Teesside
+EGNX,Nottingham, Leicestershire East Midlands
+EGOM,RAF Spadeadam
+EGOS,Shrewsbury, Shropshire RAF Shawbury
+EGOV,Angelsey Anglesey
+EGPA,Kirkwall, Orkney Islands Kirkwall
+EGPB,Lerwick, Shetland Sumburgh
+EGPC,Wick John O'Groats
+EGPD,Aberdeen
+EGPE,Inverness, Highland Inverness
+EGPF,Glasgow
+EGPH,Ingliston, Edinburgh Edinburgh
+EGPI,Isle of Islay, Argyll and Bute Islay
+EGPK,Prestwick, South Ayrshire Glasgow Prestwick
+EGPL,Balivanich, Eilean Siar Benbecula
+EGPN,Dundee
+EGPO,Stornoway, Western Isles Stornoway
+EGPR,Eoligarry, Eilean Siar Barra
+EGPU,Balemartine, Argyll and Bute Tiree
+EGQL,Leuchars, Fife Leuchars Station Airfield
+EGQS,Lossiemouth, Moray RAF Lossiemouth
+EGSC,Cambridge, Cambridgeshire Cambridge City
+EGSH,Norwich, Norfolk Norwich
+EGSS,London, Essex London Stansted
+EGSY,St Athan, Vale of Glamorgan MOD St Athan
+EGTC,Cranfield, Central Bedfordshire Cranfield
+EGTE,Exeter, Devon Exeter
+EGTK,Kidlington, Oxfordshire London Oxford
+EGUB,Wallingford, Oxfordshire RAF Benson
+EGUL,Brandon, Suffolk RAF Lakenheath
+EGUN,Bury Saint Edmunds, Suffolk RAF Mildenhall
+EGUW,Ipswich, Suffolk Wattisham Airfield
+EGVA,Fairford, Gloucestershire RAF Fairford
+EGVN,Carterton, Oxfordshire RAF Brize Norton
+EGVO,Hook, Hampshire RAF Odiham
+EGWC,Cosford, Shropshire RAF Cosford
+EGWU,Northolt, Greater London RAF Northolt
+EGXC,Lincoln, Lincolnshire RAF Coningsby
+EGXE,Northallerton, North Yorkshire RAF Leeming
+EGXH,Bury Saint Edmunds, Suffolk RAF Honington
+EGXT,Peterborough, Cambridgeshire RAF Wittering
+EGXW,Lincoln, Lincolnshire RAF Waddington
+EGXZ,Thirsk, North Yorkshire RAF Topcliffe
+EGYD,Sleaford, Lincolnshire RAF Cranwell
+EGYE,Grantham, Lincolnshire RAF Barkston Heath
+EGYM,King's Lynn, Norfolk RAF Marham
+EGYP,Mount Pleasant Airport / RAF Mount Pleasant
+EHAM,Amsterdam Airport Schiphol
+EHBD,Weert Kempen Airport Budel
+EHBK,Maastricht Aachen
+EHDL,Arnhem Deelen Air Base
+EHEH,Eindhoven
+EHGG,Groningen Airport Eelde
+EHGR,Gilze Rijen Air Base
+EHKD,De Kooy Airfield / Den Helder Naval Air Station
+EHLE,Lelystad
+EHLW,Leeuwarden Air Base
+EHRD,Rotterdam The Hague
+EHTW,Enschede Twente
+EHVK,Uden Volkel Air Base
+EHWO,Hoogerheide Woensdrecht Air Base
+EICA,Inverin Connemara
+EICK,Cork
+EIDL,Donegal
+EIDW,Dublin
+EIIM,Inis Mór Inishmore Aerodrome
+EIIR,Inis Oírr Inisheer Aerodrome
+EIKN,Charlestown Ireland West Airport Knock
+EIKY,Farranfore Kerry
+EIME,Baldonnel Casement Air Base
+EIMN,Inis Meáin Inishmaan Aerodrome
+EINN,Shannon
+EISG,Sligo
+EIWF,Waterford
+EIWT,Leixlip Weston
+EKAC,Aarhus Seaplane Terminal
+EKAE,Marstal Ærø Airfield
+EKAH,Aarhus
+EKAT,Anholt Airfield
+EKBI,Billund
+EKCC,København Vandflyveplads
+EKCH,Copenhagen Kastrup
+EKEB,Esbjerg
+EKFA,Froðba Heliport
+EKKA,Midtjyllands Airport / Air Base Karup
+EKKU,Kirkja Heliport
+EKKV,Klaksvík Heliport
+EKLS,Læsø
+EKMB,Rødby Lolland Falster Maribo
+EKMS,Mykines Heliport
+EKOD,Odense Hans Christian Andersen
+EKRK,Copenhagen Roskilde
+EKRN,Rønne Bornholm
+EKSB,Sønderborg
+EKSN,Sindal
+EKSO,Svínoy Heliport
+EKSP,Vojens Skrydstrup Air Base
+EKSR,Stóra Dímun Heliport
+EKST,Svendborg Sydfyn (Tasinge) Airfield
+EKSV,Skive
+EKSY,Skúvoy Heliport
+EKTB,Tórshavn Boðanes Heliport
+EKTS,Thisted
+EKVD,Kolding / Vamdrup Kolding Vamdrup Airfield
+EKVG,Vágar
+EKVJ,Skjern Stauning Vestjylland
+EKYT,Aalborg
+ELLX,Luxembourg-Findel
+ENAL,Ålesund
+ENAN,Andøya Airport, Andenes
+ENAT,Alta
+ENBL,Førde Airport, Bringeland
+ENBN,Brønnøysund Airport, Brønnøy
+ENBO,Bodø
+ENBR,Bergen Airport, Flesland
+ENBS,Båtsfjord
+ENBV,Berlevåg
+ENCN,Kristiansand
+ENDU,Målselv Bardufoss
+ENEV,Evenes Harstad/Narvik
+ENFL,Florø
+ENGM,Oslo
+ENHD,Haugesund Airport, Karmøy
+ENHF,Hammerfest
+ENHK,Hasvik
+ENHV,Honningsvåg Airport, Valan
+ENKB,Kristiansund Airport, Kvernberget
+ENKR,Kirkenes Airport, Høybuktmoen
+ENLK,Leknes
+ENMH,Mehamn
+ENML,Molde Airport, Årø
+ENMS,Mosjøen Airport, Kjærstad
+ENNA,Lakselv Airport, Banak
+ENNM,Namsos
+ENNO,Notodden
+ENOL,Ørland
+ENOV,Ørsta-Volda Airport, Hovden
+ENRA,Mo i Rana Airport, Røssvoll
+ENRM,Rørvik Airport, Ryum
+ENRO,Røros
+ENRS,Røst
+ENRY,Oslo Moss Airport, Rygge
+ENSB,Longyearbyen Svalbard Airport, Longyear
+ENSD,Sandane Airport, Anda
+ENSG,Sogndal Airport, Haukåsen
+ENSH,Svolvær Airport, Helle
+ENSK,Hadsel Stokmarknes Airport, Skagen
+ENSN,Geiteryggen Skien
+ENSO,Leirvik Stord Airport, Sørstokken
+ENSR,Sørkjosen
+ENSS,Vardø Airport, Svartnes
+ENST,Alstahaug Sandnessjøen Airport, Stokka
+ENTC,Tromsø
+ENTO,Sandefjord Airport, Torp
+ENVA,Trondheim Airport, Værnes
+ENVD,Vadsø
+ENVR,Værøy Heliport
+ENZV,Stavanger Airport, Sola
+EPBY,Ignacy Jan Paderewski Bydgoszcz
+EPCE,Siemirowice Cewice Naval Air Base
+EPDE,Dęblin Deblin Military Air Base
+EPGD,Gdańsk Lech Wałęsa
+EPIR,Inowroclaw Military Air Base
+EPKK,Balice Kraków John Paul II
+EPKS,Poznań Krzesiny Military Air Base
+EPKT,Katowice Wojciech Korfanty
+EPLB,Lublin
+EPLK,Łask Air Base
+EPLL,Łódź Władysław Reymont
+EPLY,Leźnica Wielka Air Base
+EPMB,Malbork Królewo Air Base
+EPMI,Mirosławiec Miroslawiec Military Air Base
+EPMM,Minsk Mazowiecki Military Air Base
+EPMO,Nowy Dwór Mazowiecki Warsaw Modlin
+EPPO,Poznań-Ławica
+EPPW,Powidz Military Air Base
+EPRA,Warsaw Radom
+EPRZ,Rzeszów-Jasionka
+EPSC,Solidarity Szczecin–Goleniów
+EPSN,Swidwin Military Air Base
+EPSY,Szymany Olsztyn-Mazury
+EPTM,Nowy Glinnik Tomaszów Mazowiecki Military Air Base
+EPWA,Warsaw Chopin
+EPWR,Copernicus Wrocław
+EPZG,Nowe Kramsko Zielona Góra-Babimost
+ESCF,Linköping Malmen Air Base
+ESDF,Ronneby
+ESFR,Råda Air Base
+ESGG,Göteborg Landvetter
+ESGJ,Jönköping
+ESGP,Göteborg Säve
+ESGR,Skövde
+ESGT,Trollhättan-Vänersborg
+ESIB,Såtenäs Air Base
+ESKK,Karlskoga
+ESKM,Mora
+ESKN,Nyköping Stockholm Skavsta
+ESKS,Malung-Sälen Scandinavian Mountains
+ESMK,Kristianstad
+ESMQ,Kalmar
+ESMS,Malmö Sturup
+ESMT,Halmstad
+ESMX,Växjö Kronoberg
+ESND,Sveg
+ESNG,Gällivare
+ESNK,Nyland Kramfors-Sollefteå Höga Kusten
+ESNL,Lycksele
+ESNN,Sundsvall/ Härnösand Sundsvall-Härnösand
+ESNO,Örnsköldsvik
+ESNQ,Kiruna
+ESNS,Skellefteå
+ESNU,Umeå
+ESNV,Vilhelmina South Lapland
+ESNX,Arvidsjaur
+ESNY,Söderhamn
+ESNZ,Åre Östersund
+ESOE,Örebro
+ESOH,Råda Hagfors
+ESOK,Karlstad
+ESOW,Stockholm / Västerås Stockholm Västerås
+ESPA,Luleå
+ESSA,Stockholm-Arlanda
+ESSB,Stockholm-Bromma
+ESSD,Borlange Dala
+ESSL,Linköping City
+ESSP,Norrköping
+ESST,Torsby
+ESSU,Eskilstuna
+ESSV,Visby
+ESTA,Ängelholm-Helsingborg
+ESTL,Ljungbyhed Airfield
+ESUD,Storuman
+ESUP,Pajala
+ESUT,Hemavan
+ETAD,Trier Spangdahlem Air Base
+ETAR,Ramstein-Miesenbach Ramstein Air Base
+ETHB,Bückeburg Air Base
+ETHC,Celle Army Airfield
+ETHF,Fritzlar Army Airfield
+ETHL,Laupheim Air Base
+ETHN,Niederstetten Army Air Base
+ETHS,Faßberg Air Base
+ETIC,Grafenwöhr Army Air Field
+ETIH,Hohenfels Army Airfield
+ETMN,Wurster Nordseeküste Sea-Airport Cuxhaven/Nordholz / Nordholz Naval Airbase
+ETND,Diepholz Air Base
+ETNG,Geilenkirchen Air Base
+ETNH,Hohn Air Base
+ETNL,Rostock-Laage
+ETNN,Nörvenich Air Base
+ETNS,Jagel Schleswig Air Base
+ETNT,Wittmundhafen Air Base
+ETNW,Wunstorf Air Base
+ETOU,Wiesbaden Army Airfield
+ETSB,Alflen Büchel Air Base
+ETSH,Holzdorf Air Base
+ETSI,Ingolstadt Manching
+ETSL,Graben Lechfeld Air Base
+ETSN,Neuburg an der Donau Neuburg Air Base
+EVKA,Jēkabpils Air Base
+EVLA,Liepāja
+EVRA,Riga
+EVTA,Tukums Jūrmala
+EYKA,Kaunas
+EYKD,Kėdainiai Air Base
+EYPA,Palanga
+EYPP,Panevėžys Air Base
+EYSA,Šiauliai
+EYSB,Šiauliai Barysiai Airfield
+EYVI,Vilnius
+FAAB,Alexander Bay
+FAAG,Aggeneys
+FABE,Bisho
+FABL,Bloemfontein Bram Fischer
+FABR,Umjindi Barberton
+FACT,Cape Town
+FAEL,East London King Phalo
+FAEO,Ermelo
+FAFB,Ficksburg Sentraoes
+FAGC,Midrand Grand Central
+FAGG,George
+FAGM,Johannesburg Rand
+FAHR,Harrismith
+FAHS,Eastgate Airport / Air Force Base Hoedspruit
+FAKD,Klerksdorp P C Pelser
+FAKM,Kimberley
+FAKN,Mbombela Kruger Mpumalanga
+FAKU,Kuruman Johan Pienaar
+FAKZ,Kleinsee
+FALA,Johannesburg Lanseria
+FALC,Lime Acres Finsch Mine
+FALE,Durban King Shaka
+FALW,Langebaanweg Air Force Base
+FALY,Ladysmith
+FAMD,Malamala
+FAMG,Margate
+FAMM,Mafeking George Dick Montshioa
+FAMS,Silveroaks Morningside Farm
+FAMU,Mkuze
+FANC,Newcastle
+FAOH,Oudtshoorn
+FAOR,Johannesburg O.R. Tambo
+FAPE,Gqeberha Chief Dawid Stuurman
+FAPG,Plettenberg Bay
+FAPH,Phalaborwa Hendrik Van Eck
+FAPI,Polokwane Pietersburg Municipal
+FAPJ,Port St Johns
+FAPM,Pietermaritzburg
+FAPN,Pilanesberg
+FAPP,Polokwane
+FAPS,Potchefstroom
+FAQT,Queenstown
+FARB,Richards Bay
+FARG,Rustenburg
+FARS,Robertson
+FASB,Springbok
+FASC,Secunda
+FASD,Saldanha-Vredenburg Saldanha/Vredenburg
+FASK,Pretoria Swartkop Air Force Base
+FASS,Sishen
+FASZ,Skukuza
+FATZ,Tzaneen
+FAUL,Ulundi Prince Mangosuthu Buthelezi
+FAUP,Upington
+FAUT,Mthatha K. D. Matanzima
+FAVB,Vryburg
+FAVG,Durban Virginia
+FAVR,Vredendal
+FAVV,Vereeniging
+FAWB,Pretoria Wonderboom
+FAWK,Pretoria Waterkloof Air Force Base
+FAYP,Cape Town Ysterplaat Air Force Base
+FBJW,Jwaneng
+FBKE,Kasane
+FBMN,Maun
+FBPM,Francistown Phillip Gaonwe Matante
+FBSK,Gaborone Sir Seretse Khama
+FBSN,Sowa Sua Pan
+FBSP,Selebi Phikwe
+FBSW,Shakawe
+FCBB,Brazzaville Maya-Maya
+FCOD,Oyo Ollombo
+FCOO,Owando
+FCOU,Ouesso
+FCPD,Dolisie Ngot Nzoungou
+FCPP,Pointe Noire Antonio Agostinho-Neto
+FDMS,Manzini Matsapha
+FDSK,Mpaka King Mswati III
+FEFF,Bangui M'Poko
+FEFT,Berbérati
+FGAN,San Antonio de Palé Annobón
+FGBT,Bata
+FGCO,Corisco Island Corisco
+FGMY,Mengomeyén President Obiang Nguema
+FGSL,Malabo
+FHAW,Cat Hill RAF Ascension Island
+FHSH,Jamestown Saint Helena
+FIMP,Plaine Magnien Sir Seewoosagur Ramgoolam
+FIMR,Port Mathurin Sir Charles Gaetan Duval
+FJDG,Naval Support Facility Diego Garcia
+FKKC,Tiko
+FKKD,Douala
+FKKL,Maroua Salak
+FKKM,Foumban Nkounja
+FKKN,N'Gaoundéré
+FKKR,Garoua
+FKKU,Bafoussam
+FKKV,Bamenda
+FKKY,Yaoundé Ville
+FKYS,Yaoundé Nsimalen
+FLHN,Livingstone Harry Mwanga Nkumbula
+FLKE,Chingola Kasompe
+FLKK,Lusaka Kenneth Kaunda
+FLKS,Kasama
+FLLC,Lusaka City
+FLMF,Mfuwe
+FLMG,Mongu
+FLND,Ndola Peter Zuze Air Force Base
+FLSK,Ndola Simon Mwansa Kapwepwe
+FLSO,Kitwe Southdowns
+FLSW,Solwesi
+FMCH,Moroni Prince Said Ibrahim
+FMCI,Fomboni Mohéli Bandar Es Eslam
+FMCV,Ouani
+FMCZ,Dzaoudzi Pamandzi
+FMEE,Sainte-Marie Roland Garros
+FMEP,Saint-Pierre Pierrefonds
+FMMI,Antananarivo Ivato
+FMMN,Miandrivazo
+FMMS,Vohilava Sainte Marie
+FMMT,Toamasina Ambalamanasy
+FMMU,Tambohorano
+FMMV,Morondava
+FMNA,Antisiranana Arrachart
+FMNC,Mananara Nord
+FMND,Andapa
+FMNH,Antsirabe
+FMNL,Analalava
+FMNM,Mahajanga Amborovy
+FMNN,Nosy Be
+FMNO,Soalala
+FMNQ,Besalampy
+FMNR,Maroantsetra
+FMNS,Sambava
+FMNT,Tsaratanana
+FMNV,Vohemar
+FMNW,Antsohihy Ambalabe
+FMSD,Tôlanaro
+FMSF,Fianarantsoa
+FMSK,Manakara
+FMSM,Mananjary
+FMSR,Morombe
+FMST,Toliara
+FNBC,Mbanza Congo
+FNBG,Benguela
+FNBJ,Luanda Dr. Antonio Agostinho Neto
+FNCA,Cabinda
+FNCT,Catumbela
+FNDU,Chitato Dundo
+FNGI,Ngiva Ngjiva Pereira
+FNHU,Huambo Albano Machado
+FNKU,Kuito
+FNLU,Luanda Quatro de Fevereiro
+FNMA,Malanje
+FNME,Menongue
+FNMO,Moçâmedes Welwitschia Mirabilis
+FNNG,Negage
+FNPA,Port Amboim Porto Amboim
+FNSA,Saurimo
+FNSO,Soyo
+FNSU,Sumbe
+FNUB,Lubango Mukanka
+FNUE,Luena
+FNUG,Uige
+FNXA,Xangongo
+FOGK,Koulamoutou Mabimbi
+FOGM,Mouila Mouilla Ville
+FOGO,Oyem
+FOGQ,Okondja
+FOGR,Lambarene
+FOGX,Gamba
+FOOB,Bitam
+FOOG,Port Gentil
+FOOH,Omboue Hospital
+FOOK,Makokou
+FOOL,Libreville Leon M'ba
+FOON,Franceville M'Vengue El Hadj Omar Bongo Ondimba
+FPPR,São Tomé & Príncipe Principe
+FPST,São Tomé
+FQBR,Beira
+FQCH,Chimoio
+FQIN,Inhambane
+FQLC,Lichinga
+FQMA,Maputo
+FQMD,Mueda
+FQMP,Mocímboa da Praia
+FQNC,Nacala
+FQNP,Nampula
+FQPB,Pemba
+FQQL,Quelimane
+FQTT,Tete
+FQVL,Vilanculo Vilankulo
+FQXA,Xai-Xai Chongoene
+FSAL,Alphonse Island Alphonse
+FSIA,Victoria Seychelles
+FSPP,Praslin Island
+FTFY,Wadi Doum Ouadi Doum Air Base
+FTTC,Abeche
+FTTD,Moundou
+FTTJ,N'Djamena
+FTTY,Faya-Largeau
+FVCZ,Chiredzi Buffalo Range
+FVFA,Victoria Falls
+FVJN,Bulawayo Joshua Mqabuko Nkomo
+FVKB,Kariba
+FVMT,Mutoko
+FVMV,Masvingo
+FVRG,Harare Robert Gabriel Mugabe
+FVTL,Gweru Josiah Tungamirai Air Force Base
+FVWN,Gwayi River Farms Hwange National Park
+FWCL,Blantyre Chileka
+FWDW,Dwangwa
+FWKA,Karonga
+FWKI,Lumbadzi Kamuzu
+FWUU,Mzuzu
+FXMM,Maseru Moshoeshoe I
+FYAR,Arandis
+FYGF,Grootfontein
+FYHI,Halali
+FYKM,Mpacha Katima Mulilo
+FYKT,Keetmanshoop
+FYLZ,Luderitz
+FYML,Mariental
+FYNG,Ombika Ongava Lodge Airstrip
+FYOA,Ondangwa
+FYOG,Oranjemund
+FYRU,Rundu
+FYTF,Twyfelfontein
+FYTM,Tsumeb
+FYWB,Walvis Bay
+FYWE,Windhoek Eros
+FYWH,Windhoek Hosea Kutako
+FZAA,Kinshasa Ndjili
+FZAB,N'dolo Ndolo
+FZBA,Inongo
+FZBO,Bandundu
+FZCA,Kikwit
+FZEA,Mbandaka
+FZFD,Gbadolite
+FZFK,Gemena
+FZGA,Lisala
+FZGN,Boende
+FZIC,Kisangani Bangoka
+FZJH,Isiro Matari
+FZKA,Bunia
+FZKJ,Buta Zega
+FZMA,Kamakombe Bukavu Kavumu
+FZNA,Goma
+FZOA,Kindu
+FZQA,Lubumbashi
+FZQM,Kolwezi
+FZRF,Kalemie
+FZSA,Lumwe Kamina Air Base
+FZSB,Kamina City
+FZUA,Kananga
+FZVJ,Tshumbe
+FZVS,Ilebo
+FZWA,Mbuji Mayi
+GABS,Bamako Modibo Keita
+GAGO,Gao
+GAKD,Kayes Dag Dag
+GAMB,Sévaré Mopti
+GATB,Timbuktu Tombouktou
+GBYD,Banjul
+GCFV,El Matorral Fuerteventura
+GCGM,Alajero, La Gomera Island La Gomera
+GCHI,El Hierro Island El Hierro
+GCLA,Sta Cruz de la Palma, La Palma Island La Palma
+GCLP,Gran Canaria Island Gran Canaria
+GCRR,San Bartolomé César Manrique-Lanzarote
+GCTS,Tenerife Sur
+GCXO,Tenerife Norte-Ciudad de La Laguna
+GECE,Ceuta Heliport
+GEML,Melilla
+GFBO,Bo
+GFKE,Kenema
+GFLL,Freetown Lungi
+GFYE,Yengema
+GGOV,Bissau Osvaldo Vieira
+GLGE,Greenville/Sinoe
+GLMR,Monrovia Spriggs Payne
+GLRB,Monrovia Roberts
+GMAD,Agadir Al Massira
+GMAT,Tan Tan
+GMAZ,Zagora
+GMFB,Bouarfa
+GMFF,Fes Saïss
+GMFK,Errachidia Moulay Ali Cherif
+GMFM,Meknes Bassatine
+GMFO,Ahl Angad Oujda Angads
+GMMA,Smara
+GMMD,Oulad Yaich Beni Mellal
+GMME,Rabat-Salé
+GMMH,Dakhla
+GMMI,Essaouira-Mogador
+GMML,El Aaiún Laayoune Hassan I
+GMMN,Casablanca Mohammed V
+GMMP,Kenitra Air Base
+GMMW,Nador Al Aaroui
+GMMX,Marrakesh Menara
+GMMZ,Ouarzazate
+GMTA,Al Hoceima Cherif Al Idrissi
+GMTN,Tétouan Sania Ramel
+GMTT,Tangier Ibn Battuta
+GOBD,Dakar Blaise Diagne
+GOGG,Ziguinchor
+GOGS,Cap Skirring
+GOOK,Kaolack
+GOOY,Dakar Léopold Sédar Senghor
+GOSM,Ouro Sogui
+GOSS,Saint Louis
+GOTB,Bakel
+GOTK,Kédougou
+GOTT,Tambacounda
+GQNO,Nouakchott–Oumtounsy
+GQPA,Atar
+GQPP,Nouadhibou
+GQPZ,Zouérate Tazadit
+GUCY,Conakry Ahmed Sékou Touré
+GVAC,Espargos Amílcar Cabral
+GVBA,Rabil Aristides Pereira
+GVMA,Vila do Maio Maio
+GVNP,Praia Nelson Mandela
+GVSF,São Filipe
+GVSN,Preguiça
+GVSV,São Pedro Cesaria Evora
+HAAB,Addis Ababa Bole
+HAAM,Arba Minch
+HAAX,Axum
+HABC,Jinka
+HABD,Bahir Dar
+HADC,Dessie Kombolcha
+HADD,Dembidollo
+HADM,Debre Markos
+HADR,Dire Dawa Aba Tenna Dejazmach Yilma
+HAGM,Gambela
+HAGN,Azezo Gondar
+HAGO,Gode
+HAHM,Debre Zeyit Harar Meda
+HAHU,Akwi Humera
+HAJJ,Jijiga Gerad Wilwal
+HAJM,Jimma
+HAKD,Kebri Dahar
+HALA,Hawassa
+HAMK,Mekele Alula Aba Nega
+HAMT,Mizan Teferi
+HASL,Shilavo
+HASM,Semera
+HASO,Asosa
+HASR,Shire Inda Selassie
+HATP,Tippi
+HBBA,Bujumbura Melchior Ndadaye
+HBBE,Gitega
+HBBO,Kirundo
+HCGR,Garowe
+HCMF,Bosaso Bender Qassim
+HCMH,Hargeisa Egal
+HCMI,Berbera
+HCMK,Kismayo
+HCMM,Mogadishu Aden Adde
+HCMN,Beledweyne
+HCMR,Galcaio
+HDAM,Djibouti City Djibouti-Ambouli
+HEAL,El Alamein
+HEAR,El Arish
+HEAT,Asyut
+HEAX,Alexandria
+HEAZ,El Nozha Almaza Air Force Base
+HEBL,Abu Simbel
+HEBR,Berenice Troglodytica Berenice International Airport / Banas Cape Air Base
+HEBS,Bani Sweif Air Base
+HECA,Cairo
+HECP,New Cairo Capital
+HECW,Cairo West Air Base
+HEGN,Hurghada
+HEGR,El Jora
+HEGS,Abu El Matamir Jiyanklis Air Base
+HEIS,Al Ismailiyya Air Base
+HELX,Luxor
+HEMA,Marsa Alam
+HEMM,Marsa Matruh Mersa Matruh
+HEPS,Port Said
+HESC,Saint Catherine
+HESG,Suhaj
+HESH,Sharm El Sheikh
+HESN,Aswan
+HESX,Al Jiza Sphinx
+HETB,Taba
+HHAS,Asmara
+HHMS,Massawa
+HHSB,Assab
+HJJJ,Juba
+HKAM,Ol Tukai Amboseli
+HKEL,Eldoret
+HKJK,Nairobi Jomo Kenyatta
+HKKI,Kisumu
+HKKT,Kitale
+HKLK,Lokichogio
+HKLO,Lodwar
+HKLU,Lamu Manda
+HKMK,Meru-Kinna Mulika Lodge
+HKML,Malindi
+HKMO,Mombasa Moi
+HKMS,Mara Serena Lodge Airstrip
+HKNK,Nakuru Lanet
+HKNL,Gathiuru Nanyuki Civil
+HKNW,Nairobi Wilson
+HKNY,Nanyuki Laikipia Air Base
+HKRE,Nairobi Moi Air Base
+HKWJ,Wajir
+HKWY,Kiwayu
+HLGD,Sirt International Airport / Ghardabiya Airbase
+HLGT,Ghat
+HLKF,Kufra
+HLLB,Benina
+HLLM,Tripoli Mitiga
+HLLQ,Al Albraq Al Abraq
+HLLS,Sabha
+HLMB,Marsa al Brega
+HLMS,Misrata
+HLTD,Ghadames
+HRYG,Gisenyi
+HRYR,Kigali
+HRZA,Kamembe
+HSDN,Dongola
+HSFA,Higleig Paloich
+HSFS,El Fasher
+HSKA,Kassala
+HSMN,Merowe
+HSNN,Nyala
+HSOB,El-Obeid
+HSPN,Port Sudan New
+HSSG,Sabera Geneina
+HSSK,Khartoum
+HSSM,Malakal
+HSWW,Wau
+HTAR,Arusha
+HTBU,Bukoba
+HTDA,Dar es Salaam Julius Nyerere
+HTDO,Dodoma
+HTGW,Mbeya Songwe
+HTIR,Nduli Iringa
+HTKA,Kigoma
+HTKJ,Arusha Kilimanjaro
+HTLM,Lake Manyara National Park Lake Manyara
+HTMA,Kilindoni Mafia
+HTMT,Mtwara
+HTMU,Musoma
+HTMW,Mwanza
+HTPE,Chake Chake Pemba
+HTSN,Seronera
+HTSY,Shinyanga
+HTTB,Tabora
+HTTG,Tanga
+HTZA,Zanzibar Abeid Amani Karume
+HUAR,Arua
+HUEN,Entebbe
+HUGU,Gulu
+HUKI,Kisoro
+HUSO,Soroti
+KABE,Allentown/Bethlehem Lehigh Valley
+KABI,Abilene
+KABQ,Albuquerque International Sunport
+KABR,Aberdeen
+KABY,Albany Southwest Georgia
+KACK,Nantucket Memorial
+KACT,Waco
+KACV,Arcata/Eureka California Redwood Coast-Humboldt County
+KACY,Atlantic City
+KADH,Ada
+KADW,Camp Springs Joint Base Andrews
+KAEG,Albuquerque Double Eagle II
+KAEX,Alexandria
+KAFW,Perot Field/Fort Worth Alliance
+KAGC,Pittsburgh Allegheny County
+KAGS,Augusta Regional At Bush Field
+KAHN,Athens Ben Epps
+KAIA,Alliance Municipal
+KAKR,Akron Fulton
+KALB,Albany
+KALI,Alice
+KALM,Alamogordo White Sands
+KALN,Alton/St Louis St Louis
+KALO,Waterloo
+KALS,Alamosa San Luis Valley Regional Airport/Bergman Field
+KALW,Walla Walla
+KAMA,Rick Husband Amarillo
+KANB,Anniston
+KAND,Anderson
+KAOO,Altoona Blair County
+KAPA,Denver Centennial
+KAPF,Naples Municipal
+KAPG,Aberdeen Phillips Army Air Field
+KAPN,Alpena County
+KARA,New Iberia Acadiana
+KART,Watertown
+KASE,Aspen-Pitkin County Airport (Sardy Field)
+KAST,Astoria
+KATL,Hartsfield Jackson Atlanta
+KATW,Appleton
+KATY,Watertown
+KAUG,Augusta State
+KAUS,Austin Bergstrom
+KAUW,Wausau Downtown
+KAVL,Asheville
+KAVP,Wilkes-Barre/Scranton
+KAWO,Arlington Municipal
+KAXN,Alexandria Chandler Field
+KAZO,Kalamazoo/Battle Creek
+KBAB,Beale Air Force Base
+KBAD,Bossier City Barksdale Air Force Base
+KBAF,Westfield-Barnes
+KBAK,Columbus Municipal
+KBAZ,New Braunfels National
+KBBD,Brady Curtis Field
+KBBG,Branson
+KBCE,Bryce Canyon
+KBCT,Boca Raton
+KBDE,Baudette
+KBDL,Hartford Bradley
+KBDR,Bridgeport Igor I Sikorsky Memorial
+KBED,Bedford Laurence G Hanscom Field
+KBFD,Bradford
+KBFF,Scottsbluff Western Neb. Rgnl/William B. Heilig
+KBFI,Seattle King County International Airport - Boeing Field
+KBFL,Bakersfield Meadows Field
+KBFM,Mobile Downtown
+KBGM,Greater Binghamton/Edwin A Link field
+KBGR,Bangor
+KBHB,Hancock County-Bar Harbor
+KBHM,Birmingham-Shuttlesworth
+KBID,Block Island State
+KBIF,Fort Bliss/El Paso Biggs Army Air Field (Fort Bliss)
+KBIH,Bishop Eastern Sierra
+KBIL,Billings Logan
+KBIS,Bismarck Municipal
+KBIX,Biloxi Keesler Air Force Base
+KBJC,Denver Rocky Mountain Metropolitan
+KBJI,Bemidji
+KBKE,Baker City Municipal
+KBKF,Aurora Buckley Space Force Base
+KBKL,Cleveland Burke Lakefront
+KBKW,Beaver Raleigh County Memorial
+KBLF,Bluefield Mercer County
+KBLH,Blythe
+KBLI,Bellingham
+KBLV,Belleville Scott AFB/Midamerica
+KBMG,Bloomington Monroe County
+KBMI,Bloomington/Normal Central Illinois Regional Airport at Bloomington-Normal
+KBNA,Nashville
+KBNO,Burns Municipal
+KBOI,Boise Air Terminal/Gowen Field
+KBOS,Boston Logan
+KBPI,Big Piney Miley Memorial Field
+KBPK,Mountain Home Ozark
+KBPT,Beaumont/Port Arthur Jack Brooks
+KBQK,Brunswick Golden Isles
+KBRD,Brainerd Lakes
+KBRL,Burlington Southeast Iowa
+KBRO,Brownsville South Padre Island
+KBTL,Battle Creek Executive Airport at Kellogg Field
+KBTM,Butte Bert Mooney
+KBTR,Baton Rouge Metropolitan
+KBTV,Patrick Leahy Burlington
+KBUF,Buffalo Niagara
+KBUR,Hollywood Burbank/Bob Hope
+KBVI,Beaver Falls Beaver County
+KBVU,Boulder City Municipal
+KBVY,Beverly / Danvers Beverly
+KBWG,Bowling Green Warren County
+KBWI,Baltimore/Washington International Thurgood Marshall
+KBXM,Brunswick Executive
+KBYH,Blytheville Arkansas
+KBYI,Burley Municipal
+KBYS,Fort Irwin/Barstow Bicycle Lake Army Air Field
+KBZN,Bozeman Yellowstone
+KCAE,Columbia Metropolitan
+KCAK,Akron Canton
+KCAR,Caribou Municipal
+KCBM,Columbus Air Force Base
+KCCR,Concord Buchanan Field
+KCCY,Charles City Northeast Iowa
+KCDC,Cedar City
+KCDR,Chadron Municipal
+KCDS,Childress Municipal
+KCEC,Crescent City Jack Mc Namara Field
+KCEF,Chicopee Westover Metropolitan Airport / Westover Air Reserve Base
+KCEW,Crestview Bob Sikes
+KCEZ,Cortez Municipal
+KCGF,Cleveland Cuyahoga County
+KCGI,Cape Girardeau
+KCHA,Chattanooga Metropolitan Airport (Lovell Field)
+KCHO,Charlottesville Albemarle
+KCHS,Charleston
+KCID,Cedar Rapids The Eastern Iowa
+KCIU,Kincheloe Chippewa County
+KCKB,Bridgeport North Central West Virginia
+KCLE,Cleveland Hopkins
+KCLL,College Station Easterwood Field
+KCLM,Port Angeles William R Fairchild
+KCLT,Charlotte Douglas
+KCMA,Camarillo
+KCMH,John Glenn Columbus
+KCMI,Savoy University of Illinois Willard
+KCMX,Hancock Houghton County Memorial
+KCNM,Carlsbad Cavern City Air Terminal
+KCNU,Chanute Martin Johnson
+KCNY,Moab Canyonlands
+KCOD,Cody Yellowstone
+KCOE,Coeur D'Alene Airport - Pappy Boyington Field
+KCOF,Cocoa Beach Patrick Space Force Base
+KCON,Concord Municipal
+KCOS,Colorado Springs
+KCOU,Columbia
+KCPR,Casper-Natrona County
+KCRE,North Myrtle Beach Grand Strand
+KCRG,Jacksonville Executive at Craig
+KCRP,Corpus Christi
+KCRQ,Carlsbad McClellan-Palomar
+KCRW,Charleston Yeager
+KCSG,Columbus
+KCSV,Crossville Memorial Airport Whitson Field
+KCTB,Cut Bank
+KCUB,Columbia Jim Hamilton L.B. Owens
+KCVG,Cincinnati / Covington Cincinnati Northern Kentucky
+KCVN,Clovis Municipal
+KCVO,Corvallis Municipal
+KCVS,Clovis Cannon Air Force Base
+KCVX,Charlevoix Municipal
+KCWA,Mosinee Central Wisconsin
+KCXO,Conroe-North Houston
+KCXP,Carson City Carson
+KCYS,Cheyenne Regional Jerry Olson Field
+KDAA,Fort Belvoir Davison Army Air Field
+KDAB,Daytona Beach
+KDAG,Barstow Daggett
+KDAL,Dallas Love Field
+KDAN,Danville
+KDAY,James M. Cox Dayton
+KDBQ,Dubuque
+KDCA,Ronald Reagan Washington National
+KDDC,Dodge City
+KDEC,Decatur
+KDEN,Denver
+KDET,Detroit Coleman A. Young Municipal
+KDFW,Dallas-Fort Worth Dallas Fort Worth
+KDHN,Dothan
+KDHT,Dalhart Municipal
+KDIK,Dickinson Theodore Roosevelt
+KDJT,West Palm Beach President Donald J. Trump
+KDLF,Del Rio Laughlin Air Force Base
+KDLH,Duluth
+KDLS,Dallesport / The Dalles Columbia Gorge
+KDMA,Tucson Davis Monthan Air Force Base
+KDMN,Deming Municipal
+KDNL,Augusta Daniel Field
+KDOV,Dover Civil Air Terminal/Dover Air Force Base
+KDPA,Chicago/West Chicago Dupage
+KDRA,Mercury Desert Rock
+KDRI,DeRidder Beauregard
+KDRO,Durango La Plata County
+KDRT,Del Rio
+KDSM,Des Moines
+KDTS,Destin Executive
+KDTW,Detroit Metropolitan Wayne County
+KDUA,Durant Regional Airport - Eaker Field
+KDUG,Douglas Bisbee Bisbee Douglas
+KDUJ,DuBois
+KDVL,Devils Lake
+KDXR,Danbury Municipal
+KDYS,Abilene Dyess Air Force Base
+KEAR,Kearney
+KEAT,Wenatchee Pangborn Memorial
+KEAU,Eau Claire Chippewa Valley
+KECG,Elizabeth City Regional Airport & Coast Guard Air Station
+KECP,Panama City Beach Northwest Florida Beaches
+KEDC,Pflugerville Austin Executive
+KEDW,Edwards Air Force Base
+KEED,Needles
+KEEN,Keene Dillant Hopkins
+KEET,Alabaster Shelby County
+KEFD,Houston Ellington
+KEGE,Eagle County
+KEGI,Crestview Duke Field
+KEKA,Eureka Murray Field
+KEKN,Elkins-Randolph County
+KEKO,Elko
+KELD,El Dorado South Arkansas Regional Airport at Goodwin Field
+KELM,Elmira/Corning Elmira Corning
+KELO,Ely Municipal
+KELP,El Paso
+KELY,Ely Airport Yelland Field
+KEND,Enid Vance Air Force Base
+KENV,Wendover
+KENW,Kenosha
+KERI,Erie International Tom Ridge Field
+KESC,Escanaba Delta County
+KESF,Alexandria Esler Army Airfield / Esler
+KEUG,Eugene
+KEVV,Evansville
+KEVW,Evanston-Uinta County Airport-Burns Field
+KEWB,New Bedford
+KEWN,New Bern Coastal Carolina
+KEWR,Newark Liberty
+KEYW,Key West
+KFAF,Newport News Felker Army Air Field
+KFAR,Fargo Hector
+KFAT,Fresno Yosemite
+KFAY,Fayetteville Regional Airport - Grannis Field
+KFBG,Fort Bragg Simmons Army Air Field
+KFCS,Butts AAF (Fort Carson) Air Field
+KFDY,Findlay
+KFFO,Dayton Wright-Patterson Air Force Base
+KFHR,Friday Harbor
+KFHU,Fort Huachuca / Sierra Vista Sierra Vista Municipal Airport / Libby Army Air Field
+KFKL,Franklin Venango
+KFLG,Flagstaff Pulliam
+KFLL,Fort Lauderdale Hollywood
+KFLO,Florence
+KFME,Fort Meade Executive
+KFMN,Farmington Four Corners
+KFMY,Fort Myers Page Field
+KFNL,Loveland Northern Colorado
+KFNT,Flint Bishop
+KFOD,Fort Dodge
+KFOE,Topeka
+KFPR,Fort Pierce Treasure Coast
+KFRG,East Farmingdale Republic
+KFRI,Fort Riley Marshall Army Air Field
+KFSD,Sioux Falls
+KFSI,Fort Sill Henry Post Army Air Field
+KFSM,Fort Smith
+KFST,Fort Stockton Pecos County
+KFTK,Fort Knox Godman Army Air Field
+KFTW,Fort Worth Meacham
+KFTY,Atlanta Fulton County Airport Brown Field
+KFWA,Fort Wayne
+KFXE,Fort Lauderdale Executive
+KFYV,Fayetteville Drake Field
+KGCC,Gillette Northeast Wyoming
+KGCK,Garden City
+KGCN,Grand Canyon - Tusayan Grand Canyon National Park
+KGDV,Glendive Dawson Community
+KGEG,Spokane
+KGFK,Grand Forks
+KGFL,Glens Falls Floyd Bennett Memorial
+KGGG,Longview East Texas
+KGGW,Glasgow Valley County Airport Wokal Field
+KGJT,Grand Junction
+KGLD,Goodland Municipal
+KGLH,Greenville Mid Delta
+KGLS,Scholes International At Galveston
+KGMU,Greenville Downtown
+KGNV,Gainesville
+KGON,Groton New London
+KGPI,Kalispell Glacier Park
+KGPT,Gulfport Biloxi
+KGRB,Green Bay Austin Straubel
+KGRF,Joint Base Lewis McChord Gray Army Air Field
+KGRI,Grand Island Central Nebraska
+KGRK,Fort Cavazos Killeen Regional Airport / Robert Gray Army Airfield
+KGRR,Grand Rapids Gerald R. Ford
+KGSB,Goldsboro Seymour Johnson Air Force Base
+KGSO,Greensboro Piedmont Triad
+KGSP,Greenville/Greer/Spartanburg Greenville-Spartanburg
+KGTB,Fort Drum Wheeler Sack Army Air Field
+KGTF,Great Falls
+KGTR,Columbus/W Point/Starkville Golden Triangle
+KGUC,Gunnison Crested Butte
+KGUP,Gallup Municipal
+KGUS,Peru Grissom Air Reserve Base
+KGUY,Guymon Municipal
+KGWO,Greenwood–Leflore
+KGYI,Denison North Texas Regional Airport Perrin Field
+KGYY,Gary/Chicago
+KHBG,Hattiesburg Bobby L Chain Municipal
+KHBR,Hobart
+KHDN,Hayden Yampa Valley
+KHEF,Washington Manassas Harry P. Davis Field
+KHFD,Hartford Brainard
+KHGR,Hagerstown Regional Richard A Henson Field
+KHHR,Jack Northrop Field Hawthorne Municipal
+KHIB,Hibbing Range
+KHIF,Ogden Hill Air Force Base
+KHII,Lake Havasu City
+KHIO,Portland Hillsboro
+KHKY,Hickory
+KHLG,Wheeling Ohio County
+KHLN,Helena
+KHMN,Alamogordo Holloman Air Force Base
+KHOB,Hobbs Lea County
+KHON,Huron
+KHOP,Campbell Army Airfield (Fort Campbell)
+KHOT,Hot Springs Memorial Field
+KHOU,Houston William P. Hobby
+KHPN,White Plains Westchester County
+KHQM,Hoquiam Bowerman
+KHRL,Harlingen Valley
+KHRO,Harrison Boone County
+KHRT,Mary Esther Hurlburt Field
+KHST,Homestead Air Reserve Base
+KHSV,Huntsville
+KHTS,Huntington Tri-State Airport / Milton J. Ferguson Field
+KHUA,Redstone Arsnl Huntsville Redstone Army Air Field
+KHUF,Terre Haute Regional Airport, Hulman Field
+KHUL,Houlton
+KHUT,Hutchinson Municipal
+KHVN,Tweed New Haven
+KHVR,Havre City County
+KHWO,Hollywood North Perry
+KHXD,Hilton Head Island Hilton Head
+KHYA,Hyannis Cape Cod Gateway
+KHYI,San Marcos
+KHYR,Hayward Sawyer County
+KHYS,Hays
+KHZY,Ashtabula Northeast Ohio
+KIAB,Wichita McConnell Air Force Base
+KIAD,Washington Dulles
+KIAG,Niagara Falls
+KIAH,Houston George Bush Intercontinental
+KICT,Wichita Dwight D. Eisenhower National
+KIDA,Idaho Falls
+KIFP,Bullhead City Laughlin Bullhead
+KIGM,Kingman
+KIKK,Greater Kankakee
+KILG,Wilmington
+KILM,Wilmington
+KILN,Wilmington Airpark
+KIMT,Kingsford Ford
+KIND,Indianapolis
+KINK,Winkler County
+KINL,International Falls Falls
+KINT,Winston Salem Smith Reynolds
+KINW,Winslow Lindbergh
+KIPL,Imperial County
+KIPT,Williamsport
+KIRK,Kirksville
+KISM,Orlando Kissimmee Gateway
+KISO,Kinston Regional Jetport At Stallings Field
+KISP,Islip Long Island MacArthur
+KITH,Ithaca Tompkins
+KIWA,Mesa Gateway
+KIWD,Ironwood Gogebic Iron County
+KJAC,Jackson Hole
+KJAN,Jackson-Medgar Wiley Evers
+KJAX,Jacksonville
+KJBR,Jonesboro Municipal
+KJCT,Junction Kimble County
+KJFK,New York John F. Kennedy
+KJHW,Chautauqua County-Jamestown
+KJKL,Jackson Julian Carroll
+KJLN,Joplin
+KJMS,Jamestown
+KJNX,Smithfield Johnston
+KJQF,Concord-Padgett
+KJST,John Murtha Johnstown Cambria County
+KJWY,Midlothian/Waxahachie Mid-Way
+KJXN,Jackson County Airport/Reynolds Field
+KKLS,Kelso Southwest Washington
+KLAA,Lamar Southeast Colorado
+KLAF,West Lafayette Purdue University
+KLAL,Lakeland Linder
+KLAN,Lansing Capital Region
+KLAR,Laramie
+KLAS,Las Vegas Harry Reid
+KLAW,Lawton Fort Sill
+KLAX,Los Angeles
+KLBB,Lubbock Preston Smith
+KLBE,Latrobe Arnold Palmer
+KLBF,North Platte Regional Airport Lee Bird Field
+KLBL,Liberal Mid-America
+KLBT,Lumberton
+KLBX,Angleton Texas Gulf Coast
+KLCH,Lake Charles
+KLCK,Columbus Rickenbacker
+KLEB,Lebanon Municipal
+KLEE,Leesburg
+KLEX,Lexington Blue Grass
+KLFI,Hampton Langley Air Force Base
+KLFK,Lufkin Angelina County
+KLFT,Lafayette
+KLGA,New York LaGuardia
+KLGB,Long Beach
+KLGU,Logan-Cache
+KLIT,Little Rock Bill & Hillary Clinton National Airport/Adams Field
+KLLQ,Monticello Municipal Ellis Field
+KLMT,Klamath Falls Crater Lake-Klamath
+KLND,Lander Hunt Field
+KLNK,Lincoln
+KLNS,Lancaster
+KLOL,Lovelock Derby Field
+KLOU,Louisville Bowman Field
+KLOZ,London-Corbin Airport/Magee Field
+KLRD,Laredo
+KLRF,Jacksonville Little Rock Air Force Base
+KLRU,Las Cruces
+KLSE,La Crosse
+KLSF,Fort Benning Lawson Army Air Field
+KLSV,Las Vegas Nellis Air Force Base
+KLTS,Altus Air Force Base
+KLUF,Glendale Luke Air Force Base
+KLUK,Cincinnati Municipal Airport Lunken Field
+KLVM,Livingston Mission Field
+KLVS,Las Vegas Municipal
+KLWB,Lewisburg Greenbrier Valley
+KLWM,Lawrence Municipal
+KLWS,Lewiston Nez Perce County
+KLWT,Lewistown Municipal
+KLYH,Lynchburg Regional Airport - Preston Glenn Field
+KMAF,Midland International Air and Space Port
+KMBG,Mobridge Municipal
+KMBL,Manistee County Blacker
+KMBS,Freeland MBS
+KMCB,McComb-Pike County Airport / John E Lewis Field
+KMCC,Sacramento McClellan Airfield
+KMCE,Merced Regional Macready Field
+KMCF,Tampa MacDill Air Force Base
+KMCI,Kansas City
+KMCK,McCook Ben Nelson
+KMCN,Macon Middle Georgia
+KMCO,Orlando
+KMCW,Mason City Municipal
+KMDH,Murphysboro Southern Illinois
+KMDT,Harrisburg
+KMDW,Chicago Midway
+KMEI,Key Field / Meridian
+KMEM,Memphis Frederick W. Smith
+KMER,Merced Castle
+KMFD,Mansfield Lahm
+KMFE,McAllen Miller
+KMFR,Rogue Valley International-Medford
+KMGC,Michigan City Municipal
+KMGE,Marietta Dobbins Air Reserve Base
+KMGM,Montgomery Regional (Dannelly Field)
+KMGW,Morgantown Municipal Airport Walter L. (Bill) Hart Field
+KMHK,Manhattan
+KMHR,Sacramento Mather
+KMHT,Manchester-Boston
+KMHV,Mojave Air & Space Port
+KMIA,Miami
+KMIB,Minot Air Force Base
+KMIE,Muncie Delaware County Johnson Field
+KMIV,Millville Municipal
+KMKC,Kansas City Charles B. Wheeler Downtown
+KMKE,Milwaukee General Mitchell
+KMKG,Muskegon County
+KMKL,Jackson McKellar-Sipes
+KMLB,Melbourne Orlando
+KMLC,Mc Alester
+KMLI,Moline Quad City
+KMLS,Miles City Airport - Frank Wiley Field
+KMLU,Monroe
+KMMH,Mammoth Lakes Mammoth Yosemite
+KMMT,Eastover Mc Entire Joint National Guard Base
+KMMU,Morristown Municipal
+KMMV,McMinnville Municipal
+KMOB,Mobile
+KMOD,Modesto City Co-Harry Sham Field
+KMOT,Minot
+KMPV,Barre/Montpelier Edward F Knapp State
+KMQY,Smyrna
+KMRB,Martinsburg Eastern WV Regional Airport/Shepherd Field
+KMRY,Monterey
+KMSL,Muscle Shoals Northwest Alabama
+KMSN,Madison Dane County Regional Truax Field
+KMSO,Missoula Montana
+KMSP,Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field
+KMSS,Massena International Airport Richards Field
+KMSY,Louis Armstrong New Orleans
+KMTC,Mount Clemens Selfridge Air National Guard Base
+KMTH,Florida Keys Marathon
+KMTJ,Montrose
+KMTN,Baltimore Martin State
+KMTP,Montauk
+KMUI,Muir Army Air Field (Fort Indiantown Gap)
+KMUO,Mountain Home Air Force Base
+KMVY,Martha's Vineyard
+KMWA,Marion Veterans Airport of Southern Illinois
+KMWH,Moses Lake Grant County
+KMWL,Mineral Wells
+KMXF,Montgomery Maxwell Air Force Base
+KMYL,McCall Municipal
+KMYR,Myrtle Beach
+KMYV,Marysville Yuba County
+KNBC,Beaufort MCAS - Merritt Field
+KNBG,New Orleans NAS JRB/Alvin Callender Field
+KNCA,Jacksonville MCAS New River / McCutcheon Field
+KNDZ,Milton Whiting Field Naval Air Station South
+KNEL,Lakehurst Maxfield Field
+KNEW,New Orleans Lakefront
+KNFG,Oceanside Camp Pendleton MCAS (Munn Field)
+KNFL,Fallon Naval Air Station
+KNFW,NAS Fort Worth JRB / Carswell Field
+KNGP,Naval Air Station Corpus Christi Truax Field
+KNGU,Norfolk Naval Station (Chambers Field)
+KNHK,Patuxent River Naval Air Station (Trapnell Field)
+KNID,China Lake Naws (Armitage Field)
+KNIP,Jacksonville Naval Air Station (Towers Field)
+KNJK,El Centro NAF Airport (Vraciu Field)
+KNKT,Cherry Point MCAS / Cunningham Field/
+KNKX,San Diego Miramar Marine Corps Air Station - Mitscher Field
+KNLC,Lemoore Naval Air Station (Reeves Field)
+KNMM,Lauderdale Naval Air Station Meridian / McCain Field
+KNPA,Naval Air Station Pensacola Forrest Sherman Field
+KNQA,Millington-Memphis
+KNQI,Kingsville Naval Air Station
+KNQX,Naval Air Station Key West/Boca Chica Field
+KNRB,Jacksonville Naval Station Mayport / Admiral David L McDonald Field
+KNSE,Milton Whiting Field Naval Air Station - North
+KNTD,Point Mugu Naval Air Station (Naval Base Ventura Co)
+KNTU,Virginia Beach Oceana Naval Air Station
+KNUQ,Mountain View Moffett Federal Airfield
+KNUW,Oak Harbor Whidbey Island Naval Air Station (Ault Field)
+KNXP,Twentynine Palms Strategic Expeditionary Landing Field
+KNYG,Quantico Marine Corps Airfield / Turner Field
+KNYL,Yuma International Airport / Marine Corps Air Station Yuma
+KNZY,San Diego North Island Naval Air Station-Halsey Field
+KOAJ,Richlands Albert J Ellis
+KOAK,Oakland San Francisco Bay
+KOFF,Omaha Offutt Air Force Base
+KOFK,Norfolk Karl Stefan Memorial
+KOGB,Orangeburg Municipal
+KOGD,Ogden Hinckley
+KOGS,Ogdensburg
+KOKB,Oceanside Municipal
+KOKC,Oklahoma City OKC Will Rogers World
+KOLF,Wolf Point L M Clayton
+KOLM,Olympia
+KOLS,Nogales
+KOLU,Columbus Municipal
+KOMA,Omaha Eppley Airfield
+KONO,Ontario Municipal
+KONP,Newport Municipal
+KONT,Ontario
+KOPF,Miami-Opa Locka Executive
+KOQU,North Kingstown Quonset State
+KORD,Chicago O'Hare
+KORF,Norfolk
+KORH,Worcester
+KORL,Orlando Executive
+KORS,Eastsound Orcas Island
+KOSH,Oshkosh Wittman
+KOSU,Columbus The Ohio State University Airport - Don Scott Field
+KOTH,North Bend Southwest Oregon
+KOTM,Ottumwa
+KOWB,Owensboro Daviess County
+KOWD,Norwood Memorial
+KOXB,Ocean City Municipal
+KOXR,Oxnard
+KOZR,Fort Rucker/Ozark Cairns AAF (Fort Rucker) Air Field
+KPAE,Everett Seattle Paine Field
+KPAH,Paducah Barkley
+KPAM,Panama City Tyndall Air Force Base
+KPAO,Palo Alto
+KPBF,Pine Bluff Regional Airport, Grider Field
+KPBG,Plattsburgh
+KPCW,Port Clinton Erie-Ottawa
+KPDK,Atlanta DeKalb Peachtree
+KPDT,Eastern Oregon Regional Airport at Pendleton
+KPDX,Portland
+KPGA,Page Municipal
+KPGD,Punta Gorda
+KPGV,Pitt-Greenville
+KPHF,Newport News Williamsburg
+KPHL,Philadelphia
+KPHX,Phoenix Sky Harbor
+KPIA,General Wayne A. Downing Peoria
+KPIB,Moselle Hattiesburg Laurel
+KPIE,Pinellas Park St. Petersburg Clearwater
+KPIH,Pocatello
+KPIR,Pierre
+KPIT,Pittsburgh
+KPKB,Parkersburg Mid Ohio Valley
+KPLN,Pellston Regional Airport of Emmet County
+KPMD,Palmdale Regional Airport / USAF Plant 42
+KPNA,Pinedale Ralph Wenz Field
+KPNC,Ponca City
+KPNE,Northeast Philadelphia
+KPNS,Pensacola
+KPOB,Fort Bragg Pope Field
+KPOE,Fort Polk Polk Army Air Field
+KPOU,Poughkeepsie Dutchess County
+KPQI,Presque Isle
+KPRB,Paso Robles Municipal
+KPRC,Prescott Regional Airport - Ernest A. Love Field
+KPRX,Paris Cox Field
+KPSC,Pasco Tri Cities
+KPSM,Portsmouth International Airport at Pease
+KPSP,Palm Springs
+KPTK,Pontiac Oakland County
+KPUB,Pueblo Memorial
+KPUW,Pullman-Moscow
+KPVD,Providence/Warwick Rhode Island T. F. Green
+KPVU,Provo Municipal
+KPWK,Chicago/Prospect Heights/Wheeling Chicago Executive
+KPWM,Portland International Jetport
+KPWT,Bremerton National
+KRAL,Riverside Municipal
+KRAP,Rapid City
+KRBL,Red Bluff Municipal
+KRCA,Rapid City Ellsworth Air Force Base
+KRDD,Redding Municipal
+KRDG,Reading Regional Airport (Carl A Spaatz Field)
+KRDM,Redmond Roberts Field
+KRDR,Grand Forks Air Force Base
+KRDU,Raleigh/Durham Raleigh-Durham
+KRFD,Chicago/Rockford Chicago Rockford
+KRHI,Rhinelander Oneida County
+KRHP,Andrews Western Carolina
+KRIC,Richmond
+KRIL,Rifle Garfield County
+KRIV,Riverside March Air Reserve Base
+KRIW,Riverton Central Wyoming
+KRKD,Rockland Knox County
+KRKS,Rock Springs Southwest Wyoming
+KRME,Rome Griffiss
+KRMG,Rome Richard B Russell
+KRND,Universal City Randolph Air Force Base
+KRNH,New Richmond
+KRNO,Reno Tahoe
+KROA,Roanoke–Blacksburg
+KROC,Frederick Douglass Greater Rochester
+KROW,Roswell Air Center
+KRSL,Russell Municipal
+KRST,Rochester
+KRSW,Fort Myers Southwest Florida
+KRUT,Rutland - Southern Vermont
+KRVS,Tulsa Riverside
+KRWF,Redwood Falls Municipal
+KRWI,Rocky Mount Wilson
+KRWL,Rawlins Municipal Airport/Harvey Field
+KRYY,Atlanta Cobb County International Airport-McCollum Field
+KSAC,Sacramento Executive
+KSAF,Santa Fe Municipal
+KSAN,San Diego
+KSAT,San Antonio
+KSAV,Savannah Hilton Head
+KSAW,Gwinn Marquette Sawyer
+KSBA,Santa Barbara Municipal
+KSBD,San Bernardino
+KSBN,South Bend
+KSBP,San Luis Obispo San Luis County
+KSBY,Salisbury Ocean City Wicomico
+KSCH,Schenectady County
+KSCK,Stockton Metropolitan
+KSDF,Louisville Muhammad Ali
+KSDM,San Diego Brown Field Municipal
+KSDY,Sidney - Richland
+KSEA,Seattle–Tacoma
+KSFB,Orlando Sanford
+KSFF,Spokane Felts Field
+KSFO,San Francisco
+KSGF,Springfield Branson National
+KSGH,Springfield-Beckley Municipal
+KSGJ,St Augustine Northeast Florida
+KSGR,Houston Sugar Land
+KSGU,St George
+KSHD,Weyers Cave Shenandoah Valley
+KSHR,Sheridan County
+KSHV,Shreveport
+KSJC,Mineta San Jose
+KSJT,San Angelo Regional Mathis Field
+KSJX,Beaver Island
+KSKA,Spokane Fairchild Air Force Base
+KSKF,San Antonio Lackland Air Force Base
+KSKX,Taos
+KSLC,Salt Lake City
+KSLE,Salem-Willamette Valley Airport/McNary Field
+KSLI,Los Alamitos Army Air Field
+KSLK,Saranac Lake Adirondack
+KSLN,Salina Municipal
+KSME,Somerset Lake Cumberland
+KSMF,Sacramento
+KSMN,Salmon Lemhi County
+KSMO,Santa Monica Municipal
+KSMX,Santa Maria Public Airport Captain G Allan Hancock Field
+KSNA,Santa Ana John Wayne Orange County
+KSNS,Salinas Municipal
+KSNY,Sidney Municipal Airport Lloyd W Carr Field
+KSOA,Sonora Municipal
+KSOW,Show Low
+KSPI,Springfield Abraham Lincoln Capital
+KSPS,Wichita Falls Municipal Airport / Sheppard Air Force Base
+KSQL,San Carlos
+KSRQ,Sarasota/Bradenton Sarasota Bradenton
+KSRR,Alto Sierra Blanca
+KSSC,Sumter Shaw Air Force Base
+KSSF,San Antonio Stinson Municipal
+KSSI,St Simons Island
+KSTC,Saint Cloud
+KSTJ,St Joseph Rosecrans Memorial
+KSTL,St Louis St. Louis Lambert
+KSTP,Saint Paul Downtown Holman Field
+KSTS,Santa Rosa Charles M. Schulz Sonoma County
+KSUN,Hailey Friedman Memorial
+KSUS,Spirit of St Louis
+KSUU,Fairfield Travis Air Force Base
+KSUX,Sioux City Sioux Gateway Airport / Brigadier General Bud Day Field
+KSUZ,Bryant Saline County
+KSVC,Silver City Grant County
+KSVN,Savannah Hunter Army Air Field
+KSVR,Salt Lake City South Valley
+KSWF,Newburgh New York Stewart
+KSWO,Stillwater
+KSYR,Syracuse Hancock
+KSZL,Knob Noster Whiteman Air Force Base
+KTBN,Fort Leonard Wood Waynesville-St. Robert Regional Airport-Forney Field
+KTCC,Tucumcari Municipal
+KTCL,Tuscaloosa National
+KTCM,Tacoma McChord Air Force Base
+KTCS,Truth or Consequences Municipal
+KTEB,Teterboro
+KTEX,Telluride
+KTIK,Oklahoma City Tinker Air Force Base
+KTIW,Tacoma Narrows
+KTIX,Titusville Space Coast
+KTLH,Tallahassee
+KTMB,Miami Executive
+KTOI,Troy Municipal Airport at N Kenneth Campbell Field
+KTOL,Eugene F. Kranz Toledo Express
+KTOP,Topeka Philip Billard Municipal
+KTPA,Tampa
+KTPH,Tonopah
+KTPL,Temple Draughon Miller Central Texas
+KTRI,Blountville Tri-Cities Regional TN/VA
+KTRK,Truckee Tahoe
+KTRM,Palm Springs Jacqueline Cochran
+KTTD,Portland Troutdale
+KTTN,Ewing Township Trenton Mercer
+KTTS,Titusville Space Florida Launch and Landing Facility
+KTUL,Tulsa
+KTUP,Tupelo
+KTUS,Tucson
+KTVC,Traverse City Cherry Capital
+KTVF,Thief River Falls
+KTVL,South Lake Tahoe Lake Tahoe
+KTWF,Twin Falls Joslin Field Magic Valley
+KTXK,Texarkana Regional Airport (Webb Field)
+KTYR,Tyler Pounds
+KTYS,Knoxville/Maryville McGhee Tyson
+KUAO,Aurora State
+KUIN,Quincy Regional Airport Baldwin Field
+KUKI,Ukiah Municipal
+KUNV,State College
+KUOX,University Oxford
+KUTS,Huntsville
+KUUU,Newport State
+KVAD,Valdosta Moody Air Force Base
+KVBG,Lompoc Vandenberg Space Force Base
+KVCT,Victoria
+KVEL,Vernal
+KVGT,North Las Vegas
+KVIS,Visalia Municipal
+KVLD,Valdosta
+KVNY,Van Nuys
+KVOK,Camp Douglas Volk Field
+KVPS,Valparaiso Destin-Fort Walton Beach
+KVPZ,Valparaiso Porter County Municipal
+KVQQ,Jacksonville Cecil
+KVRB,Vero Beach
+KVTN,Valentine Miller Field
+KWJF,Lancaster General William J Fox Airfield
+KWMC,Winnemucca Municipal
+KWRB,Warner Robins Robins Air Force Base
+KWRI,Wrightstown Mc Guire Air Force Base
+KWRL,Worland Municipal
+KWST,Westerly State
+KWWD,Wildwood Cape May County
+KWWR,West Woodward
+KWYS,West Yellowstone Yellowstone
+KXMR,Cocoa Beach Cape Canaveral SFS Skid Strip
+KXNA,Fayetteville/Springdale/Rogers Northwest Arkansas National
+KXTA,Groom Lake Homey (Area 51)
+KXWA,Williston Basin
+KYIP,Detroit Willow Run
+KYKM,Yakima Air Terminal McAllister Field
+KYKN,Yankton Chan Gurney Municipal
+KYNG,Youngstown/Warren Youngstown Warren
+KZZV,Zanesville Municipal
+LAKU,Kukës
+LAKV,Kuçovë Air Base
+LATI,Rinas Tirana International Airport Mother Teresa
+LBBG,Burgas
+LBGO,Gorna Oryahovitsa
+LBPD,Plovdiv
+LBPG,Graf Ignatievo Air Base
+LBPL,Dolna Mitropoliya Air Base
+LBSF,Sofia
+LBWB,Balchik Airfield
+LBWN,Varna
+LCEN,Tymbou Ercan
+LCGK,Lefkoniko Geçitkale Airbase
+LCLK,Larnaca
+LCPH,Paphos
+LCRA,RAF Akrotiri
+LDDU,Dubrovnik Ruđer Bošković
+LDOS,Osijek
+LDPL,Pula
+LDRI,Rijeka
+LDSB,Gornji Humac Brač
+LDSP,Split Saint Jerome
+LDZA,Velika Gorica Zagreb Franjo Tuđman
+LDZD,Zadar
+LEAB,Albacete Airport / Los Llanos Air Base
+LEAG,Algeciras Heliport
+LEAL,Alicante-Elche Miguel Hernández
+LEAM,Almería
+LEAS,Ranón Asturias
+LEBA,Córdoba
+LEBB,Bilbao
+LEBG,Burgos
+LEBL,Josep Tarradellas Barcelona-El Prat
+LEBZ,Badajoz
+LECH,Castellón de la Plana Castellón-Costa Azahar
+LECO,Culleredo A Coruña
+LECU,Madrid-Cuatro Vientos
+LEDA,Lleida-Alguaire
+LEGA,Armilla Air Base
+LEGE,Girona-Costa Brava
+LEGR,F.G.L. Airport Granada-Jaén
+LEGT,Getafe Air Base
+LEIB,Ibiza
+LEJR,Jerez de la Frontera Jerez
+LELC,San Javier
+LELN,La Virgen del Camino León
+LEMD,Adolfo Suárez Madrid–Barajas
+LEMG,Málaga-Costa del Sol
+LEMH,Mahón Menorca
+LEMI,Corvera Region of Murcia
+LEMO,Morón Moron Air Base
+LEPA,Palma de Mallorca
+LEPP,Pamplona
+LERI,Alcantarilla Air Base
+LERJ,Logroño-Agoncillo
+LERL,Ciudad Real
+LERS,Reus
+LERT,Rota Naval Station
+LESA,Salamanca
+LESO,Hondarribia San Sebastián
+LEST,Santiago de Compostela Santiago-Rosalía de Castro
+LESU,La Seu d'Urgell Pyrenees and Andorra Pirineus - la Seu d'Urgel
+LETL,Teruel
+LETO,Madrid–Torrejón Airport / Torrejón Air Base
+LEVC,Valencia
+LEVD,Valladolid
+LEVT,Alava Vitoria
+LEVX,Vigo
+LEXJ,Seve Ballesteros-Santander
+LEZG,Zaragoza
+LEZL,Seville
+LFAC,Calais Marck
+LFAG,Monchy-Lagache, Somme Péronne Saint-Quentin Airfield
+LFAT,Le Touquet-Paris-Plage Le Touquet-Côte d'Opale
+LFAV,Prouvy Valenciennes-Denain Airfield
+LFAY,Amiens Glisy Airfield
+LFBA,Agen La Garenne airport
+LFBC,Cazaux (BA 120) Air Base
+LFBD,Bordeaux–Mérignac
+LFBE,Bergerac Dordogne-Périgord airport
+LFBF,Toulouse/Francazal, Haute-Garonne Toulouse-Francazal (BA 101) Air Base
+LFBG,Cognac/Châteaubernard Cognac-Châteaubernard (BA 709) Air Base
+LFBH,La Rochelle Île de Ré
+LFBI,Poitiers/Biard Poitiers-Biard
+LFBK,Lépaud, Creuse Montluçon-Guéret
+LFBL,Limoges/Bellegarde Limoges
+LFBM,Mont-de-Marsan (BA 118) Air Base
+LFBN,Niort/Souché Niort - Marais Poitevin
+LFBO,Toulouse/Blagnac Toulouse-Blagnac
+LFBP,Pau/Pyrénées Pau Pyrénées
+LFBT,Tarbes/Lourdes/Pyrénées Tarbes-Lourdes-Pyrénées
+LFBU,Angoulême Brie-Champniers airport
+LFBX,Périgueux/Bassillac Périgueux-Bassillac
+LFBZ,Biarritz Pays Basque airport
+LFCC,Cahors Lalbenque airport
+LFCG,Saint-Girons/Antichan Aérodrome de Saint-Girons - Antichan
+LFCH,Arcachon/La Teste-de-Buch Aérodrome d'Arcachon-La Teste-de-Buch
+LFCI,Albi Le Sequestre airport
+LFCK,Castres Mazamet
+LFCR,Rodez/Marcillac Rodez–Aveyron
+LFCY,Royan/Médis Royan-Médis
+LFDH,Auch Gers Airfield
+LFDN,Rochefort/Saint-Agnant Rochefort-Saint-Agnant (BA 721)
+LFEC,Ushant Ouessant
+LFGA,Colmar Houssen airport
+LFGJ,Dole Tavaux
+LFGW,Sommedieue, Meuse Verdun-Le Rozelier Airfield
+LFHO,Lanas, Ardèche Aubenas-South Ardèche
+LFHP,Chaspuzac, Haute-Loire Le Puy-Loudes Airfield
+LFJL,Goin Metz-Nancy-Lorraine
+LFJR,Angers Marcé airport
+LFKB,Bastia-Poretta International airport
+LFKC,Calvi Sainte Catherine
+LFKF,Figari Sud-Corse
+LFKJ,Ajaccio Napoléon Bonaparte airport
+LFKS,Solenzara (BA 126) Air Base
+LFLA,Auxerre Branches airport
+LFLB,Chambéry Aix les Bains airport
+LFLC,Clermont-Ferrand Auvergne airport
+LFLD,Bourges airport
+LFLI,Annemasse Airfield
+LFLL,Colombier-Saugnieu, Rhône Lyon Saint-Exupéry
+LFLM,Charnay-lès-Mâcon, Saône-et-Loire Mâcon-Charnay Airfield
+LFLN,L'Hôpital-le-Mercier, Saône-et-Loire Saint-Yan
+LFLO,Saint-Léger-sur-Roanne Roanne-Renaison
+LFLP,Annecy Meythet airport
+LFLS,Grenoble Alpes Isère
+LFLU,Chabeuil, Drôme Valence-Chabeuil
+LFLV,Charmeil, Allier Vichy-Charmeil
+LFLW,Aurillac airport
+LFLX,Châteauroux Déols airport
+LFLY,Chassieu, Lyon Lyon Bron
+LFMC,Le Cannet-des-Maures, Var Le Luc-Le Cannet Airfield
+LFMD,Cannes Mandelieu
+LFMH,Andrézieux-Bouthéon, Loire Saint-Étienne-Bouthéon
+LFMI,Istres, Bouches-du-Rhône Istres-Le Tubé Air Base
+LFMK,Carcassonne Salvaza
+LFML,Marignane, Bouches-du-Rhône Marseille Provence
+LFMN,Nice, Alpes-Maritimes Nice-Côte d'Azur
+LFMO,Orange, Vaucluse Orange-Caritat (BA 115) Air Base
+LFMP,Perpignan/Rivesaltes Perpignan-Rivesaltes (Llabanère)
+LFMQ,Le Castellet, Var Le Castellet
+LFMS,Alès/Deaux Aérodrome d'Alès Cévennes
+LFMT,Montpellier/Méditerranée Montpellier-Méditerranée
+LFMU,Béziers Vias airport
+LFMV,Avignon Caumont airport
+LFMY,Salon-de-Provence (BA 701) Air Base
+LFNB,Mende/Brénoux Mende-Brenoux Airfield
+LFOA,Avord (BA 702) Air Base
+LFOB,Beauvais-Tillé airport
+LFOC,Châteaudun, Eure-et-Loir Châteaudun Airfield
+LFOE,Fauville, Eure Évreux-Fauville (BA 105) Air Base
+LFOH,Le Havre-Octeville
+LFOI,Buigny-Saint-Maclou Abbeville-Buigny Baie de Somme Airfield
+LFOJ,Boulay-les-Barres, Loiret Orléans-Bricy (BA 123) Air Base
+LFOK,Chalons en Champagne Chalons Vatry airport
+LFOP,Boos Rouen Vallée de Seine
+LFOT,Tours, Indre-et-Loire Tours Val de Loire
+LFOV,Laval, Mayenne Laval-Entrammes
+LFPB,Paris-Le Bourget
+LFPC,Creil Air Base
+LFPG,Paris Charles de Gaulle
+LFPM,Moissy-Cramayel, Seine-et-Marne Melun-Villaroche Airfield
+LFPN,Toussus-le-Noble, Yvelines Toussus-le-Noble
+LFPO,Paris-Orly
+LFPT,Cormeilles-en-Vexin, Val-d'Oise Pontoise-Cormeilles Aerodrome
+LFPV,Vélizy-Villacoublay, Yvelines Vélizy-Villacoublay Air Base
+LFQB,Barberey-Saint-Sulpice, Aube Troyes-Barberey
+LFQE,Rouvres-en-Woëvre Lieutenant Étienne Mantoux Air Base
+LFQG,Marzy, Nièvre Nevers-Fourchambault
+LFQP,Phalsbourg-Bourscheid Air Base
+LFQQ,Lesquin Lille
+LFQT,Merville, Nord Merville-Calonne
+LFQV,Charleville-Mézières Ardennes-Etienne Riché Airfield
+LFQW,Frotey-lès-Vesoul, Haute-Saône Vesoul-Frotey Airfield
+LFRB,Brest Bretagne airport
+LFRC,Cherbourg Manche airport
+LFRD,Dinard Pleurtuit Saint-Malo airport
+LFRE,La Baule-Escoublac
+LFRF,Bréville-sur-Mer, Manche Granville
+LFRG,Deauville Normandie airport
+LFRH,Lorient/Lann/Bihoué Lorient South Brittany (Bretagne Sud)
+LFRI,La Roche-sur-Yon Les Ajoncs
+LFRJ,Landivisiau Air Base
+LFRK,Caen Carpiquet airport
+LFRL,Lanvéoc/Poulmic Lanvéoc-Poulmic Air Base
+LFRM,Le Mans, Sarthe Le Mans-Arnage
+LFRN,Saint-Jacques-de-la-Lande, Ille-et-Vilaine Rennes-Saint-Jacques
+LFRO,Lannion
+LFRQ,Quimper/Pluguffan Quimper-Cornouaille
+LFRS,Nantes Atlantique
+LFRT,Trémuson, Côtes-d'Armor Saint-Brieuc-Armor
+LFRU,Morlaix/Ploujean Morlaix-Ploujean
+LFRV,Vannes/Meucon Vannes-Meucon
+LFRZ,Saint-Nazaire/Montoir Saint-Nazaire-Montoir
+LFSB,Bâle / Mulhouse EuroAirport Basel–Mulhouse–Freiburg
+LFSD,Dijon Longvic airport
+LFSG,Épinal Mirecourt
+LFSI,Saint-Dizier – Robinson Air Base
+LFSL,Brive Souillac airport
+LFSM,Courcelles-lès-Montbéliard Montbéliard-Courcelles Airfield
+LFSN,Tomblaine, Meurthe-et-Moselle Nancy-Essey
+LFSO,Thuilley-aux-Groseilles Nancy-Ochey (BA 133) Air Base
+LFST,Strasbourg
+LFSX,Luxeuil-Saint-Sauveur (BA 116) Air Base
+LFTH,Hyères, Var Toulon-Hyères
+LFTW,Nîmes/Garons Nîmes-Arles-Camargue
+LFTZ,Saint-Tropez La Môle
+LFVM,Miquelon
+LFVP,Saint-Pierre Pointe-Blanche
+LFXA,Ambérieu Air Base (BA 278)
+LGAD,Andravida Air Base
+LGAL,Alexandroupolis Alexandroupoli Democritus
+LGAV,Spata-Artemida Athens Eleftherios Venizelos
+LGBL,Nea Anchialos National
+LGEL,Elefsina Elefsis Air Base
+LGHI,Chios Island National
+LGIK,Ikaria Island Ikaria
+LGIO,Ioannina King Pyrrhus National
+LGIR,Heraklion International Nikos Kazantzakis
+LGKA,Argos Orestiko Kastoria National Airport Aristotle
+LGKC,Kithira Island Kithira
+LGKF,Kefallinia Island Kefalonia International Airport "Anna Pollatou"
+LGKJ,Kastelorizo Island Kastelorizo
+LGKL,Kalamata
+LGKO,Kos Island Kos International Airport "Ippokratis"
+LGKP,Karpathos Island Karpathos
+LGKR,Kerkyra Corfu Ioannis Kapodistrias
+LGKS,Kasos Island Kasos
+LGKV,Kavala Alexander the Great
+LGKY,Kalymnos Island Kalymnos
+LGKZ,Kozani National Airport Filippos
+LGLE,Leros Island Leros
+LGLM,Limnos Island Limnos
+LGMK,Mykonos Island National
+LGML,Milos Island Milos
+LGMT,Mytilene
+LGNX,Naxos Island National
+LGPA,Paros National
+LGPL,Astypalaia Island Astypalaia
+LGPZ,Preveza Aktion National
+LGRP,Rhodes International Airport "Diagoras"
+LGRX,Patras Araxos Agamemnon
+LGSA,Souda Chania
+LGSK,Skiathos Island National
+LGSM,Samos Island Samos
+LGSO,Syros Island Syros
+LGSR,Santorini Island Santorini
+LGST,Crete Island Sitia
+LGSY,Skiros Island Skiros
+LGTG,Tanagra Air Base
+LGTL,(*)Kasteli Hellenic Air Force Base
+LGTS,Thessaloniki Macedonia
+LGZA,Zakynthos International Airport "Dionysios Solomos"
+LHBP,Budapest Liszt Ferenc
+LHDC,Debrecen
+LHKA,Kalocsa-Foktő Airfield
+LHKE,Kecskemét Air Base
+LHPP,Pécs-Pogány
+LHPR,Győr-Pér
+LHSM,Sármellék Hévíz–Balaton
+LHSN,Szolnok Air Base
+LHTA,Taszár Air Base
+LHTL,Tököl
+LIBA,San Giovanni Rotondo Amendola Air Base
+LIBC,Isola di Capo Rizzuto Crotone Sant'Anna Pythagoras
+LIBD,Bari Karol Wojtyła
+LIBF,Foggia Gino Lisa
+LIBG,Taranto-Grottaglie Marcello Arlotta
+LIBN,Lecce Galatina Air Base / Galatina Fortunato Cesari
+LIBP,Pescara Abruzzo
+LIBR,Brindisi
+LIBV,Gioia del Colle Antonio Ramirez Air Base
+LICA,Lamezia Terme Sant'Eufemia
+LICB,Comiso
+LICC,Catania-Fontanarossa
+LICD,Lampedusa
+LICG,Pantelleria
+LICJ,Palermo Falcone–Borsellino
+LICP,Palermo-Boccadifalco
+LICR,Reggio Calabria
+LICT,Vincenzo Florio Airport Trapani-Birgi
+LICZ,Sigonella Navy Air Base
+LIDT,Trento-Mattarello
+LIEA,Alghero-Fertilia
+LIED,Decimomannu Air Base
+LIEE,Cagliari Elmas
+LIEO,Olbia Costa Smeralda
+LIET,Arbatax Tortolì
+LILE,Biella-Cerrione Airfield
+LILN,Venegono Superiore Varese-Venegono
+LIMA,Torino-Aeritalia
+LIMC,Ferno Milan Malpensa
+LIME,Orio al Serio Il Caravaggio
+LIMF,Caselle Torinese Turin
+LIMG,Riviera Villanova d'Albenga
+LIMJ,Genova Genoa Cristoforo Colombo
+LIML,Segrate Milano Linate
+LIMN,Cameri Air Base
+LIMP,Parma
+LIMR,Novi Ligure Eugenio Mossi Airfield
+LIMS,Piacenza San Damiano Air Base
+LIMW,Saint-Christophe Aosta Corrado Gex
+LIMZ,Levaldigi Cuneo
+LINI,Tremiti Islands San Domino Island Heliport
+LIPA,Aviano Air Base
+LIPB,Bolzano
+LIPC,Cervia Air Base
+LIPE,Bologna Guglielmo Marconi
+LIPH,Treviso
+LIPI,Codroipo Udine-Rivolto Air Base
+LIPK,Forlì-Luigi Ridolfi
+LIPL,Ghedi Air Base
+LIPO,Montichiari Brescia Gabriele d'Annunzio
+LIPQ,Ronchi dei Legionari/Trieste Trieste
+LIPR,Rimini Federico Fellini
+LIPS,Istrana Air Base
+LIPU,Padova Gino Allegri Airfield
+LIPX,Caselle Verona Villafranca Valerio Catullo
+LIPY,Falconara Marittima Marche
+LIPZ,Venezia Venice Marco Polo
+LIQS,Siena-Ampugnano
+LIQW,Sarzana-Luni Bartolomeo Arrigoni
+LIRA,Rome Ciampino–G. B. Pastine
+LIRE,Pomezia Pratica di Mare Air Base
+LIRF,Rome–Fiumicino Leonardo da Vinci
+LIRG,Guidonia Air Base
+LIRI,Salerno Costa d'Amalfi
+LIRJ,Campo nell'Elba Marina di Campo
+LIRL,Latina Air Base
+LIRM,Caserta Grazzanise Air Base
+LIRN,Napoli Naples
+LIRP,Pisa
+LIRQ,Firenze Florence Airport, Peretola
+LIRS,Grosseto Corrado Baccarini Air Base / Grosseto
+LIRU,Rome Urbe
+LIRV,Viterbo
+LIRZ,Perugia San Francesco d'Assisi – Umbria
+LJCE,Cerklje ob Krki Air Base
+LJLJ,Zgornji Brnik Ljubljana Jože Pučnik
+LJMB,Maribor Edvard Rusjan
+LJPZ,Sečovlje Portorož
+LKCS,České Budějovice South Bohemian
+LKCV,Chotusice Čáslav Air Base
+LKKB,Prague–Kbely Air Base
+LKKU,Uherské Hradiště Kunovice
+LKKV,Karlovy Vary
+LKLN,Plzen Plzeň-Líně
+LKMT,Mošnov Leoš Janáček Airport Ostrava
+LKNA,Sedlec Náměšť Air Base
+LKPD,Pardubice
+LKPO,Přerov Air Base
+LKPR,Václav Havel Airport Prague
+LKTB,Brno-Tuřany
+LKVO,Vodochody
+LLBG,Tel Aviv Ben Gurion
+LLEK,Rehovot Tel Nof Air Base
+LLER,Eilat Ramon
+LLHA,Uri Michaeli Haifa
+LLIB,Rosh Pina
+LLMZ,Masada Bar Yehuda Airfield
+LLNV,Beersheba Nevatim Air Base
+LLRD,Haifa Ramat David Air Base
+LLRM,Beersheba Ramon Air Base
+LMMG,Gozo Xewkija Heliport
+LMML,Valletta Malta
+LNMC,Fontvieille Monaco Heliport
+LOAN,Wiener Neustadt East
+LOWG,Feldkirchen bei Graz Graz
+LOWI,Innsbruck
+LOWK,Klagenfurt am Wörthersee Klagenfurt
+LOWL,Linz-Hörsching
+LOWS,Salzburg
+LOWW,Vienna
+LOXN,Wiener Neustadt West
+LOXZ,Zeltweg Hinterstoisser Air Base
+LPAR,Vila Franca de Xira Alverca Air Base
+LPAZ,Vila do Porto Santa Maria
+LPBG,Bragança
+LPBJ,Beja Airport / Airbase
+LPBR,Braga Municipal Aerodrome
+LPCB,Aerodromo de Castelo Branco
+LPCO,Aerodromo Municipal de Coimbra
+LPCR,Corvo
+LPCS,Cascais
+LPEV,Évora Airfield
+LPFL,Santa Cruz das Flores Flores
+LPFR,Faro - Gago Coutinho
+LPGR,Santa Cruz da Graciosa Graciosa
+LPHR,Horta
+LPLA,Praia da Vitória Lajes
+LPMA,Funchal Cristiano Ronaldo
+LPMR,Monte Real Air Base
+LPMT,Montijo Air Base
+LPOV,Ovar Air Base
+LPPD,Ponta Delgada João Paulo II
+LPPI,Pico Island Pico
+LPPM,Portimão
+LPPR,Porto Francisco de Sá Carneiro
+LPPS,Vila Baleira Porto Santo
+LPPT,Lisbon Humberto Delgado
+LPSJ,Velas São Jorge
+LPSO,Aeródromo Municipal de Ponte de Sor
+LPST,Sintra Air Base
+LPTN,Tancos Airbase
+LPVL,Maia Vilar de Luz Airfield
+LPVR,Vila Real
+LPVZ,Aerodromo Goncalves Lobato (Viseu Airport)
+LQBK,Mahovljani Banja Luka
+LQMO,Mostar
+LQSA,Sarajevo
+LQTZ,Dubrave Gornje Tuzla
+LRAR,Arad
+LRBC,Bacău George Enescu International
+LRBM,Tăuții-Măgherăuș Maramureș
+LRBO,Boboc Air Base
+LRBS,Bucharest Băneasa Aurel Vlaicu
+LRBV,Brașov-Ghimbav
+LRCK,Constanța Mihail Kogălniceanu
+LRCL,Cluj-Napoca Avram Iancu Cluj
+LRCS,Caransebeş
+LRCT,Câmpia Turzii Air Base
+LRCV,Craiova
+LRFT,Feteşti Borcea Air Base
+LRIA,Iaşi
+LROD,Oradea
+LROP,Otopeni Bucharest Henri Coandă
+LRSB,Sibiu
+LRSM,Satu Mare
+LRSV,Suceava Ștefan cel Mare
+LRTC,Mihail Kogălniceanu Tulcea Danube Delta
+LRTM,Recea Târgu Mureş Transilvania
+LRTR,Timişoara Timișoara Traian Vuia
+LSGC,La Chaux-de-Fonds Les Eplatures
+LSGG,Geneva
+LSGS,Sion
+LSMA,Alpnach Air Base
+LSMD,Zurich Dübendorf Air Base
+LSME,Emmen Air Base
+LSMP,Payerne Air Base
+LSZA,Agno Lugano
+LSZB,Bern
+LSZG,Grenchen Airfield
+LSZH,Zurich Zürich
+LSZR,St. Gallen Sankt Gallen Altenrhein
+LSZS,Samedan Engadin
+LTAC,Ankara Esenboğa
+LTAD,Ankara Etimesgut Air Base
+LTAE,Ankara Akıncı Air Base
+LTAG,Sarıçam İncirlik Air Base
+LTAH,Afyonkarahisar Afyon Air Base
+LTAI,Antalya
+LTAJ,Gaziantep Oğuzeli
+LTAL,Kastamonu
+LTAN,Konya
+LTAP,Amasya Merzifon
+LTAR,Sivas Nuri Demirağ
+LTAS,Zonguldak Çaycuma
+LTAT,Malatya Erhaç
+LTAU,Kayseri Erkilet
+LTAV,Sivrihisar
+LTAW,Tokat
+LTAY,Denizli Çardak
+LTAZ,Nevşehir Kapadokya
+LTBA,Istanbul İstanbul Atatürk
+LTBF,Balıkesir
+LTBG,Bandırma
+LTBH,Çanakkale
+LTBI,Eskişehir Air Base
+LTBJ,Gaziemir Adnan Menderes
+LTBL,Çiğli Airbase
+LTBN,Kütahya
+LTBO,Uşak
+LTBQ,Kartepe Cengiz Topel
+LTBR,Bursa Yenişehir
+LTBS,Dalaman
+LTBT,Akhisar Airport / Akhisar Air Base
+LTBU,Tekirdağ Çorlu
+LTBX,Ümraniye, Istanbul İstanbul Samandıra Army Air Base
+LTBY,Eskişehir Hasan Polatkan
+LTBZ,Altıntaş Zafer
+LTCA,Elazığ
+LTCB,Ordu–Giresun
+LTCC,Diyarbakır
+LTCD,Erzincan
+LTCE,Erzurum
+LTCF,Kars
+LTCG,Trabzon
+LTCI,Van Ferit Melen
+LTCJ,Batman
+LTCK,Muş
+LTCL,Siirt
+LTCM,Sinop
+LTCN,Kahramanmaraş
+LTCO,Ağrı
+LTCP,Adıyaman
+LTCR,Mardin
+LTCS,Şanlıurfa GAP
+LTCT,Iğdır
+LTCU,Bingöl
+LTCV,Şırnak Şerafettin Elçi
+LTCW,Hakkari Yüksekova
+LTDA,Antakya Hatay
+LTDB,Tarsus Çukurova
+LTFC,Isparta Süleyman Demirel
+LTFD,Edremit Balıkesir Koca Seyit
+LTFE,Milas Bodrum
+LTFG,Gazipaşa-Alanya
+LTFH,Samsun-Çarşamba
+LTFJ,Pendik, Istanbul Istanbul Sabiha Gökçen
+LTFM,Istanbul İstanbul
+LTFO,Rize–Artvin
+LUBL,Bălți-Leadoveni
+LUBM,Mărculeşti Mărculești Air Base
+LUCH,Cahul
+LUKK,Chişinău
+LUTR,Tiraspol Airfield
+LWOH,Ohrid St. Paul the Apostle
+LWSK,Ilinden Skopje
+LXGB,Gibraltar
+LYBE,Belgrade Nikola Tesla
+LYBT,Zemun Batajnica Air Base
+LYKV,Kraljevo Morava
+LYNI,Niš Constantine the Great
+LYPG,Podgorica Airport / Podgorica Golubovci Airbase
+LYTV,Tivat
+LYUZ,Stapari Ponikve
+LZIB,Bratislava M. R. Štefánik
+LZKZ,Košice
+LZMC,Malacky/Kuchyňa Air Base
+LZPP,Piešťany
+LZSL,Sliač
+LZTT,Poprad-Tatry
+LZZI,Žilina-Dolný Hričov
+MBGT,Cockburn Town JAGS McCartney
+MBNC,North Caicos
+MBPV,Providenciales
+MBSC,South Caicos
+MBSY,Salt Cay
+MDBH,Barahona Maria Montez
+MDCR,Cabo Rojo
+MDCY,Samana Samaná El Catey
+MDJB,La Isabela
+MDLR,La Romana Casa De Campo
+MDPC,Punta Cana
+MDPP,Puerto Plata Gregorio Luperon
+MDSD,Santo Domingo Las Américas
+MDSI,San Isidro Air Base
+MDST,Santiago Cibao
+MGCB,Coban
+MGGT,Guatemala City La Aurora
+MGHT,Huehuetenango
+MGMM,San Benito Mundo Maya
+MGPB,Puerto Barrios
+MGQZ,Quezaltenango
+MGRB,Rubelsanto
+MGRT,Retalhuleu
+MGSJ,Puerto San José San José
+MHLC,La Ceiba Golosón
+MHLM,San Pedro Sula Ramón Villeda Morales
+MHNJ,Guanaja La Laguna
+MHPL,Puerto Lempira
+MHPR,Palmerola
+MHRO,Coxen Hole Juan Manuel Gálvez
+MHTE,Tela
+MHTG,Tegucigalpa Toncontín
+MHTJ,Trujillo
+MHUT,Utila Island Utila
+MKBS,Boscobel Ian Fleming
+MKJP,Kingston Norman Manley
+MKJS,Montego Bay Sangster
+MKKJ,Ken Jones
+MKTP,Tinson Pen
+MLIP,Mili Island
+MMAA,Acapulco General Juan N. Álvarez
+MMAN,Monterrey Del Norte
+MMAS,Aguascalientes
+MMBT,Bahías de Huatulco
+MMCB,Temixco General Mariano Matamoros
+MMCC,Ciudad Acuña
+MMCD,Cedros Island Isla Cedros
+MMCE,Ciudad del Carmen
+MMCL,Culiacán Bachigualato Federal
+MMCM,Chetumal
+MMCN,Ciudad Obregón
+MMCP,Campeche Ingeniero Alberto Acuña Ongay
+MMCS,Ciudad Juárez Abraham González
+MMCU,Chihuahua General Roberto Fierro Villalobos
+MMCV,Ciudad Victoria General Pedro Jose Mendez
+MMCY,Celaya Captain Rogelio Castillo National
+MMCZ,Cozumel
+MMDA,Comondú Ciudad Constitución National
+MMDO,Durango General Guadalupe Victoria
+MMEP,Tepic Amado Nervo National
+MMES,Ensenada International Airport / El Ciprés Air Base
+MMGL,Guadalajara
+MMGM,Guaymas General José María Yáñez
+MMGR,San Quintín Guerrero Negro
+MMHO,Hermosillo General Ignacio L. Pesqueira
+MMIA,Colima Licenciado Miguel de la Madrid
+MMIO,Saltillo Plan de Guadalupe
+MMIT,General Antonio Cárdenas Rodríguez National Airport / Ixtepec Air Base
+MMJA,Emiliano Zapata El Lencero
+MMLC,Lázaro Cárdenas
+MMLM,Los Mochis Valle del Fuerte
+MMLO,Silao Guanajuato
+MMLP,La Paz Manuel Márquez de León
+MMLT,Loreto
+MMMA,Matamoros General Servando Canales
+MMMD,Mérida Manuel Crescencio Rejón
+MMML,Mexicali General Rodolfo Sánchez Taboada
+MMMM,Morelia General Francisco J. Mujica
+MMMT,Cosoleacaque Minatitlán/Coatzacoalcos
+MMMV,Monclova
+MMMX,Mexico City Benito Juárez
+MMMY,Monterrey
+MMMZ,Mazatlàn General Rafael Buelna
+MMNG,Nogales
+MMNL,Nuevo Laredo Quetzalcóatl
+MMOX,Oaxaca Xoxocotlán
+MMPA,Poza Rica El Tajín National
+MMPB,Puebla Hermanos Serdán
+MMPE,Puerto Peñasco Mar de Cortés
+MMPG,Piedras Negras
+MMPN,Uruapan - Licenciado y General Ignacio Lopez Rayon
+MMPR,Puerto Vallarta
+MMPS,Puerto Escondido
+MMQT,Querétaro Intercontinental
+MMRX,Reynosa General Lucio Blanco
+MMSD,San José del Cabo Los Cabos
+MMSL,Cabo San Lucas
+MMSM,Mexico City Felipe Ángeles
+MMSP,San Luis Potosí Ponciano Arriaga
+MMTB,Tuxtla Gutiérrez Terán Air Base
+MMTC,Torreón Francisco Sarabia Tinoco
+MMTG,Tuxtla Gutiérrez Angel Albino Corzo
+MMTJ,Tijuana General Abelardo L. Rodriguez
+MMTL,Felipe Carrillo Puerto International Airport Tulum
+MMTM,Ciudad Madero General Francisco Javier Mina
+MMTO,Toluca Adolfo López Mateos
+MMTP,Tapachula
+MMUN,Cancún
+MMVA,Villahermosa Carlos Rovirosa Pérez
+MMVR,Veracruz General Heriberto Jara
+MMZC,Zacatecas General Leobardo C. Ruiz
+MMZH,Ixtapa-Zihuatanejo
+MMZO,Manzanillo Playa de Oro
+MNBL,Bluefields
+MNCI,Corn Island
+MNLP,Omtepe Island Omtepe
+MNMG,Augusto C. Sandino (Managua)
+MNPC,Puerto Cabezas
+MPBO,Bocas del Toro "Isla Colón"
+MPCE,Chitré Alonso Valderrama
+MPCH,Changuinola Captain Manuel Niño
+MPDA,David Enrique Malek
+MPEJ,Colón Enrique Adolfo Jimenez
+MPMG,Albrook Marcos A. Gelabert
+MPPA,Panamá City Panamá Pacífico
+MPPD,Pedasí Capt. J. Montenegro
+MPPI,Puerto Piña Bahia Piña
+MPRA,Contadora Island Raul Arias Espinoza
+MPSA,Santiago Ruben Cantu
+MPSM,Río Hato Scarlett Martinez
+MPTO,Tocumen
+MRAN,La Fortuna Arenal
+MRAO,Roxana Aerotortuguero
+MRBA,Punta Arenas Buenos Aires
+MRBC,Pococi Barra del Colorado
+MRCC,Corredores Coto 47
+MRGF,Golfito
+MRGP,Pococi Guapiles
+MRLB,Liberia Daniel Oduber Quirós
+MRLC,Los Chiles
+MRLM,Limón
+MRNS,Nicoya Nosara
+MROC,San José Juan Santamaría
+MRPJ,Puerto Jimenez
+MRPM,Palmar Sur
+MRPV,San Jose Tobías Bolaños
+MRQP,Quepos Managua
+MRUP,Upala
+MSLP,San Salvador El Salvador International Airport Saint Óscar Arnulfo Romero y Galdámez
+MSSS,San Salvador Ilopango
+MTCA,Les Cayes Antoine-Simon
+MTCH,Cap Haitien
+MTJA,Jacmel
+MTJE,Carrefour Sanon Jérémie
+MTPP,Port-au-Prince Toussaint Louverture
+MTPX,Port-de-Paix
+MUBA,Baracoa Gustavo Rizo
+MUBY,Bayamo Carlos Manuel de Cespedes
+MUCA,Ciro Redondo Máximo Gómez
+MUCC,Cayo Coco Jardines Del Rey
+MUCF,Cienfuegos Jaime Gonzalez
+MUCL,Cayo Largo del Sur Vilo Acuña
+MUCM,Camaguey Ignacio Agramonte
+MUCU,Santiago Antonio Maceo
+MUGM,Guantanamo Bay Naval Station Leeward Point Field
+MUGT,Guantánamo Mariana Grajales
+MUHA,Havana José Martí
+MUHG,Holguin Frank Pais
+MUKW,Santa Marta Kawama
+MUMO,Moa Orestes Acosta
+MUMZ,Manzanillo Sierra Maestra
+MUNB,San Nicolás de Bari
+MUNG,Nueva Gerona Rafael Cabrera
+MUPB,Havana Playa Baracoa
+MUSC,Santa Clara Abel Santamaria
+MUSJ,Sandino San Julián Air Base
+MUSN,Isla de la Juventud Siguanea
+MUTD,Trinidad Alberto Delgado
+MUVR,Matanzas Juan Gualberto Gomez
+MUVT,Las Tunas Hermanos Ameijeiras
+MWCB,West End Charles Kirkconnell
+MWCL,Blossom Village Edward Bodden Little Cayman Airfield
+MWCR,George Town Owen Roberts
+MYAB,Mangrove Cay Clarence A. Bain
+MYAF,Andros Town
+MYAK,Andros Congo Town
+MYAM,Marsh Harbour Leonard M. Thompson
+MYAN,Andros Island San Andros
+MYAP,Spring Point
+MYAT,Treasure Cay
+MYBC,Chub Cay
+MYBG,Bullocks Harbour Great Harbour Cay
+MYBS,South Bimini
+MYCA,Arthur's Town
+MYCB,Cat Island New Bight
+MYCI,Colonel Hill
+MYEF,Moss Town Exuma
+MYEH,North Eleuthera
+MYEM,Governor's Harbour
+MYEN,Normans Cay
+MYER,Rock Sound
+MYES,Staniel Cay
+MYGF,Freeport Grand Bahama
+MYIG,Matthew Town Inagua
+MYLD,Deadman's Cay
+MYLR,Hard Bargain
+MYLS,Stella Maris
+MYMM,Abraham Bay Settlement Mayaguana
+MYNN,Nassau Lynden Pindling
+MYRD,Duncan Town
+MYSM,San Salvador
+MZBE,Belize City Sir Barry Bowen Municipal
+MZBG,Big Creek
+MZBZ,Belize City Philip S. W. Goldson
+MZCK,Caye Caulker
+MZCP,Caye Chapel
+MZCZ,Corozal
+MZPB,Dangriga
+MZPG,Punta Gorda
+MZPL,Placencia
+MZSP,San Pedro John Greif II
+MZSV,Independence
+MZTH,Orange Walk H.E Alfredo Martinez (Tower Hill) Airstrip
+NCAI,Aitutaki
+NCAT,Atiu Island Enua
+NCMH,Manihiki Island
+NCMK,Mauke Island Mauke
+NCMR,Mitiaro Island
+NCRG,Avarua Rarotonga
+NFCI,Cicia
+NFFN,Nadi
+NFFO,Malolo Lailai Island
+NFKD,Vunisea
+NFMA,Mana Island
+NFMO,Moala
+NFNA,Nausori
+NFNB,Bureta Levuka Airfield
+NFNG,Ngau
+NFNK,Lakeba Island
+NFNL,Labasa
+NFNM,Matei
+NFNO,Koro Island
+NFNR,Rotuma
+NFNS,Savusavu
+NFSW,Yasawa Island
+NFTE,Eua Island Kaufana
+NFTF,Nuku'alofa Fua'amotu
+NFTL,Lifuka Island
+NFTP,Niuatoputapu Kuini Lavenia
+NFTV,Vava'u Island Vava'u
+NFVB,Vanua Balavu
+NGFU,Funafuti
+NGTA,South Tarawa Bonriki
+NGTE,Tabiteuea North
+NGTU,Butaritari
+NGUK,Buariki Aranuka
+NIUE,Alofi Niue
+NLWF,Futuna Island Pointe Vele
+NLWW,Wallis Island Hihifo
+NSAS,Ofu
+NSFA,Apia Faleolo
+NSFQ,Fitiuta Village Fitiuta
+NSTU,Pago Pago
+NTAA,Papeete Fa'a'ā
+NTAM,Rimatara Island Rimatara
+NTAR,Rurutu
+NTAT,Tubuai
+NTAV,Raivavae
+NTGA,Anaa
+NTGB,Fangatau
+NTGC,Tuherahera Tikehau
+NTGD,Apataki
+NTGE,Reao
+NTGF,Fakarava
+NTGH,Hikueru
+NTGI,Manihi
+NTGJ,Totegegie
+NTGK,Raitahiti Kaukura
+NTGM,Makemo
+NTGN,Napuka Island
+NTGO,Tatakoto
+NTGP,Puka Puka
+NTGT,Takapoto
+NTGU,Arutua
+NTGV,Mataiva
+NTHB,PAGO HELIPAD
+NTHE,Ahe Atoll Ahe
+NTKA,Kauehi
+NTKH,Fakahina
+NTKN,Naiu Atoll Naiu
+NTKO,Raroia
+NTKR,Takaroa
+NTMD,Nuku Hiva
+NTMN,Hiva Oa Island Hiva Oa-Atuona
+NTMP,Ua Pou
+NTMU,Ua Huka
+NTTB,Motu Mute Bora Bora
+NTTG,Rangiroa
+NTTH,Huahine-Fare
+NTTM,Moorea-Maiao Moorea Temae
+NTTO,Otepa Hao
+NTTP,Maupiti
+NTTR,Uturoa Raiatea
+NVSC,Sola
+NVSF,Craig Cove
+NVSG,Longana
+NVSH,Pentecost Island Sara
+NVSI,Paama Island Tavie
+NVSL,Lamap
+NVSM,Lamen Bay
+NVSO,Lonorore
+NVSP,Norsup
+NVSQ,Gaua Island
+NVSS,Luganville Santo Pekoa
+NVST,Tongoa Island Tongoa
+NVSV,Epi Island Valesdir
+NVSW,Walaha
+NVSZ,Olpoi North West Santo
+NVVF,Futuna Island Futuna
+NVVV,Port Vila Bauerfield
+NVVW,Tanna Island Whitegrass
+NWWA,Tiga
+NWWC,Île Art - Waala
+NWWD,Koné
+NWWE,Île des Pins
+NWWK,Koumac
+NWWL,Lifou
+NWWM,Nouméa Magenta
+NWWR,Maré
+NWWU,Touho
+NWWV,Ouvéa
+NWWW,Nouméa La Tontouta
+NZAA,Auckland
+NZAP,Taupo
+NZAR,Manurewa Ardmore
+NZCH,Christchurch
+NZCI,Te One Inia William Tuuta Memorial
+NZDN,Dunedin
+NZGB,Claris Great Barrier Aerodrome
+NZGS,Gisborne
+NZGT,Glentanner Station Glentanner
+NZHK,Hokitika Airfield
+NZHN,Hamilton
+NZKK,Kerikeri
+NZKT,Awanui Kaitaia
+NZLX,Alexandra Aerodrome
+NZMC,Mount Cook
+NZMO,Manapouri
+NZMS,Masterton Hood
+NZNP,New Plymouth
+NZNR,Napier Hawke's Bay
+NZNS,Nelson
+NZNV,Invercargill
+NZOH,RNZAF Base Ohakea
+NZOT,Otaki
+NZOU,Oamaru
+NZPM,Palmerston North
+NZPN,Koromiko Picton Aerodrome
+NZPP,Paraparaumu
+NZPT,Pitt Island Aerodrome
+NZQN,Queenstown
+NZRO,Rotorua
+NZSP,Amundsen-Scott South Pole Station Amundsen–Scott South Pole Station
+NZTG,Tauranga
+NZTU,Timaru
+NZUK,Twitzel Pukaki
+NZWB,Blenheim Woodbourne
+NZWD,McMurdo Station Williams Field Skiway
+NZWF,Wanaka
+NZWK,Whakatāne
+NZWN,Wellington
+NZWO,Wairoa
+NZWP,RNZAF Base Auckland-Whenuapai
+NZWR,Whangarei
+NZWS,Westport
+NZWU,Wanganui
+OAFZ,Fayzabad
+OAHR,Guzara Herat - Khwaja Abdullah Ansari
+OAIX,Bagram Airfield
+OAJL,Jalalabad
+OAKB,Kabul
+OAKN,Kandahar Ahmad Shah Baba
+OAKS,Khost
+OAMN,Maymana Zahiraddin Faryabi
+OAMS,Mazar-i-Sharif
+OAUZ,Kunduz
+OBBI,Manama Bahrain
+OBBS,Sitrah Sheik Isa Air Base
+OEAB,Abha
+OEAD,Ardah Aradah
+OEAH,Hofuf Al-Ahsa
+OEAO,Al-Ula
+OEBA,Al-Baha King Saud Bin Abdulaziz (Al Baha)
+OEBH,Bisha
+OEBT,Batha
+OEDF,Ad Dammam King Fahd
+OEDM,Dawadmi Domestic
+OEDR,Dhahran King Abdulaziz Air Base
+OEGN,Jizan Regional Airport / King Abdullah bin Abdulaziz
+OEGS,Qassim Prince Naif bin Abdulaziz
+OEGT,Gurayat Domestic
+OEHL,Hail
+OEJB,Jubail
+OEJF,Jeddah King Faisal Naval Base
+OEJN,Jeddah King Abdulaziz
+OEKK,King Khaled Military City
+OEKM,Khamis Mushait King Khalid Air Base
+OEMA,Medina Prince Mohammad Bin Abdulaziz
+OENG,Najran Domestic
+OENN,Sharma Neom Bay
+OEPA,Qaisumah–Hafar Al-Batin
+OEPS,Al Kharj Prince Sultan Air Base
+OERF,Rafha Domestic
+OERK,Riyadh King Khalid
+OERM,Al Mishab Ras Mishab
+OERR,Arar Domestic
+OERS,Hanak Red Sea
+OERT,Ras Tanura
+OESH,Sharurah Domestic
+OESK,Al-Jawf
+OESN,Riyadh King Salman Air Base
+OETB,Tabuk Prince Sultan bin Abdulaziz
+OETF,Taif
+OETN,As Saffaniyah Ras Tanajib
+OETR,Turaif Domestic
+OEWD,Wadi Al Dawasir Domestic
+OEWJ,Al Wajh Domestic
+OEYN,Yanbu Prince Abdulmohsen Bin Abdulaziz
+OIAA,Abadan Ayatollah Jami
+OIAD,Dezful
+OIAG,Omidiyeh Aghajari
+OIAH,Gachsaran
+OIAI,Masjed Soleyman Shahid Asiyaee
+OIAM,Mahshahr
+OIAW,Ahvaz Qasem Soleimani
+OIBA,Abu Musa Island
+OIBB,Bushehr
+OIBJ,Jam
+OIBK,Kish Island Kish
+OIBL,Bandar Lengeh
+OIBP,Khiyaroo Persian Gulf
+OIBQ,Khark
+OIBS,Siri
+OIBV,Lavan Airport Lavan
+OICC,Kermanshah Shahid Ashrafi Esfahani
+OICI,Ilam
+OICK,Khoram Abad
+OICS,Sanandaj
+OIFK,Kashan
+OIFM,Isfahan Shahid Beheshti
+OIFP,Esfahan Badr Air Base
+OIFS,Shahrekord
+OIGG,Rasht Sardar-e-Jangal
+OIHH,Hamadan
+OIHS,Amirabad Nojeh Air Base
+OIIE,Tehran Imam Khomeini
+OIII,Tehran Mehrabad
+OIIK,Qazvin
+OIIP,Karaj Payam
+OIIS,Semnan Municipal
+OIKB,Bandar Abbas
+OIKJ,Jiroft
+OIKK,Kerman Ayatollah Hashemi Rafsanjani
+OIKM,Bam
+OIKQ,Qeshm
+OIKR,Rafsanjan
+OIKY,Sirjan
+OIMB,Birjand
+OIMC,Sarakhs
+OIMM,Mashhad
+OIMN,Bojnord
+OIMS,Sabzevar National
+OIMT,Tabas
+OING,Gorgan
+OINN,Nowshahr
+OINR,Ramsar
+OINZ,Sari Dasht-e Naz
+OISF,Fasa
+OISL,Lar
+OISR,Lamerd
+OISS,Shiraz Shahid Dastghaib
+OISY,Yasuj
+OITL,Ardabil
+OITP,Parsabad-Moghan
+OITR,Urmia
+OITT,Tabriz
+OITU,Showt Maku National
+OITZ,Zanjan
+OIYY,Yazd Shahid Sadooghi
+OIZB,Zabol
+OIZC,Chabahar Konarak
+OIZH,Zahedan
+OIZI,Iranshahr
+OIZJ,Bandar-e-Jask Jask
+OJAI,Amman Queen Alia
+OJAM,Marka International (Amman Civil)
+OJAQ,Aqaba King Hussein
+OJKF,Al-Jafr King Feisal Air Base
+OJMS,Al Azraq Muwaffaq Salti Air Base
+OKAJ,Ahmed Al Jaber AB Ahmed Al Jaber Air Base
+OKAS,Al Damaikhi Ali Al Salem Air Base
+OKKK,Kuwait City Kuwait
+OLBA,Beirut Rafic Hariri
+OLKA,Tripoli Rene Mouawad Air Base
+OLRA,Rayak Air Base
+OMAA,Abu Dhabi Zayed
+OMAD,Abu Dhabi Al Bateen Executive
+OMAL,Al Ain
+OMAM,Al Dhafra Air Base
+OMBY,Sir Bani Yas
+OMDB,Dubai
+OMDL,Delma Island Delma
+OMDM,Dubai Al Minhad Air Base
+OMDW,Dubai Al Maktoum
+OMFJ,Fujairah
+OMNK,Sas Al Nakheel Air Base
+OMRK,Ras Al Khaimah
+OMSJ,Sharjah
+OODQ,Duqm
+OOKB,Khasab
+OOMA,RAFO Masirah
+OOMS,Muscat/Seeb Muscat
+OOSA,Salalah
+OOSH,Suhar
+OOTH,Thumrait Air Base
+OPBW,Bahawalpur
+OPCH,Chitral
+OPDB,Dalbandin
+OPDG,Dera Ghazi Khan
+OPDI,Dera Ismael Khan Airport [IN-ACTIVE]
+OPFA,Faisalabad
+OPGT,Gilgit
+OPGW,Gurandani New Gwadar
+OPIS,Attock Islamabad
+OPJA,Jacobabad Shahbaz Air Base
+OPKC,Karachi Jinnah
+OPKD,Hyderabad
+OPKH,Khuzdar
+OPLA,Lahore Allama Iqbal
+OPMA,Mangla
+OPMF,Muzaffarabad
+OPMI,Mianwali Air Base
+OPMJ,Moenjodaro
+OPMR,Karachi Masroor Air Base
+OPMS,Kamra Minhas Air Base
+OPMT,Multan
+OPNH,Nawabashah Shaheed Benazirabad
+OPPG,Panjgur
+OPPI,Pasni
+OPPS,Peshawar Bacha Khan
+OPQT,Quetta
+OPRK,Rahim Yar Khan Shaikh Zaid
+OPRN,Rawalpindi PAF Base Nur Khan (Benazir Bhutto International Airport)
+OPRQ,Shorkot Rafiqui Air Base
+OPRS,Risalpur Air Base
+OPRT,Rawalakot
+OPSD,Skardu
+OPSF,Karachi Faisal Air Base
+OPSK,Begum Nusrat Bhutto International Airport Sukkur
+OPSN,Sehwan Sharif
+OPSR,Sargodha Mushaf Air Base
+OPSS,Saidu Sharif
+OPST,Sialkot
+OPSU,Sui
+OPTU,Turbat
+OPZB,Fort Sandeman Zhob
+ORAA,Hīt Al Asad Air Base
+ORAT,Al Habbaniyah Al Taqaddum Air Base
+ORBD,Al Bakr Balad Southeast Airport / Joint Base Balad
+ORBI,Baghdad International Airport / New Al Muthana Air Base
+ORBM,Mosul
+ORER,Arbil Erbil
+ORKK,Kirkuk
+ORMM,Basra
+ORNI,Al Najaf
+ORQW,Qayyarah West
+ORSH,Tikrit Al Sahra Army Air Field
+ORSJ,Sulaymaniyah Jalal Talabani
+ORTF,Tall Afar Army Air Field
+ORTI,Al Taji Army Air Field
+ORTL,Nasiriyah Ali Air Base
+ORUB,Al Kut Ubaydah Bin Al Jarrah
+OSAP,Aleppo
+OSDI,Damascus
+OSDZ,Deir ez-Zor
+OSKL,Qamishli
+OSLK,Latakia
+OSPR,Tadmur Palmyra
+OTBD,Doha
+OTBH,Ar Rayyan Al Udeid Air Base
+OTHH,Doha Hamad
+OYAA,Aden
+OYAT,Ataq
+OYGD,Al Ghaydah
+OYHD,Hodeida
+OYRN,Mukalla Riyan
+OYSN,Sanaa
+OYSQ,Mori Socotra
+OYSY,Seiyun Hadhramaut
+OYTZ,Taiz
+PAAK,Atka
+PAAP,Port Alexander Seaplane Base
+PAAQ,Warren "Bud" Woods Palmer Municipal
+PABA,Barter Island Long Range Radar Station
+PABE,Bethel
+PABI,Delta Junction Ft Greely Allen Army Airfield
+PABL,Buckland
+PABR,Utqiaġvik Wiley Post Will Rogers Memorial
+PABT,Bettles
+PABV,Birchwood
+PACD,Cold Bay
+PACE,Central
+PACH,Chuathbaluk
+PACI,Chalkyitsik
+PACJ,Crooked Creek
+PACK,Chefornak
+PACL,Clear
+PACM,Scammon Bay
+PACR,Circle City (New)
+PACV,Cordova Merle K (Mudhole) Smith
+PACY,Yakataga
+PACZ,Cape Romanzof LRRS
+PADE,Deering
+PADK,Adak
+PADL,Dillingham
+PADM,Marshall Don Hunter Sr
+PADQ,Kodiak
+PADU,Unalaska Tom Madsen (Dutch Harbor)
+PADY,Kongiganak
+PAED,Anchorage Elmendorf Air Force Base
+PAEE,Eek
+PAEG,Eagle
+PAEH,Cape Newenham LRRS
+PAEI,Fairbanks Eielson Air Force Base
+PAEL,Elfin Cove Seaplane Base
+PAEM,Emmonak
+PAEN,Kenai Municipal
+PAEW,Mertarvik
+PAFA,Fairbanks
+PAFB,Fairbanks Ladd Army Airfield
+PAFE,Kake
+PAFM,Ambler
+PAFS,Nikolai
+PAGA,Galena Edward G. Pitka Sr
+PAGG,Kwigillingok
+PAGH,Shungnak
+PAGK,Gulkana
+PAGL,Golovin
+PAGM,Gambell
+PAGN,Angoon Seaplane Base
+PAGS,Gustavus
+PAGT,Nightmute
+PAGX,Grayling
+PAGY,Skagway
+PAHC,Holy Cross
+PAHL,Huslia
+PAHN,Haines
+PAHO,Homer
+PAHP,Hooper Bay
+PAHU,Hughes
+PAHY,Hydaburg Seaplane Base
+PAIG,Igiugig
+PAII,Egegik
+PAIK,Kiana Bob Baker Memorial
+PAIL,Iliamna
+PAIM,Utopia Creek Indian Mountain LRRS
+PAIW,Wales
+PAJC,Chignik
+PAJN,Juneau
+PAJZ,Koliganek
+PAKA,Tatitlek
+PAKC,Coffman Cove Seaplane Base
+PAKF,False Pass
+PAKH,Akhiok
+PAKI,Kipnuk
+PAKK,Koyuk Alfred Adams
+PAKN,King Salmon
+PAKO,Nikolski Air Station
+PAKP,Anaktuvuk Pass
+PAKT,Ketchikan
+PAKV,Kaltag
+PAKW,Klawock
+PAKY,Karluk
+PALB,Larsen Bay
+PALG,Kalskag
+PALJ,Port Alsworth
+PALU,Cape Lisburne LRRS
+PAMB,Manokotak
+PAMC,McGrath
+PAMH,Minchumina
+PAMK,St Michael
+PAML,Manley Hot Springs
+PAMM,Metlakatla Seaplane Base
+PAMO,Mountain Village
+PAMR,Anchorage Merrill Field
+PAMY,Mekoryuk
+PANA,Napakiak
+PANC,Ted Stevens Anchorage
+PANI,Aniak
+PANN,Nenana Municipal
+PANR,Funter Bay Seaplane Base
+PANT,Metlakatla Annette Island
+PANU,Nulato
+PANV,Anvik
+PANW,New Stuyahok
+PAOB,Kobuk
+PAOH,Hoonah
+PAOM,Nome
+PAOO,Toksook Bay
+PAOR,Northway
+PAOT,Kotzebue Ralph Wien Memorial
+PAOU,Nelson Lagoon
+PAPB,St George
+PAPC,Port Clarence Coast Guard Station
+PAPE,Perryville
+PAPG,Petersburg James A Johnson
+PAPH,Port Heiden
+PAPK,Napaskiak
+PAPM,Platinum
+PAPN,Pilot Point
+PAPO,Point Hope
+PAQH,Quinhagak
+PAQT,Nuiqsut
+PARC,Arctic Village
+PARS,Russian Mission
+PARY,Ruby
+PASA,Savoonga
+PASC,Deadhorse
+PASD,Sand Point
+PASH,Shishmaref
+PASI,Sitka Rocky Gutierrez
+PASK,Selawik
+PASL,Sleetmute
+PASM,St Mary's
+PASN,St Paul Island
+PASO,Seldovia
+PASV,Sparrevohn LRRS
+PASX,Soldotna
+PASY,Shemya Eareckson Air Station
+PATA,Tanana Ralph M Calhoun Memorial
+PATC,Tin City Long Range Radar Station
+PATE,Teller
+PATG,Togiak Village Togiak
+PATK,Talkeetna
+PATL,Takotna Tatalina LRRS
+PATQ,Atqasuk Edward Burnell Sr Memorial
+PAUK,Alakanuk
+PAUN,Unalakleet
+PAUT,Akutan
+PAVA,Chevak
+PAVC,King Cove
+PAVD,Valdez Pioneer Field
+PAVE,Venetie
+PAVL,Kivalina
+PAWB,Beaver
+PAWD,Seward
+PAWG,Wrangell
+PAWI,Wainwright
+PAWM,White Mountain
+PAWN,Noatak
+PAWS,Wasilla
+PAYA,Yakutat
+PCIS,Abariringa Canton Island
+PFAK,Akiak
+PFAL,Allakaket
+PFCB,Chenega Bay
+PFCL,Clarks Point
+PFEL,Elim
+PFKA,Kasigluk
+PFKK,Kokhanok
+PFKO,Kotlik
+PFKT,Brevig Mission
+PFKU,Koyukuk
+PFKW,Kwethluk
+PFMP,Rampart
+PFNO,Noorvik Robert (Bob) Curtis Memorial
+PFSH,Shaktoolik
+PFTO,Tok Junction
+PFWS,South Naknek Number 2
+PFYU,Fort Yukon
+PFZK,Akiachak
+PGRO,Rota Island Rota
+PGSN,I Fadang, Saipan Saipan
+PGUA,Yigo Andersen Air Force Base
+PGUM,Hagåtña Antonio B. Won Pat
+PGWT,Tinian Island Francisco Manglona Borja / Tinian
+PHBK,Kekaha Barking Sands
+PHHN,Hana
+PHIK,Honolulu Hickam Air Force Base
+PHJH,Lahaina Kapalua
+PHJR,Kapolei Kalaeloa
+PHKO,Kailua-Kona Ellison Onizuka Kona International Airport at Keāhole
+PHLI,Lihue, Kauai Lihue
+PHLU,Kalaupapa
+PHMK,Kaunakakai Molokai
+PHMU,Waimea Kohala
+PHNG,Kaneohe Bay MCAS (Marion E. Carl Field)
+PHNL,Honolulu, Oahu Daniel K. Inouye
+PHNY,Lanai City Lanai
+PHOG,Kahului
+PHTO,Hilo
+PKMA,Eniwetok Atoll Eniwetok
+PKMJ,Majuro Atoll Marshall Islands
+PKWA,Kwajalein Bucholz Army Air Field
+PLCH,Kiritimati Cassidy
+PMDY,Sand Island Henderson Field
+PPCT,Takotna
+PPIT,Nunapitchuk
+PPIZ,Point Lay LRRS
+PTKK,Weno Island Chuuk
+PTPN,Pohnpei Island Pohnpei
+PTRO,Babelthuap Island Roman Tmetuchl
+PTSA,Okat Kosrae
+PTYA,Yap Island Yap
+PWAK,Wake Island Airfield
+RCAY,Kaohsiung Gangshan Air Force Base
+RCBS,Shang-I Kinmen
+RCDC,Pingtung Air Force Base
+RCFG,Matsu Nangan
+RCFN,Taitung City Taitung
+RCKH,Kaohsiung
+RCKU,Shuishang Chiayi
+RCKW,Hengchun
+RCLY,Orchid Island Lanyu
+RCMQ,Taichung International Airport / Ching Chuang Kang Air Base
+RCMT,Matsu Beigan
+RCNN,Tainan International Airport / Tainan Air Base
+RCPO,Hsinchu City Hsinchu Air Base
+RCQC,Huxi Penghu Magong
+RCQS,Taitung City Chihhang Air Base
+RCSQ,Pingtung Air Force Base North
+RCSS,Taipei Songshan
+RCTP,Taiwan Taoyuan
+RCYU,Hualien City Hualien Chiashan
+RJAA,Narita
+RJAF,Shinshu-Matsumoto
+RJAH,Omitama Ibaraki
+RJAN,Niijima Village Niijima
+RJAW,Ogasawara Ioto (Iwo Jima) Airbase
+RJBB,Osaka Kansai
+RJBD,Nanki Shirahama
+RJBE,Kobe
+RJBT,Toyooka Konotori Tajima
+RJCB,Tokachi-Obihiro
+RJCC,Sapporo New Chitose
+RJCH,Hakodate
+RJCJ,JASDF Chitose Air Base
+RJCK,Kushiro
+RJCM,Ōzora Memanbetsu
+RJCN,Nakashibetsu
+RJCO,Sapporo Okadama
+RJCS,Betsukai JASDF Kenebetsu Airfield
+RJCT,Obihiro Tokachi
+RJCW,Wakkanai
+RJDA,Amakusa
+RJDB,Iki
+RJDC,Yamaguchi Ube
+RJDT,Tsushima
+RJEB,Monbetsu
+RJEC,Higashikagura Asahikawa
+RJEO,Okushiri Island Okushiri
+RJER,Rishiri
+RJFA,JASDF Ashiya Air Base
+RJFC,Yakushima
+RJFE,Goto Fukue
+RJFF,Fukuoka
+RJFG,New Tanegashima
+RJFK,Kagoshima
+RJFM,Miyazaki
+RJFO,Oita
+RJFR,Kitakyushu
+RJFS,Kyushu Saga
+RJFT,Kumamoto
+RJFU,Nagasaki
+RJFY,JMSDF Kanoya Air Base
+RJFZ,JASDF Tsuiki Air Base
+RJGG,Tokoname Chubu Centrair
+RJKA,Amami
+RJKB,Wadomari Okinoerabu
+RJKI,Kikai
+RJKN,Amagi Tokunoshima
+RJNA,Nagoya Airport / JASDF Komaki Air Base
+RJNF,Fukui
+RJNG,Gifu
+RJNH,JASDF Hamamatsu Air Base
+RJNK,Kanazawa Komatsu Airport / JASDF Komatsu Air Base
+RJNO,Okinoshima Oki Global Geopark
+RJNS,Makinohara / Shimada Mount Fuji Shizuoka
+RJNT,Toyama Kitokito
+RJNW,Wajima Noto Satoyama
+RJNY,Yaizu JASDF Shizuhama Air Base
+RJOA,Hiroshima
+RJOB,Okayama Momotaro
+RJOC,Izumo Enmusubi
+RJOF,JASDF Hofu Airfield
+RJOH,Yonago Kitaro Airport / JASDF Miho Air Base
+RJOI,Iwakuni Kintaikyo
+RJOK,Nankoku Kochi Ryoma
+RJOM,Matsuyama
+RJOO,Osaka Itami
+RJOR,Tottori Sand Dunes Conan
+RJOS,Tokushima Awaodori Airport / JMSDF Tokushima Air Base
+RJOT,Takamatsu
+RJOW,Masuda Iwami
+RJOY,Yao
+RJSA,Aomori
+RJSC,Higashine Yamagata
+RJSD,Sado
+RJSF,Sukagawa Fukushima
+RJSH,JMSDF Hachinohe Air Base / Hachinohe
+RJSI,Iwate Hanamaki
+RJSK,Akita
+RJSM,Misawa Airport / Misawa Air Base
+RJSN,Niigata
+RJSR,Kitaakita Odate Noshiro
+RJSS,Natori Sendai
+RJST,Ishinomaki JASDF Matsushima Air Base
+RJSY,Shonai
+RJTA,Ayase / Yamato JMSDF Atsugi Air Base / Naval Air Facility Atsugi
+RJTE,JMSDF Tateyama Air Base
+RJTF,Chofu
+RJTH,Hachijojima
+RJTJ,Sayama Iruma Air Base
+RJTK,JGSDF Kisarazu Airfield
+RJTL,Matsudo JMSDF Shimofusa Air Base
+RJTO,Izu Oshima Oshima
+RJTQ,Miyakejima
+RJTT,Tokyo Haneda
+RJTU,Utsunomiya Air Field
+RJTY,Fussa Yokota Air Base
+RKDD,Dokdo N 105 Helipad
+RKJB,Muan
+RKJJ,Gwangju
+RKJK,Gunsan Airport / Gunsan Air Base
+RKJY,Yeosu
+RKNN,Gangneung Airport (K-18)
+RKNW,Wonju Airport / Hoengseong Air Base (K-38/K-46)
+RKNY,Gonghang-ro Yangyang
+RKPC,Jeju City Jeju
+RKPD,Jeju Island Jeongseok
+RKPK,Busan Gimhae
+RKPS,Sacheon Airport / Sacheon Air Base
+RKPU,Ulsan
+RKSG,Pyeongtaek Camp Humphreys (A-511) Desiderio Army Airfield
+RKSI,Seoul Incheon
+RKSM,Seongnam Seoul Air Base (K-16)
+RKSO,Pyeongtaek Osan Air Base
+RKSS,Seoul Gimpo
+RKSW,Suwon
+RKTH,Pohang Airport (G-815/K-3)
+RKTI,Gimseang-ro Jungwon Air Base/Chungju
+RKTN,Daegu
+RKTU,Cheongju
+RKTY,Yecheon-ri Yecheon Airbase
+ROAH,Naha
+RODN,Okinawa Kadena Air Base
+ROIG,New Ishigaki
+ROKJ,Kumejima
+ROMD,Minamidaito
+ROMY,Miyakojima Miyako
+RORA,Aguni
+RORE,Iejima
+RORK,Kitadaitōjima Kitadaito
+RORS,Miyakojima Shimojishima
+RORT,Tarama
+RORY,Yoron
+ROTM,Futenma Marine Corps Air Station
+ROYN,Yonaguni
+RPEN,El Nido
+RPLB,Olongapo Subic Bay International Airport / Naval Air Station Cubi Point
+RPLC,Mabalacat Clark International Airport / Clark Air Base
+RPLE,Balesin Island
+RPLH,Lal-lo Cagayan North
+RPLI,Laoag City Laoag
+RPLK,Legazpi Bicol
+RPLL,Manila Ninoy Aquino
+RPLN,Palanan Community
+RPLO,Cuyo
+RPLS,Cavite Danilo Atienza Air Base
+RPLT,Itbayat Jorge Abad
+RPLU,Lubang
+RPMA,Surallah Allah Valley
+RPMB,General Santos City Rajah Buayan Air Base
+RPMC,Datu Odin Sinsuat Cotabato (Awang)
+RPMD,Davao Francisco Bangoy
+RPME,Butuan Bancasi
+RPMF,Bislig
+RPMG,Dipolog
+RPMH,Mambajao Camiguin
+RPMJ,Jolo
+RPMN,Bongao Sanga Sanga
+RPMO,Ozamiz Labo
+RPMP,Pagadian
+RPMQ,Mati National
+RPMR,General Santos
+RPMS,Surigao City Surigao
+RPMW,Tandag
+RPMY,Laguindingan
+RPMZ,Zamboanga
+RPNS,Del Carmen Siargao
+RPSP,Bohol-Panglao
+RPSV,San Vicente
+RPUB,Baguio Loakan
+RPUD,Daet
+RPUH,San Jose
+RPUM,Mamburao
+RPUN,Naga
+RPUO,Basco
+RPUR,Baler Dr. Juan C. Angara
+RPUS,San Fernando
+RPUT,Tuguegarao City Tuguegarao
+RPUV,Virac
+RPUW,Gasan Marinduque
+RPUY,Cauayan City Cauayan
+RPVA,Tacloban City Daniel Z. Romualdez
+RPVB,Bacolod City Bacolod-Silay
+RPVC,Calbayog City Calbayog
+RPVD,Dumaguete City Sibulan
+RPVE,Caticlan Godofredo P. Ramos
+RPVF,Catarman National
+RPVI,Cabatuan Iloilo
+RPVJ,Masbate Moises R. Espinosa
+RPVK,Kalibo
+RPVM,Cebu City/Lapu-Lapu City Mactan Cebu
+RPVO,Ormoc City Ormoc
+RPVP,Puerto Princesa International Airport / PAF Antonio Bautista Air Base
+RPVR,Roxas City Roxas
+RPVS,San Jose Evelio Javier
+RPVU,Tablas Island Tugdan
+RPVV,Coron Francisco B. Reyes (Busuanga)
+SAAC,Concordia Comodoro Pierrestegui
+SAAG,Gualeguaychu
+SAAP,Parana General Urquiza
+SAAR,Rosario Islas Malvinas
+SAAV,Santa Fe Sauce Viejo
+SABE,Buenos Aires Aeroparque Jorge Newbery
+SACO,Cordoba Ingeniero Aeronáutico Ambrosio L.V. Taravella
+SACT,Gobernador Gordillo Chamical
+SADF,San Fernando
+SADL,La Plata
+SADP,El Palomar
+SAEZ,Buenos Aires Ezeiza International Airport - Ministro Pistarini
+SAHS,Rincon De Los Sauces
+SAHZ,Zapala
+SAME,Mendoza Governor Francisco Gabrielli
+SAMM,Malargue Comodoro D.R. Salomón
+SAMR,San Rafael Suboficial Ay Santiago Germano
+SANC,Catamarca Coronel Felipe Varela
+SANE,Santiago del Estero Vicecomodoro Angel D. La Paz Aragonés
+SANL,La Rioja Capitan V A Almonacid
+SANR,Termas de Río Hondo international
+SANT,San Miguel de Tucumán Teniente Benjamín Matienzo
+SANU,San Juan Domingo Faustino Sarmiento
+SAOC,Rio Cuarto Area De Material
+SAOD,Villa Dolores
+SAOR,Villa Mercedes Villa Reynolds
+SAOU,San Luis Brigadier Mayor D Cesar Raul Ojeda
+SAOV,Villa Maria Presidente Néstor Kirchner
+SARC,Corrientes
+SARE,Resistencia
+SARF,Formosa National
+SARI,Puerto Iguazu Cataratas Del Iguazú
+SARL,Paso De Los Libres
+SARM,Monte Caseros
+SARP,Posadas Libertador Gral D Jose De San Martin
+SASA,Salta Martín Miguel de Güemes
+SASJ,San Salvador de Jujuy Gobernador Horacio Guzman
+SASO,Orán
+SAST,Tartagal General Enrique Mosconi
+SATG,Goya
+SATR,Reconquista
+SATU,Curuzu Cuatia
+SAVB,El Bolsón Airfield
+SAVC,Comodoro Rivadavia General Enrique Mosconi
+SAVE,Esquel Brigadier Antonio Parodi
+SAVH,Las Heras
+SAVN,San Antonio Oeste Antoine de Saint Exupéry
+SAVT,Rawson Almirante Marco Andres Zar
+SAVV,Viedma / Carmen de Patagones Gobernador Castello
+SAVY,Puerto Madryn El Tehuelche
+SAWC,El Calafate - Commander Armando Tola
+SAWD,Puerto Deseado
+SAWE,Rio Grande Gobernador Ramón Trejo Noel
+SAWG,Rio Gallegos Piloto Civil Norberto Fernández
+SAWH,Ushuaia - Malvinas Argentinas
+SAWJ,San Julian Capitan D Daniel Vazquez
+SAWP,Perito Moreno Jalil Hamer
+SAWR,Gobernador Gregores
+SAWT,Rio Turbio 28 de Noviembre
+SAWU,Puerto Santa Cruz Santa Cruz
+SAZB,Bahía Blanca Comandante Espora
+SAZG,General Pico
+SAZH,Tres Arroyos
+SAZL,Santa Teresita
+SAZM,Mar del Plata Ástor Piazzola
+SAZN,Neuquén Presidente Perón
+SAZO,Necochea
+SAZP,Pehuajó Comodoro Pedro Zanni
+SAZR,Santa Rosa
+SAZS,San Carlos de Bariloche Teniente Luis Candelaria
+SAZT,Tandil Héroes de Malvinas
+SAZV,Villa Gesell
+SAZW,Cutral-Co
+SAZY,Chapelco/San Martin de los Andes Aviador C. Campos
+SBAA,Conceição do Araguaia
+SBAC,Aracati Dragão do Mar
+SBAE,Bauru/Arealva–Moussa Nakhal Tobias State
+SBAF,Rio de Janeiro Campo Délio Jardim de Mattos
+SBAN,Anápolis Airbase
+SBAQ,Araraquara
+SBAR,Aracaju - Santa Maria
+SBAT,Alta Floresta Piloto Osvaldo Marques Dias
+SBAU,Araçatuba
+SBAX,Araxá Romeu Zema
+SBBE,Belém Val de Cans/Júlio Cezar Ribeiro
+SBBG,Bagé Comandante Gustavo Kraemer
+SBBH,Belo Horizonte Pampulha - Carlos Drummond de Andrade
+SBBI,Curitiba Bacacheri
+SBBQ,Barbacena Major Brigadeiro Doorgal Borges
+SBBR,Brasília Presidente Juscelino Kubitschek
+SBBT,Barretos Chafei Amsei
+SBBV,Boa Vista Atlas Brasil Cantanhede
+SBBW,Barra do Garças
+SBBZ,Cabo Frio Umberto Modiano
+SBCA,Cascavel Coronel Adalberto Mendes da Silva
+SBCB,Cabo Frio
+SBCC,Novo Progresso Campo de Provas Brigadeiro Veloso
+SBCF,Belo Horizonte Tancredo Neves
+SBCG,Campo Grande
+SBCH,Chapecó Serafin Enoss Bertaso
+SBCI,Carolina Brig. Lysias Augusto Rodrigues
+SBCJ,Parauapebas Carajás
+SBCN,Caldas Novas Nelson Ribeiro Guimarães
+SBCO,Porto Alegre Canoas Air Force Base
+SBCP,Campos dos Goytacazes Bartolomeu Lisandro
+SBCR,Corumbá
+SBCT,Curitiba-Afonso Pena
+SBCV,Caravelas
+SBCX,Caxias do Sul Hugo Cantergiani
+SBCY,Cuiabá Várzea Grande–Marechal Rondon
+SBCZ,Cruzeiro do Sul
+SBDB,Bonito
+SBDN,Presidente Prudente
+SBDO,Dourados
+SBEG,Manaus Eduardo Gomes
+SBEK,Jacareacanga
+SBFI,Foz do Iguaçu Cataratas
+SBFL,Florianópolis Hercílio Luz
+SBFN,Fernando de Noronha
+SBFZ,Fortaleza Pinto Martins
+SBGL,Rio de Janeiro Galeão – Tom Jobim
+SBGM,Guajará-Mirim
+SBGO,Goiânia Santa Genoveva
+SBGR,São Paulo/Guarulhos–Governor André Franco Montoro
+SBGV,Governador Valadares Coronel Altino Machado
+SBGW,Guaratinguetá Edu Chaves Field
+SBHT,Altamira Interstate
+SBIC,Itacoatiara
+SBIH,Itaituba
+SBIL,Ilhéus Bahia - Jorge Amado
+SBIP,Ipatinga Usiminas
+SBIZ,Imperatriz Prefeito Renato Moreira
+SBJA,Jaguaruna Humberto Ghizzo Bortoluzzi
+SBJE,Cruz Comandante Ariston Pessoa
+SBJF,Juiz de Fora Francisco de Assis
+SBJH,São Roque São Paulo Catarina Executive
+SBJI,Ji-Paraná
+SBJP,João Pessoa Presidente Castro Pinto
+SBJR,Rio de Janeiro Jacarepaguá - Roberto Marinho
+SBJU,Juazeiro do Norte Orlando Bezerra de Menezes
+SBJV,Joinville Lauro Carneiro de Loyola
+SBKG,Campina Grande Presidente João Suassuna
+SBKP,Campinas Viracopos
+SBLE,Lençóis Coronel Horácio de Mattos
+SBLJ,Lages
+SBLN,Lins
+SBLO,Londrina Governor José Richa
+SBLP,Bom Jesus da Lapa
+SBMA,Marabá João Correa da Rocha
+SBMC,Minaçu
+SBMD,Almeirim Monte Dourado - Serra do Areão
+SBME,Macaé Benedito Lacerda
+SBMG,Regional de Maringá - Sílvio Name Júnior
+SBMK,Montes Claros Mário Ribeiro
+SBML,Frank Miloye Milenkowichi–Marília State
+SBMN,Ponta Pelada Airport / Manaus Air Base
+SBMO,Maceió Zumbi dos Palmares
+SBMQ,Macapá - Alberto Alcolumbre
+SBMS,Mossoró Dix-Sept Rosado
+SBMT,São Paulo Campo de Marte
+SBMY,Manicoré
+SBNF,Navegantes Ministro Victor Konder
+SBNM,Santo Ângelo
+SBNT,Natal Air Force Base
+SBOI,Oiapoque
+SBPA,Porto Alegre-Salgado Filho
+SBPB,Parnaíba - Prefeito Doutor João Silva Filho
+SBPC,Poços de Caldas - Embaixador Walther Moreira Salles
+SBPF,Passo Fundo Lauro Kurtz
+SBPG,Ponta Grossa Airport - Comandante Antonio Amilton Beraldo
+SBPJ,Palmas Brigadeiro Lysias Rodrigues
+SBPK,Pelotas João Simões Lopes Neto
+SBPL,Petrolina Senador Nilo Coelho
+SBPN,Porto Nacional
+SBPO,Pato Branco Juvenal Loureiro Cardoso
+SBPP,Ponta Porã
+SBPS,Porto Seguro
+SBPV,Porto Velho Governador Jorge Teixeira de Oliveira
+SBRB,Rio Branco-Plácido de Castro
+SBRD,Rondonópolis Maestro Marinho Franco
+SBRF,Recife/Guararapes - Gilberto Freyre
+SBRJ,Rio de Janeiro Santos Dumont
+SBRP,Ribeirão Preto Leite Lopes
+SBSC,Rio de Janeiro Santa Cruz Air Force Base
+SBSG,Natal Rio Grande do Norte/São Gonçalo do Amarante–Governador Aluízio Alves
+SBSI,Sinop Presidente João Batista Figueiredo
+SBSJ,São José Dos Campos Professor Urbano Ernesto Stumpf
+SBSL,São Luís Marechal Cunha Machado
+SBSM,Santa Maria
+SBSN,Santarém - Maestro Wilson Fonseca
+SBSO,Sorriso Adolino Bedin
+SBSP,São Paulo Congonhas–Deputado Freitas Nobre
+SBSR,São José do Rio Preto Prof. Eribelto Manoel Reino State
+SBST,Santos Nero Moura Air Base / Guarujá
+SBSV,Salvador Deputado Luiz Eduardo Magalhães
+SBTA,Base de Aviação de Taubaté
+SBTB,Oriximiná Trombetas
+SBTC,Una-Comandatuba
+SBTD,Toledo - Luiz Dalcanale Filho Municipal
+SBTE,Teresina Senador Petrônio Portela
+SBTF,Tefé
+SBTG,Três Lagoas Plínio Alarcom
+SBTK,Tarauacá
+SBTL,Telêmaco Borba
+SBTS,Aldeia Tiriós Tiriós
+SBTT,Tabatinga
+SBTU,Tucuruí
+SBUA,São Gabriel da Cachoeira
+SBUF,Paulo Afonso
+SBUG,Uruguaiana Rubem Berta
+SBUL,Uberlândia Ten. Cel. Aviador César Bombonato
+SBUR,Uberaba Mário de Almeida Franco
+SBVC,Vitória da Conquista Glauber de Andrade Rocha
+SBVG,Varginha Major Brigadeiro Trompowsky
+SBVH,Vilhena Brigadeiro Camarão
+SBVT,Vitória Eurico de Aguiar Salles
+SBYS,Pirassununga Campo Fontenelle
+SBZM,Juiz de Fora Presidente Itamar Franco
+SCAR,Arica Chacalluta
+SCAT,Copiapo Desierto de Atacama
+SCBA,Balmaceda
+SCBE,Tocopilla Barriles
+SCCC,Chile Chico
+SCCF,Calama El Loa
+SCCH,Chillan Gral. Bernardo O´Higgins
+SCCI,Punta Arenas President Carlos Ibáñez
+SCCY,Coyhaique Teniente Vidal
+SCDA,Iquique Diego Aracena
+SCEL,Santiago Comodoro Arturo Merino Benítez
+SCES,El Salvador Ricardo García Posada
+SCFA,Antofagasta Andrés Sabella Gálvez
+SCFM,Porvenir Captain Fuentes Martinez
+SCGZ,Puerto Williams Guardia Marina Zañartu
+SCHR,Cochrane
+SCIE,Concepcion Carriel Sur
+SCIP,Isla De Pascua Mataveri
+SCJO,Osorno Cañal Bajo Carlos Hott Siebert
+SCLL,Vallenar
+SCNT,Puerto Natales Lieutenant Julio Gallardo
+SCPC,Pucon Pucón
+SCPQ,Dalcahue Mocopulli
+SCQP,Temuco La Araucanía
+SCRA,Chañaral
+SCRG,Rancagua La Independencia
+SCSE,La Serena-Coquimbo La Florida
+SCTC,Temuco Maquehue
+SCTE,Puerto Montt El Tepual
+SCTL,Talca Panguilemo
+SCTN,Nuevo Chaitén
+SCTO,Victoria
+SCTT,Taltal Las Breas
+SCVD,Valdivia Pichoy
+SCVL,Valdivia Las Marías
+SCVM,Viña del Mar
+SDBW,São Paulo Banespa República Heliport
+SDCO,Sorocaba
+SDIY,Feira de Santana João Durval Carneiro
+SDYG,Ubaíra Fazenda Rosa do Deserto Airstrip
+SEAM,Ambato Chachoán
+SECA,La Toma Ciudad de Catamayo
+SECO,Coca Francisco De Orellana
+SECU,Cuenca Mariscal Lamar
+SEGS,Isla Baltra Seymour Galapagos Ecological
+SEGU,Guayaquil José Joaquín de Olmedo
+SEII,Puerto Villamil General Villamil
+SEJD,Ahuano Jumandy
+SELT,Latacunga Cotopaxi
+SEMA,Macará Jose Maria Velasco Ibarra
+SEMC,Macas Coronel E Carvajal
+SEMT,Manta Eloy Alfaro
+SEPV,Portoviejo Reales Tamarindos
+SEQM,Quito Mariscal Sucre
+SERO,Santa Rosa - Artillery Colonel Victor Larrea
+SESA,Salinas/La Libertad General Ulpiano Paez
+SEST,Puerto Baquerizo Moreno San Cristóbal
+SETN,Tachina Carlos Concha Torres
+SETR,Tarapoa
+SETU,Tulcán Lieutenant Colonel Luis A. Mantilla
+SFAL,Port Stanley
+SGAS,Asunción Silvio Pettirossi
+SGAY,Juan de Ayolas National
+SGCO,Concepción Lieutenant Colonel Carmelo Peralta National
+SGEN,Encarnación Teniente Ramon A. Ayub Gonzalez
+SGES,Ciudad del Este Guaraní
+SGGR,Salto del Guaira Saltos del Guairá
+SGIB,Itaipú
+SGME,Mariscal Estigarribia Dr. Luis María Argaña
+SGOV,Coronel Oviedo National
+SGPI,Pilar Don Carlos Miguel Gimenez
+SGPJ,Pedro Juan Caballero Dr. Augusto Roberto Fuster
+SGST,Santa Teresa
+SJZA,Cajazeiras Pedro Vieira Moreira
+SKAP,Gomez Nino Apiay Air Base
+SKAR,Armenia El Eden
+SKAS,Puerto Asís Tres De Mayo
+SKBC,El Banco Las Flores
+SKBG,Bucaramanga Palonegro
+SKBO,Bogota El Dorado
+SKBQ,Barranquilla Ernesto Cortissoz
+SKBS,Bahía Solano José Celestino Mutis
+SKBU,Buenaventura Gerardo Tobar López
+SKCC,Cúcuta Camilo Daza
+SKCG,Cartagena Rafael Nuñez
+SKCL,Cali Alfonso Bonilla Aragon
+SKCO,Tumaco La Florida
+SKCU,Caucasia Juan H White
+SKCV,Coveñas
+SKCZ,Corozal Las Brujas
+SKEB,El Bagre
+SKEJ,Barrancabermeja Yariguíes
+SKFL,Florencia Gustavo Artunduaga Paredes
+SKGI,Girardot Santiago Vila
+SKGO,Cartago Santa Ana
+SKGP,Guapi
+SKIB,Ibagué Perales
+SKIP,Ipiales San Luis
+SKLC,Carepa Antonio Roldán Betancur
+SKLG,Puerto Leguízamo Caucaya
+SKLM,La Mina-Maicao Jorge Isaac
+SKLP,La Pedrera
+SKLT,Leticia Alfredo Vásquez Cobo
+SKMD,Medellín Enrique Olaya Herrera
+SKMG,Magangué Baracoa
+SKMR,Montería Los Garzones
+SKMU,Mitú Fabio Alberto Leon Bentley
+SKMZ,Manizales La Nubia
+SKNA,La Macarena
+SKNQ,Nuquí Reyes Murillo
+SKNV,Neiva Benito Salas
+SKOC,Ocaña Aguas Claras
+SKPC,Puerto Carreño German Olano
+SKPD,Puerto Inírida Obando Cesar Gaviria Trujillo
+SKPE,Pereira Matecaña
+SKPI,Pitalito
+SKPP,Popayán Guillermo León Valencia
+SKPQ,La Dorada German Olano Air Base
+SKPS,Chachagüí Antonio Nariño
+SKPV,Providencia El Embrujo
+SKPZ,Paz de Ariporo
+SKQU,Mariquita
+SKRA,Tarapacá
+SKRG,Medellín Jose Maria Córdova
+SKRH,Riohacha Almirante Padilla
+SKSA,Saravena Los Colonizadores
+SKSJ,San José Del Guaviare Jorge E. Gonzalez Torres
+SKSM,Santa Marta Simón Bolívar
+SKSP,San Andrés Gustavo Rojas Pinilla
+SKSV,San Vicente Del Caguán Eduardo Falla Solano
+SKTJ,Tunja
+SKTL,Santiago de Tolú Golfo de Morrosquillo
+SKTM,Tame Gustavo Vargas
+SKTQ,Tres Esquinas Captain Ernesto Esguerra Cubides Air Base
+SKUA,Marandúa Air Base
+SKUC,Arauca Santiago Perez
+SKUI,Quibdó El Caraño
+SKUL,Tuluá Heriberto Gíl Martínez
+SKVP,Valledupar Alfonso López Pumarejo
+SKVV,Villavicencio Vanguardia
+SKYP,El Alcaravan - Yopal
+SLAL,Sucre Alcantarí
+SLBJ,Bermejo
+SLCB,Cochabamba Jorge Wilsterman
+SLCO,Cobija Capitán Aníbal Arab
+SLET,Santa Cruz El Trompillo
+SLGM,Guayaramerín
+SLHI,Chimore
+SLLP,La Paz / El Alto El Alto
+SLOR,Oruro Juan Mendoza
+SLPO,Potosí Capitan Nicolas Rojas
+SLPR,Puerto Rico/Manuripi Puerto Rico
+SLPS,Puerto Suárez Capitán Av. Salvador Ogaya G. airport
+SLRI,Riberalta Capitán Av. Selin Zeitun Lopez
+SLRQ,Rurrenabaque
+SLSA,Santa Ana Del Yacuma
+SLSU,Sucre Juana Azurduy de Padilla Air Force Base
+SLSV,San Ignacio de Velasco
+SLTJ,Tarija Capitan Oriel Lea Plaza
+SLTR,Trinidad Teniente Av. Jorge Henrich Arauz
+SLUY,Quijarro Joya Andina
+SLVM,Villamontes Teniente Coronel Rafael Pabón
+SLVR,Santa Cruz Viru Viru
+SLYA,Yacuíba Yacuiba
+SMDA,Drietabbetje
+SMEG,Kwatta Eduard Alexander Gummels
+SMGH,Pikienkondre of Miranda Godo Holo Airstrip
+SMJP,Paramaribo Johan Adolf Pengel
+SMMO,Moengo Airstrip
+SMWA,Wageningen Airstrip
+SMZO,Paramaribo Zorg en Hoop
+SNBR,Barreiras Dom Ricardo Weberberger
+SNCP,Correia Pinto Planalto Serrano
+SNEB,Paragominas Nagib Demachki
+SNGA,Guarapari
+SNHS,Serra Talhada Santa Magalhães
+SNLN,Linhares Municipal
+SNQX,Quixadá
+SNRU,Caruaru
+SNSM,Salinópolis
+SNVB,Valença
+SNVS,Breves
+SNYA,Almeirim
+SNZR,Paracatu Pedro Rabelo de Souza
+SOCA,Matoury Cayenne – Félix Eboué
+SOOA,Maripasoula
+SOOG,Saint-Georges-de-l'Oyapock
+SOOM,Saint-Laurent-du-Maroni
+SPAY,Atalaya Teniente General Gerardo Pérez Pinedo
+SPBC,Caballococha
+SPBR,Iberia
+SPCL,Pucallpa Cap FAP David Abenzur Rengifo
+SPEO,Chimbote FAP Lieutenant Jaime Andres de Montreuil Morales
+SPHI,Chiclayo Capitán FAP José A. Quiñones González
+SPHO,Ayacucho Air Force Colonel Alfredo Mendivil Duarte
+SPHY,Andahuaylas
+SPHZ,Anta Comandante FAP German Arias Graziani
+SPJA,Rioja Juan Simons Vela
+SPJC,Lima Jorge Chávez
+SPJE,Jaén Shumba
+SPJI,Juanjuí Juanjui
+SPJJ,Jauja Francisco Carle
+SPJL,Juliaca Inca Manco Capac
+SPJR,Cajamarca Mayor General FAP Armando Revoredo Iglesias
+SPLO,Ilo General Jorge Fernandez Maldon
+SPME,Tumbes Captain Pedro Canga Rodríguez
+SPMS,Yurimaguas Moises Benzaquen Rengifo
+SPNC,Huánuco Alferez Fap David Figueroa Fernandini
+SPPY,Chachapoyas
+SPQT,Iquitos Coronel FAP Francisco Secada Vignetta
+SPQU,Arequipa Rodríguez Ballón
+SPRU,Trujillo Capitán FAP Carlos Martínez de Pinillos
+SPSO,Pisco Captain Renán Elías Olivera
+SPST,Tarapoto Cadete FAP Guillermo Del Castillo Paredes
+SPTN,Tacna Coronel FAP Carlos Ciriani Santa Rosa
+SPTU,Puerto Maldonado Padre Aldamiz
+SPUR,Piura PAF Captain Guillermo Concha Iberico
+SPYL,Talara Captain Victor Montes Arias
+SPZA,Nazca Maria Reiche Neuman
+SPZO,Cusco Alejandro Velasco Astete
+SSCN,Canela
+SSCY,Campo Largo Sikorski Heliport
+SSFB,Francisco Beltrão Paulo Abdala
+SSGY,Guaíra
+SSIM,Forquilhinha - Criciúma
+SSKW,Cacoal
+SSUM,Umuarama Orlando de Carvalho
+SSUV,União da Vitória José Cleto
+SSZR,Santa Rosa Luis Alberto Lehr
+SUAA,Montevideo Ángel S. Adami
+SUDU,Durazno Santa Bernardina
+SULS,Punta del Este Capitan Corbeta CA Curbelo
+SUMU,Ciudad de la Costa Carrasco General Cesáreo L. Berisso
+SUPU,Paysandú Tydeo Larre Borges
+SURV,Rivera/Santana do Livramento Pres. Gral. Óscar D. Gestido Binational
+SUSO,Salto Nueva Hesperides
+SVAC,Acarigua Oswaldo Guevara Mujica
+SVAN,Anaco
+SVBC,Barcelona General José Antonio Anzoategui
+SVBI,Barinas
+SVBL,El Libertador Airbase
+SVBM,Barquisimeto Jacinto Lara
+SVBS,Maracay Escuela Mariscal Sucre
+SVCB,Ciudad Bolivar General Tomas de Heres
+SVCD,Caicara del Orinoco
+SVCL,Guarico Calabozo
+SVCN,Canaima
+SVCP,Carúpano General Francisco Bermúdez
+SVCR,Coro José Leonardo Chirinos
+SVCS,Charallave Caracas Óscar Machado Zuloaga
+SVCU,Cumaná Antonio José de Sucre
+SVED,Bolivar El Dorado
+SVEZ,Elorza
+SVFM,Caracas Generalissimo Francisco de Miranda Air Base
+SVGD,Guasdualito
+SVGI,Guiria
+SVGU,Guanare
+SVIE,Isla de Coche Andrés Miguel Salazar Marcano
+SVJC,Paraguaná Josefa Camejo
+SVJM,San Juan de Los Morros
+SVLF,La Fria
+SVLO,Isla La Orchila La Orchila
+SVMC,Maracaibo La Chinita
+SVMD,Mérida Alberto Carnevalli
+SVMG,Isla Margarita Del Caribe Santiago Mariño
+SVMI,Maiquetía Simón Bolívar
+SVMP,Ocumare del Tuy Metropolitano
+SVMT,Maturín José Tadeo Monagas
+SVPA,Puerto Ayacucho Cacique Aramare
+SVPC,Puerto Cabello General Bartolome Salom
+SVPM,San Cristóbal Paramillo
+SVPR,Guyana City General Manuel Carlos Piar
+SVPT,Palmarito
+SVRS,Gran Roque Island Los Roques
+SVSA,San Antonio del Tachira Juan Vicente Gómez
+SVSE,Santa Elena de Uairén
+SVSO,Santo Domingo Mayor Buenaventura Vivas
+SVSP,San Felipe Sub Teniente Nestor Arias
+SVSR,San Fernando de Apure Las Flecheras National
+SVST,El Tigre San Tomé
+SVSZ,San Carlos del Zulia Miguel Urdaneta Fernández
+SVTC,Tucupita
+SVTM,Tumeremo
+SVVA,Valencia Arturo Michelena
+SVVG,El Vigía Juan Pablo Pérez Alfonso
+SVVL,Valera Dr. Antonio Nicolás Briceño
+SVVP,Valle de La Pascua
+SWBC,Barcelos
+SWBR,Borba
+SWCA,Carauari
+SWGN,Araguaína
+SWLB,Lábrea
+SWTP,Santa Isabel do Rio Negro Tapuruquara
+SWTS,Tangará da Serra
+SYCJ,Georgetown Cheddi Jagan
+SYEC,Ogle Eugene F. Correia
+SYKA,Kaieteur Falls Kaieteur
+SYLT,Lethem
+TAPA,Osbourn V. C. Bird
+TAPB,Codrington Burton-Nibbs
+TBPB,Bridgetown Grantley Adams
+TDCF,Canefield
+TDPD,Marigot Douglas-Charles
+TFFA,Grande Anse La Désirade
+TFFB,Basse-Terre Baillif
+TFFC,St-François
+TFFF,Fort-de-France Martinique Aimé Césaire
+TFFG,Grand Case-l'Espérance
+TFFJ,Gustavia St. Jean
+TFFM,Grand-Bourg Marie-Galante
+TFFR,Pointe-à-Pitre Maryse Condé
+TGPY,Saint George's Maurice Bishop
+TGPZ,Carriacou Island Lauriston
+TIST,Charlotte Amalie Cyril E. King
+TISX,Christiansted Henry E. Rohlsen
+TJAB,Arecibo Antonio Nery Juarbe Pol
+TJBQ,Aguadilla Rafael Hernández
+TJCP,Culebra Benjamin Rivera Noriega
+TJIG,San Juan Fernando Luis Ribas Dominicci
+TJMZ,Mayaguez Eugenio Maria De Hostos
+TJPS,Ponce Mercedita
+TJRV,Ceiba José Aponte de la Torre
+TJSJ,San Juan Luis Munoz Marin
+TJVQ,Vieques Antonio Rivera Rodriguez
+TKPK,Basseterre Robert L. Bradshaw
+TKPN,Charlestown Vance W. Amory
+TLPC,Castries George F. L. Charles
+TLPL,Vieux Fort Hewanorra
+TNCA,Oranjestad Queen Beatrix
+TNCB,Kralendijk Flamingo
+TNCC,Willemstad Hato
+TNCE,Oranjestad F. D. Roosevelt
+TNCM,Sint Maarten Princess Juliana
+TNCS,Zion's Hill Juancho E. Yrausquin
+TQPF,The Valley Clayton J. Lloyd
+TRPG,Gerald's Park John A. Osborne
+TTCP,Scarborough A.N.R. Robinson
+TTPP,Port of Spain Piarco
+TUPJ,Beef Island Terrance B. Lettsome
+TUPW,Spanish Town Virgin Gorda
+TVSA,Kingstown Argyle
+TVSB,Bequia J F Mitchell
+TVSC,Canouan
+TVSM,Lovell Mustique
+TVSU,Union Island
+TXKF,Hamilton L.F. Wade
+UAAA,Almaty
+UAAH,Balkhash
+UAAL,Usharal
+UAAT,Taldykorgan
+UACC,Astana Nursultan Nazarbayev
+UACK,Kokshetau
+UACP,Petropavl
+UADD,Taraz
+UAFA,Tamga
+UAFE,Kerben
+UAFF,Tokmok
+UAFS,Kyzyl-Kiya
+UAFT,Talas
+UAFW,Kant Air Base
+UAFZ,Kazarman
+UAII,Shymkent
+UAIT,Turkıstan Hazrat Sultan
+UAKD,Zhezkazgan National
+UAKK,Karaganda Sary-Arka
+UAOL,Baikonur Krayniy
+UAON,Töretam Yubileyniy Airfield
+UAOO,Kyzylorda Korkyt Ata
+UARR,Uralsk Manshuk Mametova
+UASA,Ayaguz
+UASB,Ekibastuz
+UASK,Ust-Kamenogorsk Oskemen
+UASP,Pavlodar
+UASS,Semey Semei
+UASU,Urzhar
+UASZ,Zaysan
+UATE,Aktau
+UATG,Atyrau
+UATR,Shalkar
+UATT,Aktobe
+UAUU,Kostanay
+UBBB,Baku Heydar Aliyev
+UBBG,Ganja
+UBBI,Sumqayit Nasosnaya Air Base
+UBBL,Lankaran
+UBBN,Nakhchivan
+UBBQ,Gabala
+UBBS,Khojaly
+UBBY,Zaqatala
+UBLC,Lachin
+UBTT,Zabrat
+UCFB,Batken
+UCFD,Jalal-Abad
+UCFK,Karakol
+UCFL,Tamchy Issyk-Kul
+UCFM,Bishkek Manas
+UCFN,Naryn
+UCFO,Osh
+UCFR,Isfana Razzakov
+UDSG,Gyumri Shirak
+UDYE,Yerevan Erebuni
+UDYZ,Yerevan Zvartnots
+UEBB,Batagay
+UEBS,Batagay-Alyta Sakkyryr
+UEBT,Ust-Kuyga
+UEEE,Platon Oyunsky Yakutsk
+UELL,Neryungri Chulman
+UEMA,Khonuu Moma
+UEMM,Magan
+UEMO,Olyokminsk
+UEMT,Ust-Nera
+UEMU,Ust-Maya
+UENI,Verkhnevilyuisk
+UENK,Kyzyl-Syr
+UENS,Suntar
+UENW,Vilyuisk
+UERA,Aykhal
+UERL,Lensk
+UERP,Yakutia Polyarny
+UERR,Mirny
+UERS,Saskylakh
+UESG,Belaya Gora
+UESK,Srednekolymsk
+UESO,Chokurdah Chokurdakh
+UESS,Cherskiy
+UEST,Tiksi
+UESU,Zyryanka
+UEVV,Zhigansk
+UGAM,Ambrolauri
+UGKO,Kopitnari David the Builder Kutaisi
+UGMS,Mestia Queen Tamar
+UGSA,Natakhtari Airfield
+UGSB,Alexander Kartveli Batumi
+UGSS,Sukhumi Vladislav Ardzinba Sukhum
+UGTB,Tbilisi
+UHBB,Blagoveschensk Ignatyevo
+UHHH,Khabarovsk Novy
+UHKD,Komsomolsk-na-Amur Dzemgi
+UHKG,Sovetskaya Gavan Kamenny Ruchey Naval Air Base
+UHKK,Komsomolsk-on-Amur
+UHKM,Sovetskaya Gavan (Maygatka)
+UHMA,Anadyr Ugolny Yuri Ryktheu
+UHMD,Chukotka Provideniya Bay
+UHMF,Omsukchan
+UHMG,Chaybukha
+UHMH,Susman Susuman
+UHMK,Keperveem
+UHMM,Magadan Sokol
+UHMN,Omolon
+UHMO,Markovo
+UHMP,Apapelgino Pevek
+UHMS,Seymchan
+UHMT,Magadan-13
+UHMW,Severo-Evensk
+UHNB,Bogorodskoye
+UHNN,Nikolayevsk-na-Amure Airport Nikolayevsk-na-Amure
+UHOO,Okhotsk
+UHPK,Ust'-Kamchatsk
+UHPL,Palana
+UHPP,Petropavlovsk-Kamchatsky Yelizovo
+UHSI,Kurilsk Iturup
+UHSK,Shakhtyorsk
+UHSM,Yuzhno-Kurilsk Mendeleyevo
+UHSN,Nogliki
+UHSS,Yuzhno-Sakhalinsk
+UHWP,Plastun
+UHWW,Artyom Vladivostok
+UIAA,Chita-Kadala
+UIAE,Krasnokamensk
+UIBB,Bratsk
+UIBV,Zheleznogorsk-Ilimsky Zheleznogorsk
+UIIH,Khuzhir, Olkhon Island Khuzhir
+UIII,Irkutsk
+UIKB,Bodaybo
+UITT,Ust-Kut
+UIUN,Nizhneangarsk
+UIUU,Ulan Ude Baikal
+UKBB,Boryspil
+UKCM,Mariupol
+UKDB,Berdyansk
+UKDD,Dnipro
+UKDE,Zaporizhia Zaporizhzhia
+UKDR,Kryvyi Rih
+UKFB,Sevastopol International Airport / Belbek Air Base
+UKFF,Simferopol
+UKFG,Gvardeyskoye (Hvardiiske) Air Base
+UKFI,Novofedorivka Saky Air Base
+UKFY,Dzhankoy Air Base
+UKHH,Kharkiv
+UKHP,Poltava Suprunovka
+UKKA,Kacha Air Base
+UKKE,Cherkasy
+UKKK,Igor Sikorsky Kyiv International Airport (Zhuliany)
+UKKM,Kiev Hostomel
+UKKO,Zhytomyr Ozerne Air Base
+UKKV,Zhytomyr
+UKLH,Khmelnytskyi
+UKLI,Ivano-Frankivsk
+UKLL,Lviv
+UKLN,Chernivtsi
+UKLR,Rivne
+UKLU,Uzhhorod
+UKOH,Kherson
+UKON,Mykolaiv International Airport [CLOSED]
+UKOO,Odesa
+UKWW,Vinnitsa Vinnytsia/Gavyryshivka
+ULAA,Archangelsk Talagi
+ULAH,Arkhangelsk Vaskovo
+ULAL,Leshukonskoye
+ULAM,Naryan Mar
+ULAS,Solovetsky Islands Solovki
+ULDD,Amderma
+ULKK,Kotlas
+ULLI,St. Petersburg Pulkovo
+ULLK,Novgorod Krechevitsy Air Base
+ULLP,St. Petersburg Pushkin
+ULMM,Emperor Nicholas II Murmansk
+ULOL,Velikiye Luki
+ULOO,Princess Olga Pskov
+ULPB,Petrozavodsk
+ULPP,Petrozavodsk Peski Airfield
+ULWC,Cherepovets
+ULWU,Velikiy Ustyug
+ULWW,Vologda
+UMBB,Brest
+UMGG,Gomel
+UMII,Vitebsk Vostochny
+UMKK,Kaliningrad Khrabrovo
+UMMA,Baranavichi Air Base
+UMMG,Hrodna
+UMMS,Minsk National
+UMNB,Babruisk Air Base
+UMOO,Mogilev
+UNAA,Abakan
+UNBB,Barnaul Gherman Titov
+UNBG,Gorno-Altaysk
+UNEE,Alexei Leonov Kemerovo
+UNIB,Baykit
+UNII,Yeniseysk
+UNIP,Bor Podkamennaya Tunguska
+UNIS,Severo-Yeniseysk
+UNIT,Tura Mountain
+UNIW,Vanavara
+UNKL,Krasnoyarsk
+UNKM,Krasnoyarsk Cheremshanka
+UNKS,Achinsk
+UNKY,Kyzyl
+UNNE,Novosibirsk Yeltsovka
+UNNT,Novosibirsk Tolmachevo
+UNOO,Omsk Central
+UNOS,Omsk Severny
+UNSS,Strezhevoy
+UNTT,Tomsk Kamov
+UNWW,Novokuznetsk Spichenkovo
+UODD,Dikson
+UODN,Alexandra Land Nagurskoye Airfield
+UOHH,Khatanga
+UOIG,Svetlogorsk
+UOII,Igarka
+UOOO,Norilsk Alykel
+UOTT,Turukhansk
+URKA,Krasnyi Kurgan Anapa Vityazevo
+URKG,Gelendzhik
+URKK,Krasnodar Pashkovsky
+URMG,Akhmat Kadyrov Grozny
+URML,Makhachkala Uytash
+URMM,Mineralnyye Vody Mineralnye Vody
+URMN,Nalchik
+URMO,Vladikavkaz Beslan
+URMS,Sunzha Magas
+URMT,Stavropol Shpakovskoye
+UROD,Dudinka
+URRP,Rostov-on-Don Platov
+URRT,Taganrog Yuzhny
+URSS,Sochi
+URWA,Astrakhan Narimanovo Boris M. Kustodiev
+URWI,Elista
+URWW,Volgograd
+USCC,Kurchatov Chelyabinsk
+USCM,Magnitogorsk
+USDA,Sabetta
+USDB,Bovanenkovo
+USDD,Salekhard
+USDO,Tolka
+USHB,Berezovo
+USHH,Khanty-Mansiysk Khanty Mansiysk
+USHL,Lugovoy
+USHN,Nyagan
+USHQ,Beloyarskiy
+USHS,Sovetskiy
+USHU,Uray
+USII,Izhevsk
+USKK,Kirov Pobedilovo
+USMM,Nadym
+USMU,Novy Urengoy
+USNN,Nizhnevartovsk
+USPP,Perm
+USRK,Kogalym
+USRN,Nefteyugansk
+USRO,Noyabrsk
+USRR,Surgut
+USSK,Yekaterinburg Uktus
+USSS,Yekaterinburg Koltsovo
+USTJ,Tobolsk Remezov
+USTR,Tyumen Roshchino
+USUU,Kurgan
+UTAA,Ashgabat
+UTAK,Turkmenbaşy
+UTAM,Mary
+UTAN,Balkanabat
+UTAT,Daşoguz Dashoguz
+UTAV,Türkmenabat
+UTDD,Dushanbe
+UTDK,Kulob
+UTDL,Khujand
+UTDT,Bokhtar
+UUBA,Kostroma Sokerkino
+UUBC,Kaluga Grabtsevo
+UUBI,Ivanovo South
+UUBK,Rybinsk Staroselye
+UUBP,Bryansk
+UUBW,Moscow Zhukovsky
+UUDD,Moscow Domodedovo
+UUDL,Tunoshna Golden Ring Yaroslavl
+UUEE,Moscow Sheremetyevo
+UUEM,Tver Migalovo Air Base
+UUMB,Kubinka Air Base
+UUMT,Lukhovitsy Tretyakovo
+UUMU,Moscow Chkalovskiy Air Base
+UUOB,Belgorod
+UUOK,Kursk East
+UUOL,Lipetsk
+UUOO,Voronezh
+UUOT,Tambov Donskoye
+UUWW,Moscow Vnukovo
+UUYH,Ukhta
+UUYI,Inta
+UUYK,Vuktyl
+UUYP,Pechora
+UUYS,Usinsk
+UUYV,Izhma
+UUYW,Vorkuta
+UUYX,Ust-Tsylma
+UUYY,Syktyvkar
+UWGG,Nizhny Novgorod / Strigino
+UWKB,Bugulma
+UWKD,Kazan
+UWKE,Nizhnekamsk Begishevo
+UWKG,Kazan Borisoglebskoye
+UWKJ,Yoshkar-Ola
+UWKS,Cheboksary
+UWLL,Ulyanovsk Baratayevka
+UWLW,Cherdakly Ulyanovsk Vostochny
+UWOO,Orenburg Central
+UWOR,Orsk
+UWPP,Penza
+UWPS,Saransk
+UWSB,Balakovo
+UWSG,Saratov Gagarin
+UWUU,Ufa
+UWWB,Buguruslan Severny
+UWWG,Samara Bezymyanka Airfield
+UWWW,Samara Kurumoch
+UZFA,Andijan
+UZFF,Fergana
+UZFN,Namangan
+UZNN,Nukus
+UZNU,Urgench
+UZSA,Navoi
+UZSB,Bukhara
+UZSK,Karshi
+UZSS,Samarkand
+UZST,Termez
+UZTP,Tashkent-Khumo
+UZTT,Tashkent
+UZTZ,Zomin
+VAAH,Ahmedabad Sardar Vallabh Patel
+VAAK,Akola
+VAAM,Amravati
+VAAU,Aurangabad
+VABB,Mumbai Chhatrapati Shivaji Maharaj
+VABJ,Bhuj
+VABO,Vadodara
+VABP,Bhopal Raja Bhoj
+VABV,Bhavnagar
+VADN,Daman
+VADU,Diu
+VAGD,Gondia
+VAHS,Rajkot
+VAID,Indore Devi Ahilya Bai Holkar
+VAJB,Jabalpur
+VAJL,Jalgaon
+VAJM,Jamnagar
+VAKE,Kandla
+VAKP,Kolhapur
+VAKS,Keshod
+VALT,Latur Murod Kond
+VAND,Nanded
+VANM,Navi Mumbai
+VANP,Nagpur Dr. Babasaheb Ambedkar
+VAOZ,Nashik
+VAPO,Pune
+VAPR,Porbandar
+VARG,Ratnagiri
+VARK,Rajkot
+VASD,Kakadi Shirdi
+VASL,Solapur
+VASU,Surat
+VAUD,Udaipur Maharana Pratap
+VCBI,Bandaranaike International Colombo
+VCCA,Anuradhapura
+VCCB,Batticaloa
+VCCC,Colombo Ratmalana
+VCCG,Ampara
+VCCH,Polonnaruwa Town Hingurakgoda Air Force Base
+VCCJ,Jaffna
+VCCK,Galle Koggala
+VCCT,Trincomalee China Bay
+VCRI,Mattala Rajapaksa
+VDBG,Battambang
+VDDS,Ta Noun Dara Sakor
+VDPP,Phnom Penh
+VDRK,Ratanakiri
+VDSA,Siem Reap-Angkor
+VDSV,Preah Sihanouk Sihanouk
+VDTI,Phnom Penh Techo
+VEAB,Allahabad Prayagraj
+VEAN,Along
+VEAP,Ambikapur Maa Mahamaya
+VEAT,Agartala - Maharaja Bir Bikram
+VEAY,Faizabad Maharshi Valmiki
+VEBD,Siliguri Bagdogra
+VEBI,Shillong
+VEBN,Varanasi Lal Bahadur Shastri
+VEBS,Bhubaneswar Biju Patnaik
+VEBU,Bilaspur
+VECC,Kolkata Netaji Subhash Chandra Bose
+VECX,Kanpur
+VEDB,Dhanbad
+VEDG,Durgapur Kazi Nazrul Islam
+VEDH,Darbhanga
+VEDO,Deoghar
+VEGK,Gorakhpur
+VEGT,Guwahati Lokpriya Gopinath Bordoloi
+VEGY,Gaya
+VEHO,Itanagar Donyi Polo Hollongi
+VEHX,Jalpaiguri Hashimara Air Force Station
+VEIM,Imphal Bir Tikendrajit
+VEJH,Jharsuguda
+VEJR,Jagdalpur
+VEJS,Jamshedpur Sonari
+VEJT,Jorhat
+VEKI,Kushinagar
+VEKO,Khajuraho
+VEKR,Kailashahar
+VEKU,Silchar
+VELP,Aizawl Lengpui
+VELR,Lilabari North Lakhimpur
+VEMN,Dibrugarh
+VEMR,Dimapur
+VEMZ,Muzaffarpur
+VEPH,Panagarh Air Force Station
+VEPT,Patna Jay Prakash Narayan
+VERC,Ranchi Birsa Munda
+VERK,Rourkela
+VERP,Raipur Swami Vivekananda
+VERW,Rewa Airport, Chorhata, REWA
+VETZ,Tezpur
+VEUK,Bhawanipatna Utkela
+VEZO,Ziro
+VGBR,Barisal
+VGCB,Cox's Bazar
+VGEG,Chattogram Shah Amanat
+VGHS,Dhaka Hazrat Shahjalal
+VGIS,Ishurdi
+VGJR,Jashore Jessore
+VGRJ,Rajshahi Shah Makhdum
+VGSD,Saidpur
+VGSY,Sylhet Osmany
+VHHH,Hong Kong
+VHSK,Islands Shek Kong Air Base
+VHSS,Central and Western Shun Tak Heliport
+VIAG,Agra Airport / Agra Air Force Station
+VIAM,Ambala Air Force Station
+VIAR,Amritsar Sri Guru Ram Das Ji
+VIAX,Adampur
+VIBK,Bikaner Nal
+VIBR,Bhuntar Kullu Manali
+VIBT,Bhatinda Air Force Station
+VIBY,Bareilly Air Force Station
+VICG,Chandigarh Shaheed Bhagat Singh
+VIDD,New Delhi Safdarjung
+VIDN,Dehradun Jolly Grant
+VIDP,New Delhi Indira Gandhi
+VIDX,Ghaziabad Hindon Airport / Hindon Air Force Station
+VIGG,Kangra
+VIGR,Gwalior
+VIHR,Hisar Maharaja Agrasen
+VIHX,Halwara
+VIJO,Jodhpur
+VIJP,Jaipur
+VIJR,Jaisalmer
+VIJU,Jammu
+VIKG,Kishangarh Airport Ajmer
+VIKO,Kota
+VILD,Ludhiana
+VILH,Leh Kushok Bakula Rimpochee
+VILK,Lucknow Chaudhary Charan Singh
+VIMB,Moradabad
+VIND,Gautam Buddha Nagar Noida
+VIPK,Pathankot
+VIPT,Pantnagar
+VISA,Sirsa Air Force Station
+VISR,Srinagar
+VISV,Shravasti
+VIUX,Udhampur Air Force Station
+VLBK,Ton Phueng Bokeo
+VLLB,Luang Phabang
+VLLN,Luang Namtha
+VLOS,Oudomsay
+VLPS,Pakse
+VLSK,Savannakhet
+VLSN,Sam Neua
+VLVT,Vientiane Wattay
+VLXK,Xieng Khouang
+VMMC,Nossa Senhora do Carmo Macau
+VNBP,Bharatpur
+VNBW,Siddharthanagar Gautam Buddha
+VNCG,Bhadrapur
+VNDP,Dolpa
+VNDT,Silgadi Doti
+VNJL,Jumla
+VNJP,Janakpur
+VNJS,Jomsom
+VNKT,Kathmandu Tribhuvan
+VNLK,Lukla Tenzing-Hillary
+VNNG,Nepalgunj
+VNPK,Pokhara Domestic
+VNPR,Pokhara
+VNSI,Simara
+VNSK,Surkhet
+VNSL,Musikot Rukum Salle
+VNST,Simikot
+VNTJ,Taplejung
+VNTR,Tumling Tar
+VNVT,Biratnagar
+VOAT,Agatti
+VOBG,Bangalore HAL
+VOBI,Bellary
+VOBL,Kempegowda International Airport Bengaluru
+VOBM,Belgaum Belagavi
+VOBR,Bidar Airport / Bidar Air Force Station
+VOBZ,Vijayawada
+VOCB,Coimbatore
+VOCI,Kochi Cochin
+VOCL,Calicut
+VOCP,Kadapa
+VOCX,IAF Camp Car Nicobar Air Force Base
+VODG,Hyderabad Dundigul Air Force Academy
+VOGA,Mopa Manohar
+VOGB,Kalaburagi
+VOGO,Vasco da Gama Goa Dabolim
+VOHB,Hubballi
+VOHS,Hyderabad Rajiv Gandhi
+VOHY,Hyderabad Begumpet
+VOKN,Kannur
+VOKU,Orvakal Kurnool
+VOMD,Madurai
+VOML,Mangaluru
+VOMM,Chennai
+VOMY,Mysore
+VOPB,Port Blair Veer Savarkar International Airport / INS Utkrosh
+VOPC,Puducherry Pondicherry
+VOPN,Puttaparthi Sri Sathya Sai
+VORY,Madhurapudi Rajahmundry
+VOSH,Shimoga Rashtrakavi Kuvempu
+VOSM,Salem
+VOSR,Chipi Sindhudurg
+VOTK,Vagaikulam Tuticorin
+VOTP,Tirupati
+VOTR,Tiruchirappalli
+VOTV,Thiruvananthapuram
+VOVI,Visakhapatnam Alluri Sitarama Raju International Airport (Vizag)
+VOVZ,INS Dega Airport (visakhapatnam international airport)
+VQBT,Jakar Bathpalathang
+VQGP,Gelephu
+VQPR,Paro
+VQTY,Yongphulla
+VRAH,Hoarafushi
+VRBK,Kulhudhuffushi
+VRCF,Funadhoo
+VRDA,Noonu Atoll Maafaru
+VRMD,Baa Atoll Dharavandhoo
+VRMG,Gan
+VRMH,Haa Dhaalu Atoll Hanimaadhoo
+VRMK,Kadhdhoo
+VRMM,Malé Velana
+VRMO,Huvadhu Atoll Kooddoo
+VRMT,Huvadhu Atoll Kaadedhdhoo
+VRMV,Villa International Airport Maamigili
+VRNT,Thimarafushi
+VRQF,Faresmaathodaa Faresmaathoda
+VRQM,Maavaarulu Maavaarulaa
+VTBD,Bangkok Don Mueang
+VTBK,Nakhon Pathom Kamphaeng Saen
+VTBL,Lop Buri Khok Kathiam
+VTBO,Laem Ngop Trat
+VTBS,Bangkok Suvarnabhumi
+VTBU,U-Tapao–Rayong–Pattaya
+VTCC,Chiang Mai
+VTCH,Mae Hong Son
+VTCL,Lampang
+VTCN,Nan
+VTCO,Lamphun
+VTCP,Phrae
+VTCT,Mae Fah Luang - Chiang Rai
+VTPB,Phetchabun
+VTPH,Hua Hin
+VTPI,Takhli Royal Thai Air Force Base
+VTPM,Mae Sot
+VTPO,Sukhothai
+VTPP,Phitsanulok
+VTPT,Tak
+VTSB,Surat Thani
+VTSC,Narathiwat
+VTSE,Chumphon
+VTSF,Nakhon Si Thammarat
+VTSG,Krabi
+VTSH,Songkhla
+VTSK,Pattani
+VTSM,Na Thon Samui
+VTSN,Nakhon Si Thammarat Cha Eian
+VTSP,Phuket
+VTSR,Ranong
+VTSS,Hat Yai
+VTST,Trang
+VTSY,Betong
+VTUD,Udon Thani
+VTUI,Sakon Nakhon
+VTUJ,Surin
+VTUK,Khon Kaen
+VTUL,Loei
+VTUO,Buriram Buri Ram
+VTUQ,Chaloem Phra Kiat Nakhon Ratchasima
+VTUU,Ubon Ratchathani
+VTUV,Roi Et
+VTUW,Nakhon Phanom
+VVBM,Buon Ma Thuot
+VVCA,Tam Nghĩa Chu Lai
+VVCI,Haiphong Cat Bi
+VVCM,Ca Mau City Cà Mau
+VVCR,Nha Trang/nha Trang aiurportCam Ranh Cam Ranh International Airport / Cam Ranh Air Base
+VVCS,Con Dao
+VVCT,Can Tho
+VVDB,Dien Bien Phu
+VVDH,Dong Hoi
+VVDL,Da Lat Lien Khuong
+VVDN,Da Nang
+VVGL,Hanoi Gia Lam Air Base
+VVLT,Ho Chi Minh City Long Thanh International Airport (Under Construction)
+VVNB,Hanoi Noi Bai
+VVPB,Huế Phu Bai
+VVPC,Quy Nohn Phu Cat
+VVPK,Pleiku
+VVPQ,Phu Quoc Island Phú Quốc
+VVRG,Rach Gia
+VVTH,Tuy Hoa Dong Tac
+VVTS,Ho Chi Minh City Tan Son Nhat
+VVTX,Thanh Hóa Tho Xuan
+VVVD,Van Don
+VVVH,Vinh
+VYBG,Nyaung U Bagan
+VYBM,Banmaw
+VYDW,Dawei
+VYHH,Heho
+VYKG,Kengtung
+VYKI,Kanti
+VYKP,Kyaukpyu
+VYKT,Kawthoung
+VYLK,Loikaw
+VYLS,Lashio
+VYMD,Mandalay
+VYME,Mkeik Myeik
+VYMK,Myitkyina
+VYML,Meiktila Air Base
+VYMM,Mawlamyine
+VYMO,Momeik
+VYMS,Mong Hsat
+VYMW,Magway
+VYNP,Myitkyina Nampong Air Base
+VYNS,Namsang
+VYNT,Naypyitaw Nay Pyi Taw
+VYPN,Pathein
+VYPT,Putao
+VYST,Meiktila Shante Air Base
+VYSW,Sittwe
+VYTD,Thandwe
+VYTL,Tachileik
+VYYY,Yangon
+WAAA,Makassar Sultan Hasanuddin
+WABB,Biak Frans Kaisiepo
+WABI,Nabire Douw Aturure
+WABO,Serui Stevanus Rumbewas
+WADB,Bima Sultan Muhammad Salahuddin
+WADD,Kuta, Badung Denpasar I Gusti Ngurah Rai
+WADE,Gerokgak, Buleleng Lieutenant Colonel Wisnu Airfield
+WADL,Mataram Lombok
+WADS,Sumbawa Besar Sultan Muhammad Kaharuddin III
+WADY,Rogojampi, Banyuwangi Banyuwangi
+WAEE,Ternate Sultan Babullah
+WAEW,Gotalalamo-Morotai Island Pitu
+WAFB,Toraja
+WAFD,Bua - Palopo Lagaligo
+WAFF,Palu Mutiara - SIS Al-Jufrie
+WAFL,Toli Toli-Celebes Island Sultan Bantilan
+WAFO,Morowali Maleo
+WAFP,Poso-Celebes Island Kasiguncu
+WAFU,Tojo Una-Una Tanjung Api
+WAFW,Luwok Syukuran Aminuddin Amir
+WAFY,Buol - Pogogul
+WAGB,Muara Teweh Haji Muhammad Sidik
+WAGD,Tanjung Selor-Borneo Island Tanjung Harapan
+WAGF,Seruyan Kuala Pembuang
+WAGG,Palangkaraya Tjilik Riwut
+WAGI,Pangkalanbun Iskandar
+WAGS,Sampit (H.Asan)
+WAGT,Tumbang Samba-Borneo Island Tumbang Samba
+WAHH,Yogyakarta Adisutjipto
+WAHI,Yogyakarta
+WAHL,Cilacap Tunggul Wulung
+WAHQ,Surakarta Adisoemarmo
+WAHS,Semarang Jenderal Ahmad Yani
+WAHU,Karimunjawa Dewadaru
+WAJJ,Sentani Dortheys Hiyo Eluay
+WAJK,Kiwirok Airstrip
+WAJO,Oksibil
+WAJV,Iwur Airstrip
+WAJW,Okyap Airstrip
+WAKK,Merauke Mopah
+WAKT,Tanah Merah
+WALC,Bontang-Borneo Island LNG Badak
+WALJ,Datadawai-Borneo Island Datadawai
+WALK,Nusantara
+WALL,Balikpapan Sultan Aji Muhammad Sulaiman Sepinggan
+WALS,Samarinda Aji Pangeran Tumenggung Pranoto
+WAMG,Gorontalo Jalaluddin
+WAMH,Tabukan Utara, Sangihe Islands Naha
+WAMI,Lolak Bolaang Mongondow
+WAMM,Manado Sam Ratulangi
+WAOC,Batu Licin Bersujud
+WAOK,Stagen Gusti Syamsir Alam
+WAON,Tanta-Tabalong Warukin
+WAOO,Banjarbaru Syamsudin Noor
+WAPF,Langgur Karel Sadsuitubun
+WAPM,Tiakur Jos Orno Imsula
+WAPN,Namniwel
+WAPP,Ambon Pattimura
+WAPS,Saumlaki-Yamdena Island Mathilda Batlayeri
+WAQH,Long Rungan
+WAQJ,Long Bawan Yuvai Semaring
+WAQL,Long Apung-Borneo Island Long Apung
+WAQM,Malinau Robert Atty Bessing
+WAQQ,Tarakan Juwata International Airport / Suharnoko Harbani AFB
+WAQT,Tanjung Redeb - Borneo Island Kalimarau
+WARA,Malang Abdul Rachman Saleh
+WARD,Kediri Dhoho
+WARE,Jember Notohadinegoro
+WARR,Surabaya Juanda
+WASF,Fakfak
+WASK,Kaimana Utarom
+WASN,Waisai Marinda
+WASO,Babo
+WASS,Sorong Domine Eduard Osok
+WATA,Atambua AA Bere Tallo (Haliwen)
+WATC,Waioti Frans Xavier Seda
+WATE,H. Hasan Aroeboesman (Ende)
+WATG,Satar Tacik, Manggarai Frans Sales Lega
+WATK,Radamata Tambolaka
+WATL,Tiwatobi Larantuka Gewayentana
+WATM,Kabola Alor Island - Mali
+WATO,Labuan Bajo, Manggarai Barat Komodo
+WATR,Ba'a - Rote Island David Constantijn Saudale
+WATT,Kupang El Tari
+WATU,Waingapu-Sumba Island Umbu Mehang Kunda
+WAUU,Manokwari Rendani
+WAVB,Bokondini
+WAVD,Nop Goliat Dekai
+WAVV,Wamena
+WAWD,Wangi-wangi Island Matahora
+WAWH,Benteng Selayar - Haji Aroeppala
+WAWP,Kolaka Sangia Nibandera
+WAWW,Kendari Haluoleo
+WAYY,Timika Mozes Kilangin
+WBGB,Bintulu
+WBGF,Long Datih Long Lellang
+WBGG,Kuching
+WBGI,Long Seridan
+WBGJ,Limbang
+WBGK,Mukah
+WBGM,Marudi
+WBGQ,Bakalalan
+WBGR,Miri
+WBGS,Sibu
+WBGW,Lawas
+WBGZ,Bario
+WBKD,Lahad Datu
+WBKK,Kota Kinabalu
+WBKL,Labuan
+WBKM,Tomanggong
+WBKS,Sandakan
+WBKT,Kudat
+WBKW,Tawau
+WBMU,Mulu
+WBSB,Bandar Seri Begawan Brunei
+WIBB,Pekanbaru Sultan Syarif Kasim II International Airport / Roesmin Nurjadin AFB
+WIBD,Dumai Pinang Kampai
+WIBJ,Rengat-Sumatra Island Japura
+WICA,Kertajati
+WICC,Bandung Husein Sastranegara
+WICN,Cijulang Nusawiru
+WIDD,Batam Hang Nadim
+WIDN,Tanjung Pinang-Bintan Island Raja Haji Fisabilillah
+WIDO,Ranai-Natuna Besar Island Ranai
+WIEB,Sipura Island Mentawai
+WIEE,Padang Minangkabau
+WIGG,Bengkulu Fatmawati Soekarno
+WIHH,Jakarta Halim Perdanakusuma
+WIII,Jakarta Soekarno-Hatta
+WIJB,Muara Bungo
+WIJI,Sungai Penuh Departi Parbo
+WIJJ,Jambi Sultan Thaha
+WIKK,Pangkal Pinang Depati Amir
+WIKT,Tanjung Pandan H A S Hanandjoeddin
+WILL,Bandar Lampung Radin Inten II
+WIMA,Lhok Seumawe-Sumatra Island Malikus Saleh
+WIMB,Gunungsitoli Binaka
+WIME,Padang Sidempuan Aek Godang
+WIMI,Singkil Syekh Hamzah Fansyuri
+WIMK,Medan Soewondo Air Force Base
+WIML,Lubang Lasikin
+WIMM,Beringin Kualanamu
+WIMN,Siborong-Borong Silangit
+WIMO,Pulau-Pulau Batu Lasondre
+WIMS,Sibolga Dr. Ferdinand Lumban Tobing
+WIMU,Kutacane Alas Leuser
+WIOG,Nanga Pinoh-Borneo Island Nanga Pinoh
+WIOK,Ketapang Rahadi Osman
+WIOO,Pontianak Supadio
+WIOP,Putussibau-Borneo Island Pangsuma
+WIOS,Sintang Tebelian
+WIPP,Palembang Sultan Mahmud Badaruddin II
+WIPQ,Talang Gudang-Sumatra Island Pendopo
+WIPU,Muko Muko
+WITC,Kuala Pesisir Cut Nyak Dhien
+WITK,Takengon Rembele
+WITL,Lhok Sukon-Sumatra Island Lhok Sukon
+WITT,Banda Aceh Sultan Iskandar Muda
+WMAP,Kluang
+WMBT,Tioman Island Tioman
+WMKA,Alor Satar Sultan Abdul Halim
+WMKB,RMAF Butterworth Air Base
+WMKC,Kota Baharu Sultan Ismail Petra
+WMKD,Kuantan
+WMKE,Kerteh
+WMKI,Ipoh Sultan Azlan Shah
+WMKJ,Johor Bahru Senai
+WMKK,Sepang Kuala Lumpur
+WMKL,Langkawi
+WMKM,Malacca
+WMKN,Kuala Terengganu Sultan Mahmud
+WMKP,Penang
+WMPA,Pangkor Island Pulau Pangkor
+WMSA,Subang Sultan Abdul Aziz Shah
+WPDB,Suai Commander in Chief of FALINTIL, Kay Rala Xanana Gusmão,
+WPDL,Dili Presidente Nicolau Lobato
+WPEC,Baucau
+WPOC,Oecussi-Ambeno Oecusse Route of the Sandalwood
+WSAC,Singapore Changi Air Base (East)
+WSAG,Sembawang Air Base
+WSAP,Paya Lebar Air Base
+WSAT,Western Water Catchment Tengah Air Base
+WSSL,Seletar
+WSSS,Singapore Changi
+XRMU,Grozny Khankala Air Base
+XRWL,Kamyshin Lebyazhye Air Base
+YABA,Albany
+YAMB,RAAF Base Amberley
+YARA,Ararat
+YARM,Armidale
+YAUR,Aurukun
+YAYE,Yulara Ayers Rock Connellan
+YBAR,Barcaldine
+YBAS,Alice Springs
+YBAU,Badu Island
+YBBN,Brisbane
+YBCG,Gold Coast
+YBCK,Blackall
+YBCS,Cairns
+YBCV,Charleville
+YBDG,Bendigo
+YBDV,Birdsville
+YBHI,Broken Hill
+YBHM,Hamilton Island
+YBIE,Bedourie
+YBKE,Bourke
+YBKT,Burketown
+YBLA,Benalla
+YBLN,Busselton Margaret River
+YBMA,Mount Isa
+YBMK,Mackay
+YBNA,Ballina Byron Gateway
+YBNS,Bairnsdale
+YBOI,Boigu Island
+YBOK,Oakey Army Aviation Centre
+YBOU,Boulia
+YBPN,Proserpine Whitsunday Coast
+YBRK,Rockhampton
+YBRM,Broome
+YBRN,Balranald
+YBRW,Brewarrina
+YBSU,Maroochydore Sunshine Coast
+YBTH,Bathurst
+YBTI,Wurrumiyanga Bathurst Island
+YBTL,Townsville Airport / RAAF Base Townsville
+YBTR,Blackwater
+YBUD,Bundaberg
+YBWP,Weipa
+YBWW,Toowoomba Wellcamp
+YCAR,Carnarvon
+YCBA,Cobar
+YCBB,Coonabarabran
+YCBP,Coober Pedy
+YCCA,Chinchilla
+YCCT,Coconut Island
+YCCY,Cloncurry
+YCDU,Ceduna
+YCEE,Cleve
+YCFS,Coffs Harbour
+YCHK,Christmas Creek Mine Christmas Creek
+YCIN,Derby RAAF Base Curtin
+YCKN,Cooktown
+YCMT,Clermont
+YCMU,Cunnamulla
+YCNM,Coonamble
+YCOE,Coen
+YCOM,Cooma Snowy Mountains
+YCOR,Corowa
+YCRG,Corryong
+YCTM,Cootamundra
+YCWR,Cowra
+YDBI,Dirranbandi
+YDBY,Derby
+YDLQ,Deniliquin
+YDMG,Doomadgee
+YDNI,Darnley Island
+YDPO,Devonport
+YDYS,Dysart
+YECH,Echuca
+YELD,Elcho Island
+YEML,Emerald
+YESP,Esperance
+YEWA,Eliwana
+YFBS,Forbes
+YFLI,Whitemark Flinders Island
+YFRT,Forrest
+YFTZ,Fitzroy Crossing
+YGDH,Gunnedah
+YGEL,Moonyoonooka Geraldton
+YGFN,Grafton Clarence Valley
+YGLA,Gladstone
+YGLB,Goulburn
+YGLI,Glen Innes
+YGPT,Pirlangimpi Garden Point
+YGRM,Cosmo Newbery Gruyere
+YGTE,Groote Eylandt
+YGTH,Griffith
+YHAY,Hay
+YHBA,Hervey Bay
+YHID,Horn Island
+YHLC,Halls Creek
+YHML,Hamilton
+YHOO,Lajamanu Hooker Creek
+YHOT,Mount Hotham
+YHPN,Hopetoun
+YHSM,Horsham
+YHUG,Hughenden
+YIVL,Inverell
+YJLC,Julia Creek
+YKAR,Karara
+YKBR,Kalbarri
+YKDD,Gudai Darri Mine
+YKER,Kerang
+YKII,King Island
+YKKG,Kalkgurung
+YKMB,Karumba
+YKMP,Kempsey
+YKOW,Kowanyama
+YKRY,Kingaroy
+YKSC,Kingscote
+YKUB,Kubin Island
+YLEC,Leigh Creek
+YLEO,Leonora
+YLEV,Lake Evella
+YLHI,Lord Howe Island
+YLHR,Lockhart River
+YLIS,Lismore
+YLRD,Lightning Ridge
+YLRE,Longreach
+YLST,Leinster
+YLTN,Laverton
+YLTV,Morwell Latrobe Valley
+YMAA,Mabuiag Island
+YMAE,Murray Island
+YMAV,Geelong/Melbourne Melbourne Avalon
+YMAY,East Albury Albury
+YMBA,Mareeba
+YMDG,Mudgee
+YMEK,Meekatharra
+YMEN,Essendon Fields Melbourne Essendon
+YMER,Merimbula
+YMES,RAAF Base East Sale
+YMGB,Milingimbi Island Milingimbi
+YMGD,Maningrida
+YMHB,Hobart
+YMHU,McArthur River Mine
+YMIA,Mildura
+YMLT,Launceston
+YMMB,Melbourne Moorabbin
+YMML,Melbourne
+YMNE,Mount Keith
+YMOG,Mount Magnet
+YMOR,Moree
+YMRB,Moranbah
+YMRE,Marree
+YMRY,Moruya
+YMTG,Mount Gambier
+YMTI,Mornington Island
+YNAR,Narrandera
+YNBR,Narrabri
+YNGU,Roper River Ngukurr
+YNKR,Nackeroo Airfield
+YNPE,Bamaga Northern Peninsula
+YNRM,Narromine
+YNTN,Normanton
+YNWN,Newman
+YOLD,Olympic Dam
+YORG,Orange
+YPAD,Adelaide
+YPAG,Port Augusta
+YPAM,Palm Island
+YPBO,Paraburdoo
+YPCC,West Island Cocos (Keeling) Islands
+YPDN,Darwin International Airport / RAAF Darwin
+YPEA,Bullsbrook RAAF Base Pearce
+YPED,Adelaide RAAF Base Edinburgh
+YPGV,Nhulunbuy Gove
+YPIR,Port Pirie
+YPJT,Perth Jandakot
+YPKA,Karratha
+YPKG,Broadwood Kalgoorlie Boulder
+YPKS,Parkes
+YPKT,Wadeye Port Keats
+YPKU,East Kimberley Regional (Kununurra)
+YPLC,Port Lincoln
+YPLM,Exmouth Learmonth
+YPMH,Mount Eba Prominent Hill
+YPMP,Pormpuraaw
+YPMQ,Port Macquarie
+YPOD,Portland
+YPPD,Port Hedland
+YPPH,Perth
+YPTN,Tindal
+YPXM,Flying Fish Cove Christmas Island
+YQLP,Quilpie
+YREN,Renmark
+YRMD,Richmond
+YRNG,Ramingining
+YROM,Roma
+YSBK,Sydney Bankstown
+YSCB,Canberra
+YSCN,Cobbitty Camden
+YSDU,Dubbo City
+YSGE,St George
+YSHK,Denham Shark Bay
+YSHL,Albion Park Rail Shellharbour
+YSHT,Shepparton
+YSII,Saibai Island
+YSMI,Smithton
+YSNF,Burnt Pine Norfolk Island
+YSNK,Milikapiti Snake Bay
+YSNW,Nowra Hill Naval Air Station Nowra - HMAS Albatross
+YSRI,RAAF Base Richmond
+YSSY,Sydney Kingsford Smith
+YSTW,Tamworth
+YSWG,Forest Hill Wagga Wagga
+YSWH,Swan Hill
+YSWL,Stawell
+YSWS,Western Sydney International (Nancy-Bird Walton)
+YTEF,Telfer
+YTEM,Temora
+YTGM,Thargomindah
+YTIB,Tibooburra
+YTMU,Tumut Aerodrome
+YTNG,Biloela Thangool
+YTNK,Tennant Creek
+YTRE,Taree
+YWBS,Sue Islet Warraber Island
+YWDH,Windorah
+YWGT,Laceby Wangaratta
+YWHA,Whyalla
+YWKB,Warracknabeal
+YWLG,Walgett
+YWLM,Williamtown Newcastle
+YWLU,Wiluna
+YWRN,Warren
+YWSL,West Sale
+YWTN,Winton
+YWWL,West Wyalong
+YWYY,Burnie Wynyard
+YYKI,Yorke Island
+YYMI,Yam Island
+YYNG,Young
+ZBAA,Beijing Capital
+ZBAD,Beijing Daxing
+ZBAL,Alxa Left Banner Bayanhot
+ZBAR,Alxa Right Banner Badanjilin
+ZBBB,Beijing Xijiao
+ZBCD,Chengde Puning
+ZBCF,Chifeng Yulong
+ZBCZ,Changzhi Wangcun
+ZBDH,Qinhuangdao Beidaihe
+ZBDS,Ordos Ejin Horo
+ZBDT,Datong Yungang
+ZBER,Erenhot Saiwusu
+ZBES,Arxan Yi'ershi
+ZBHD,Handan
+ZBHH,Hohhot Shengle
+ZBHZ,Holingol Huolinhe
+ZBLA,Hulunbuir Hailar
+ZBLF,Linfen Yaodu
+ZBLL,Lüliang Dawu
+ZBMZ,Manzhouli Xijiao
+ZBNJ,Beijing Nanjiao
+ZBOW,Baotou Donghe
+ZBSG,Shuozhou Zirun
+ZBSJ,Shijiazhuang Zhengding
+ZBSN,Tangshan Sannühe
+ZBTJ,Tianjin Binhai
+ZBTL,Tongliao
+ZBUC,Ulanqab Jining
+ZBUH,Wuhai
+ZBUL,Ulanhot Yilelite
+ZBUT,Ruad Zhongqi Hailiutu
+ZBXH,Xilinhot
+ZBXJ,[Duplicate] Beijing Xijiao
+ZBXZ,Xinzhou Wutaishan
+ZBYC,Yuncheng Yanhu
+ZBYN,Taiyuan Wusu
+ZBYZ,Bayannur Tianjitai
+ZBZJ,Zhangjiakou Ningyuan
+ZBZL,Zhalantun Genghis Khan
+ZGBH,Beihai Fucheng
+ZGBS,Baise (Bose) Bama
+ZGCD,Changde Taohuayuan
+ZGCJ,Huaihua Zhijiang
+ZGCZ,Chenzhou Beihu
+ZGDY,Zhangjiajie Hehua
+ZGFS,Foshan Shadi
+ZGGG,Guangzhou Baiyun
+ZGHA,Changsha Huanghua
+ZGHC,Hechi Jinchengjiang
+ZGHY,Hengyang Nanyue
+ZGHZ,Huizhou Pingtan
+ZGKL,Guilin Liangjiang
+ZGLG,Yongzhou Lingling
+ZGMX,Meizhou Meixian Changgangji
+ZGNN,Nanning Wuxu
+ZGOW,Jieyang Chaoshan
+ZGSD,Zhuhai Jinwan
+ZGSG,Shaoguan Danxia
+ZGSY,Shaoyang Wugang
+ZGSZ,Shenzhen Bao'an
+ZGWZ,Tangbu Wuzhou Xijiang
+ZGXX,Xiangxi Biancheng
+ZGYL,Yulin Fumian
+ZGYY,Yueyang Sanhe
+ZGZH,Liuzhou Bailian Airport / Bailian Air Base
+ZGZJ,Zhanjiang Wuchuan
+ZHCC,Zhengzhou Xinzheng
+ZHEC,Ezhou Huahu
+ZHES,Enshi Xujiaping
+ZHGH,Xiangyang Guangzhou MR Air Base / Guanghua
+ZHHH,Wuhan Tianhe
+ZHJZ,Jingzhou Shashi
+ZHLY,Luoyang Beijiao
+ZHNY,Nanyang Jiangying
+ZHQQ,Anyang Hongqiqu
+ZHSN,Shennongjia Hongping
+ZHSY,Shiyan Wudangshan
+ZHXF,Xiangyang Liuji
+ZHXY,Xinyang Minggang
+ZHYC,Yichang Sanxia
+ZJHK,Haikou Meilan
+ZJQH,Qionghai Bo'ao
+ZJSY,Sanya Phoenix
+ZKHM,Hoemun-ri Orang (Chongjin)
+ZKPY,Pyongyang Sunan
+ZKSC,Sunchon Air Base
+ZKSD,Sŏndŏng-ni Sondok
+ZKWS,Wonsan Kalma
+ZLAK,Ankang Fuqiang
+ZLDH,Dunhuang Mogao
+ZLDL,Haixi Delingha
+ZLGL,Golog Maqên
+ZLGM,Golmud
+ZLGY,Guyuan Liupanshan
+ZLHB,Haibei Qilian
+ZLHN,Hainanzhou Gonghe
+ZLHX,Mengnai Huatugou
+ZLHZ,Hanzhong Chenggu
+ZLIC,Yinchuan Hedong
+ZLJC,Jinchang Jinchuan
+ZLJQ,Jiayuguan
+ZLLL,Lanzhou Zhongchuan
+ZLLN,Longnan Chengzhou
+ZLQY,Qingyang Xifeng
+ZLSN,Xi'an Xiguan
+ZLTS,Tianshui Maijishan
+ZLXH,Gannan Xiahe
+ZLXN,Haidong Xining Caojiabao
+ZLXY,Xi'an Xianyang
+ZLYA,Yan'an Nanniwan
+ZLYL,Yulin Yuyang
+ZLYS,Yushu Batang
+ZLZW,Zhongwei Shapotou
+ZLZY,Zhangye Ganzhou
+ZMAH,Arvaikheer
+ZMAT,Altai
+ZMBH,Bayankhongor
+ZMBN,Bulgan
+ZMBU,Baruun Urt
+ZMCD,Choibalsan
+ZMCK,Ulaanbaatar Chinggis Khaan
+ZMDN,Uliastai Donoi
+ZMDZ,Dalanzadgad
+ZMKD,Khovd
+ZMMG,Mandalgobi
+ZMMN,Mörön
+ZMUB,Ulaanbaatar Buyant-Ukhaa
+ZMUG,Ulaangom
+ZMUL,Ölgii Mongolei
+ZPBS,Baoshan Yunrui
+ZPCW,Lincang Cangyuan Washan
+ZPDL,Dali Fengyi
+ZPDQ,Diqing Shangri-La
+ZPJH,Jinghong Xishuangbanna Gasa
+ZPJM,Pu'er Lancang Jingmai
+ZPLC,Lincang Boshang
+ZPLJ,Lijiang Sanyi
+ZPMS,Dehong Mangshi
+ZPNL,Ninglang Luguhu
+ZPPP,Kunming Changshui
+ZPSM,Pu'er Simao
+ZPTC,Baoshan Tengchong Tuofeng
+ZPWS,Wenshan Puzhehei
+ZPYM,Chuxiong Yuanmou Air Base
+ZPZT,Zhaotong Zhaoyang
+ZSAM,Xiamen Gaoqi
+ZSAQ,Anqing Tianzhushan Airport / Anqing North Air Base
+ZSBA,Bengbu Tenghu
+ZSBB,Bengbu Renheji
+ZSCG,Changzhou Benniu
+ZSCN,Nanchang Changbei
+ZSDY,Dongying Shengli
+ZSFY,Yingzhou, Fuyang Fuyang Xiguan
+ZSFZ,Fuzhou Changle
+ZSGS,Ji'an Jinggangshan
+ZSGZ,Ganzhou Huangjin
+ZSHC,Hangzhou Xiaoshan
+ZSHZ,Heze Mudan
+ZSJD,Jingdezhen Luojia
+ZSJG,Jining Da'an
+ZSJH,Chizhou Jiuhuashan
+ZSJJ,Jiujiang Lushan
+ZSJN,Jinan Yaoqiang
+ZSJU,Quzhou
+ZSJX,Xiuzhou, Hangzhou Jiaxing Nanhu
+ZSLG,Lianyungang Huaguoshan
+ZSLO,Longyan Liancheng Guanzhishan
+ZSLQ,Taizhou Luqiao
+ZSLY,Linyi Qiyang
+ZSNB,Ningbo Lishe
+ZSNJ,Nanjing Lukou
+ZSNT,Nantong Xingdong
+ZSOF,Hefei Xinqiao
+ZSPD,Shanghai Pudong
+ZSQD,Qingdao Jiaodong
+ZSQZ,Quanzhou Jinjiang
+ZSRG,Rugao Air Base
+ZSRZ,Rizhao Shanzihe
+ZSSH,Huai'an Lianshui
+ZSSM,Sanming Shaxian
+ZSSR,Shangrao Sanqingshan
+ZSSS,Shanghai Hongqiao
+ZSSZ,Suzhou Guangfu
+ZSTX,Huangshan Tunxi
+ZSWA,Wuhu Xuanzhou
+ZSWF,Weifang Nanyuan
+ZSWH,Weihai Dashuibo
+ZSWX,Wuxi Sunan Shuofang
+ZSWY,Nanping Wuyishan
+ZSWZ,Wenzhou Longwan
+ZSXZ,Xuzhou Guanyin
+ZSYA,Yangzhou Taizhou
+ZSYC,Yichun Mingyueshan
+ZSYN,Yancheng Nanyang
+ZSYT,Yantai Penglai
+ZSYW,Yiwu/Jinhua Yiwu
+ZSZF,Zaozhuang Yiyun
+ZSZS,Zhoushan Putuoshan
+ZUAL,Shiquanhe Ngari Gunsa
+ZUAS,Anshun Huangguoshu
+ZUBD,Qamdo Bangda
+ZUBJ,Bijie Feixiong
+ZUBZ,Bazhong Enyang
+ZUCK,Chongqing Jiangbei
+ZUDA,Dazhou Jinya
+ZUDC,Garzê Daocheng Yading
+ZUDJ,Tongren Dejiang Airport (Under Construction)
+ZUDR,Xigazê Shigatse Tingri
+ZUDX,Dazhou Dachuan
+ZUGH,Deyang Guanghan
+ZUGU,Guangyuan Panlong
+ZUGY,Guiyang Longdongbao
+ZUGZ,Garzê Garze Gesar
+ZUHY,Ngawa Hongyuan
+ZUJZ,Ngawa Jiuzhai Huanglong
+ZUKD,Garzê Kangding
+ZUKJ,Kaili Huangping
+ZULA,Nanchong Langzhong Gucheng
+ZULB,Qiannan Libo
+ZULS,Shannan Lhasa Gonggar
+ZULZ,Luzhou Yunlong
+ZUMT,Zunyi Maotai
+ZUMY,Mianyang Nanjiao
+ZUNC,Nanchong Gaoping
+ZUNP,Liping
+ZUNZ,Nyingchi Mainling
+ZUPL,Burang Town Ali Pulan
+ZUPS,Liupanshui Yuezhao
+ZUQJ,Qianjiang Wulingshan
+ZURK,Xigazê Xigaze Peace Airport / Shigatse Air Base
+ZUSH,Shannan Longzi
+ZUTF,Chengdu Tianfu
+ZUTR,Tongren Fenghuang
+ZUUU,Chengdu Shuangliu
+ZUWL,Wulong Chongqing Xiannüshan
+ZUWS,Chongqing Wushan
+ZUWX,Wanzhou Wuqiao
+ZUXC,Liangshan Xichang Qingshan
+ZUYB,Yibin Wuliangye
+ZUYI,Xingyi Wanfenglin
+ZUZH,Panzhihua Bao'anying
+ZUZY,Zunyi Xinzhou
+ZWAK,Aksu Hongqipo
+ZWAL,Aral Tarim
+ZWAT,Altay Xuedu
+ZWBL,Bole Alashankou
+ZWCM,Qiemo Yudu
+ZWFY,Fuyun Koktokay
+ZWHJ,Hejing Bayinbuluke
+ZWHM,Hami
+ZWHZ,Shihezi Huayuan
+ZWKC,Kuqa Qiuci
+ZWKL,Korla Licheng
+ZWKM,Karamay
+ZWKN,Burqin Kanas
+ZWLK,Barkol Dahe
+ZWNL,Xinyuan Nalati
+ZWQT,Qitai Jiangbulake
+ZWRQ,Ruoqiang Town Ruoqiang Loulan
+ZWSC,Shache
+ZWSH,Kashgar Laining
+ZWSS,Shanshan
+ZWTC,Tacheng Qianquan
+ZWTK,Tashikuergan Hongqilafu
+ZWTL,Turpan Jiaohe
+ZWTN,Hotan
+ZWTS,Tumxuk Tangwangcheng
+ZWWW,Ürümqi Tianshan
+ZWYN,Ili Yining
+ZWYT,Hotan Yutian Wanfang
+ZWZS,Zhaosu Tianma
+ZYAS,Anshan Teng'ao Airport / Anshan Air Base
+ZYBA,Baicheng Chang'an
+ZYBS,Changbaishan
+ZYCC,Changchun Longjia
+ZYCH,Dalian Changhai Dachangshandao
+ZYCY,Shuangta, Chaoyang Chaoyang
+ZYDD,Dandong Langtou
+ZYDQ,Daqing Sartu
+ZYDU,Heihe Wudalianchi Dedu
+ZYFY,Fuyuan Dongji
+ZYHB,Harbin Taiping
+ZYHE,Heihe Aihui
+ZYJD,Jiagedaqi Daxing'anling Elunchun
+ZYJM,Jiamusi Songjiang
+ZYJS,Jiansanjiang Shidi
+ZYJX,Jixi Xingkaihu
+ZYJZ,Jinzhou Bay
+ZYLD,Yichun Lindu
+ZYMD,Mudanjiang Hailang
+ZYMH,Mohe Gulian
+ZYQQ,Qiqihar Sanjiazi
+ZYSQ,Qian Gorlos Mongol Autonomous County Songyuan Chaganhu
+ZYTL,Dalian Zhoushuizi
+ZYTN,Tonghua Sanyuanpu
+ZYTX,Shenyang Taoxian
+ZYXC,Huludao Xingcheng Air Base
+ZYYJ,Yanji Chaoyangchuan
+ZYYK,Yingkou Lanqi
+ZYYY,Dadong, Shenyang Shenyang Dongta
