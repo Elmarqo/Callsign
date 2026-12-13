@@ -13,8 +13,8 @@ class SimBriefTest {
     @Test
     void airlineCallsignSplitsIntoAirlineAndFlightNumber() {
         assertEquals("https://dispatch.simbrief.com/options/custom?orig=KPHX&dest=KORD&type=A21N"
-                        + "&airline=AAL&fltnum=1614&callsign=AAL1614&reg=N400AN",
-                SimBrief.url("KPHX", row("AAL1614", "N400AN"), "A21N"));
+                        + "&airline=AAL&fltnum=1614&callsign=AAL1614&reg=N400ZZ",
+                SimBrief.url("KPHX", row("AAL1614", "N400ZZ"), "A21N"));
     }
 
     @Test
@@ -27,7 +27,7 @@ class SimBriefTest {
     @Test
     void registrationCallsignHasNoAirline() {
         assertEquals("https://dispatch.simbrief.com/options/custom?orig=KPHX&dest=KORD&type=CL30"
-                        + "&callsign=N300NJ&reg=N300NJ",
-                SimBrief.url("KPHX", row("N300NJ", "N300NJ"), "CL30"));
+                        + "&callsign=N300ZZ&reg=N300ZZ",
+                SimBrief.url("KPHX", row("N300ZZ", "N300ZZ"), "CL30"));
     }
 }

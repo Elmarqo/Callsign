@@ -26,10 +26,10 @@ class AircraftDatabaseTest {
     @Test
     void looksUpTypeAndRegistrationCaseInsensitively() throws Exception {
         AircraftDatabase db = sample();
-        assertEquals(Optional.of(new Aircraft("A321", "N155UW")), db.find("a4b1c2"));
-        assertEquals(Optional.of(new Aircraft("A321", "N155UW")), db.find("A4B1C2"));
+        assertEquals(Optional.of(new Aircraft("A321", "N155ZZ")), db.find("a4b1c2"));
+        assertEquals(Optional.of(new Aircraft("A321", "N155ZZ")), db.find("A4B1C2"));
         // quoted field with '' and an embedded newline must not shift the columns
-        assertEquals(Optional.of(new Aircraft("RV12", "N331PS")), db.find("a39adc"));
+        assertEquals(Optional.of(new Aircraft("RV12", "N331ZZ")), db.find("a00adc"));
         // registration without a type is kept
         assertEquals(Optional.of(new Aircraft(null, "N999XX")), db.find("a0f3e1"));
     }

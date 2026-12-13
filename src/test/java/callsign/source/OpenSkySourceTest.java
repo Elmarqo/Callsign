@@ -35,7 +35,7 @@ class OpenSkySourceTest {
         List<FlightRecord> flights = OpenSkySource.parseDepartures(json, aircraft);
 
         assertEquals(3, flights.size());
-        assertEquals(new FlightRecord("AAL1234", "a4b1c2", "A321", "N155UW", "KPHX", "KORD",
+        assertEquals(new FlightRecord("AAL1234", "a4b1c2", "A321", "N155ZZ", "KPHX", "KORD",
                 Instant.ofEpochSecond(1765324800), Instant.ofEpochSecond(1765335600)), flights.get(0));
         // trimmed callsign, unknown destination, registration known but type not
         assertEquals(new FlightRecord("SWA77", "a0f3e1", null, "N999XX", "KPHX", null,

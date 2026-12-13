@@ -28,10 +28,21 @@ SOFTWARE.
 
 Callsign reads flight data and the aircraft database from The OpenSky Network
 (https://opensky-network.org) using the user's own OpenSky account and API
-keys. The data is not part of Callsign and is not distributed with it. The
-user is responsible for complying with the OpenSky Network terms of use
-(https://opensky-network.org/about/terms-of-use), which allow non-commercial
-use only. Data source: The OpenSky Network, https://opensky-network.org.
+keys. The data is not part of Callsign and is not distributed with it. By
+using an OpenSky account, the user accepts the OpenSky Network Acceptable Use
+Policy and Data License Agreement
+(https://opensky-network.org/about/terms-of-use) and is solely responsible
+for complying with it. That agreement licenses the data for non-profit
+research and non-profit education only, and forbids redistributing the data.
+
+Data source, cited as required by the OpenSky Network:
+
+  Matthias Schaefer, Martin Strohmeier, Vincent Lenders, Ivan Martinovic,
+  Matthias Wilhelm. Bringing up OpenSky: A large-scale ADS-B sensor network
+  for research. ACM/IEEE International Conference on Information Processing
+  in Sensor Networks (IPSN), April 2014.
+
+  The OpenSky Network, https://opensky-network.org
 
 3. Airline data: OpenFlights
 

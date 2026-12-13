@@ -27,7 +27,7 @@ Wynik służy do planowania realistycznych lotów w symulatorze (callsign do fli
 | Typ dokładny | `A21N` | kod ICAO typu |
 | Czas lotu | `3:05` | mediana `lastSeen − firstSeen` lotów z wiersza (OpenSky); zastąpił kolumnę „Widziany” (decyzja 2026-12-12) |
 | Ostatnio | `2026-12-11` | data ostatniego lotu |
-| Rejestracja | `N400AN` | opcjonalnie, ostatnia widziana |
+| Rejestracja | `N400ZZ` | opcjonalnie, ostatnia widziana |
 
 Grupowanie: ten sam callsign + ta sama destynacja + ten sam typ = jeden wiersz (decyzja użytkownika 2026-12-12: jeden typ = jeden wiersz, ten sam callsign może wystąpić w kilku wierszach, np. A320 i A20N).
 Loty bez rozpoznanej linii (callsign spoza `airlines.csv`, np. prywatne) **nie są wyświetlane** (decyzja 2026-12-12).
@@ -160,6 +160,7 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 
 - Najpierw działający pion: CLI/test, który dla `KPHX` + `A321` + ostatnie 7 dni wypisuje wynik z OpenSky. Dopiero potem UI.
 - Testy jednostkowe dla: TypeFilter, mapowania callsign → nr lotu, grupowania, parsowania odpowiedzi (na zapisanych przykładowych JSON-ach w `src/test/resources`, bez sieci).
+- **Żadnych prawdziwych danych OpenSky w repo** (regulamin 3(i), 3(iii)): w testach i przykładach tylko zmyślone `icao24`, rejestracje (`N…ZZ`), właściciele.
 - Nie zgadywać szczegółów API — przy wątpliwości sprawdzić dokumentację i zapisać ustalenie w tym pliku (sekcja „Ustalenia”).
 - Zmiany małymi commitami; projekt edytowany na dwóch komputerach, więc żadnych ścieżek absolutnych ani ustawień zależnych od systemu w repo.
 
@@ -179,7 +180,8 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez decyzji i „koduj”.
 
 1. **Publikacja na GitHubie (Release `v1.0.0`)** z `Callsign-Setup-1.0.0.exe` i opisem: instalacja, obejście ostrzeżenia SmartScreen („Więcej informacji” → „Uruchom mimo to”), jak założyć darmowe klucze OpenSky, źródła danych. Wydanie jest od razu publiczne. Repozytorium jest publiczne, ale dziś da się z niego pobrać tylko kod.
-2. ~~Licencja~~ — zrobione 2026-12-13: `LICENSE.txt` (MIT + OpenSky + ODbL + składniki + brak gwarancji/powiązań) pokazywany w instalatorze do akceptacji (`--license-file`), `README.md` ze źródłami. Pełnego regulaminu OpenSky (opensky-network.org/about/terms-of-use) nie udało się pobrać (403) — przeczytać ręcznie przed wydaniem.
+2. ~~Licencja~~ — zrobione 2026-12-13: `LICENSE.txt` (MIT + OpenSky + ODbL + składniki + brak gwarancji/powiązań) pokazywany w instalatorze do akceptacji (`--license-file`), `README.md` ze źródłami i wymaganym cytatem.
+   **Blokada wydania (regulamin OpenSky, przeczytany 2026-12-13):** licencja danych tylko na „non-profit research and non-profit education”; punkt 1 i 3(vi): „Operational use of the REST API in any live product, service, or automated system also requires a written license, regardless of the entity’s non-profit status”. Publiczny Release dopiero po **pisemnej zgodzie OpenSky** (mail do contact@opensky-network.org, szkic w sesji 2026-12-13; użytkownik wysyła sam). Dane testowe zanonimizowane 2026-12-13; stare wartości zostały w historii gita (historii nie przepisano; ewentualne przepisanie to decyzja użytkownika).
 3. **Podpis instalatora:** bez certyfikatu Windows pokazuje ostrzeżenie SmartScreen. Certyfikat kosztuje od kilkuset zł rocznie. Propozycja: na razie bez podpisu, obejście opisane w wydaniu.
 4. **Sprawdzanie aktualizacji po uruchomieniu:** w tle `GET https://api.github.com/repos/Elmarqo/Callsign/releases/latest` (bez kluczy, bez kredytów OpenSky), przy nowszej wersji informacja w nagłówku „Dostępna wersja X — pobierz” z linkiem do wydania; bez sieci nic się nie pokazuje. Pełna automatyczna aktualizacja (pobranie i instalacja) odłożona. Do decyzji:
    - **A:** każda wersja (każdy „commit i push”) od razu jako wydanie na GitHubie,
@@ -241,6 +243,7 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 ### Wersje i instalator (od 2026-12-12, decyzja użytkownika: jak w Libra)
 
 - Numer wersji tylko w `<version>` w `pom.xml`; okno czyta go z `src/main/resources/callsign/version.properties` (filtrowany przez Mavena). Start: **1.0.0** (tag `v1.0.0`).
+- **WSTRZYMANE (decyzja użytkownika 2026-12-13, do odwołania):** przy „commit i push” nie podnosić wersji, nie budować instalatora, nie tworzyć tagów — tylko commit i push. Wersja zostaje 1.0.1.
 - Przy każdym „commit i push” ze zmianą kodu Claude sam podnosi trzecią cyfrę o 1 (1.0.0 → 1.0.1; po 9 następna druga cyfra i trzecia 0: 1.0.9 → 1.1.0), buduje instalator, robi commit, tag `vX.Y.Z` z opisem i wypycha gałąź oraz tag. Zmiany samej notatki lub ustawień bez zmiany działania: bez nowej wersji. Wypchniętych tagów nie przesuwać.
 - Instalator: `pwsh -File build-installer.ps1` → `target\dist\Callsign-Setup-<wersja>.exe` (jpackage, instalacja tylko dla użytkownika bez uprawnień administratora, skróty w menu Start i na pulpicie, wbudowana Java, stały `--win-upgrade-uuid`, więc nowa wersja zastępuje starą). Skrypt przerywa, gdy działa `Callsign.exe`.
 - Wymaga **WiX Toolset 3.14** (jpackage z JDK 21 nie obsługuje WiX 4+). Instalacja przez winget wymaga administratora i .NET 3.5, więc użyte są rozpakowane binaria `wix314-binaries.zip` z github.com/wixtoolset/wix3 w `%USERPROFILE%\tools\wix314` (skrypt dopisuje je do PATH tylko na czas budowy). Na drugim komputerze z Windows trzeba je rozpakować tak samo.

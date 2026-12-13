@@ -28,7 +28,7 @@ class AirlineDirectoryTest {
     void noAirlineForNonAirlineCallsigns() throws Exception {
         AirlineDirectory d = dir();
         assertEquals("Envoy Air", d.airline("ENY3951").orElseThrow().name());
-        assertTrue(d.airline("N300NJ").isEmpty()); // registration, not an airline callsign
+        assertTrue(d.airline("N300ZZ").isEmpty()); // registration, not an airline callsign
         assertTrue(d.airline("XYZ123").isEmpty());
         assertTrue(d.airline(null).isEmpty());
     }
