@@ -6,7 +6,7 @@ import java.util.List;
 
 /** The only view of flight data the rest of the app has; sources are interchangeable. */
 public interface FlightDataSource {
-    // shortcut: no TypeFilter parameter yet, added with TypeFilter in step 4
+    // no type filter here: OpenSky cannot filter by type, so the UI filters by the user's type list
     List<FlightRecord> departures(String airportIcao, Instant from, Instant to)
             throws IOException, InterruptedException;
 

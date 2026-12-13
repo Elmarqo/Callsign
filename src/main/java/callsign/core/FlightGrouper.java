@@ -4,6 +4,7 @@ import callsign.data.AirlineDirectory;
 import callsign.source.FlightRecord;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -23,7 +24,7 @@ public final class FlightGrouper {
     public static List<FlightRow> group(Collection<FlightRecord> flights, AirlineDirectory airlines) {
         Map<List<String>, List<FlightRecord>> groups = new LinkedHashMap<>();
         for (FlightRecord f : flights) {
-            groups.computeIfAbsent(java.util.Arrays.asList(f.callsign(), f.destination(), f.typeCode()), k -> new ArrayList<>())
+            groups.computeIfAbsent(Arrays.asList(f.callsign(), f.destination(), f.typeCode()), k -> new ArrayList<>())
                     .add(f);
         }
         List<FlightRow> rows = new ArrayList<>();

@@ -45,10 +45,6 @@ public final class I18n {
         return locale.getLanguage();
     }
 
-    public static Locale locale() {
-        return locale;
-    }
-
     /** "CS · Čeština": the code and the language's own name. */
     public static String label(String code) {
         Locale l = Locale.forLanguageTag(code);

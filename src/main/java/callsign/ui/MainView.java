@@ -19,8 +19,11 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Properties;
 import java.util.Locale;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -33,6 +36,7 @@ import javafx.application.HostServices;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
@@ -76,6 +80,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
+import javafx.util.converter.LocalDateStringConverter;
 
 /** The single main window: search form, results table, status bar. */
 public final class MainView {
@@ -84,6 +89,7 @@ public final class MainView {
     private static final int MAX_DAYS = 7;
     private static final int DEFAULT_DAYS = 3; // period selected at start-up
     private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
+    private static final int LOW_CREDITS = 500; // credits bar turns red below this
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
 
     private final BorderPane root = new BorderPane();
@@ -173,7 +179,7 @@ public final class MainView {
         }
         if (p.aircraft != null && p.dbReady.get()) {
             aircraft = p.aircraft;
-            dbInfo.setText(t("db.size", I18n.number(aircraft.size())));
+            dbInfo.setText(dbSize());
             dbReady.set(true);
         } else {
             loadAircraft(false);
@@ -231,7 +237,7 @@ public final class MainView {
         segmented.getChildren().get(2).getStyleClass().add("last");
 
         for (DatePicker d : List.of(fromDate, toDate)) {
-            d.setConverter(new javafx.util.converter.LocalDateStringConverter(
+            d.setConverter(new LocalDateStringConverter(
                     DateTimeFormatter.ISO_LOCAL_DATE, DateTimeFormatter.ISO_LOCAL_DATE)); // same in every language
         }
         Label dash = new Label("–");
@@ -373,7 +379,7 @@ public final class MainView {
         airlineFilter.valueProperty().addListener((o, a, b) -> applyFilters());
         filter.textProperty().addListener((o, a, b) -> applyFilters());
         destination.textProperty().addListener((o, a, b) -> applyFilters());
-        filtered.addListener((javafx.collections.ListChangeListener<FlightRow>) c -> updateKpis());
+        filtered.addListener((ListChangeListener<FlightRow>) c -> updateKpis());
         updateKpis();
     }
 
@@ -445,8 +451,7 @@ public final class MainView {
             finish();
         });
         task.setOnFailed(e -> {
-            String msg = task.getException().getMessage();
-            setStatus(msg == null ? task.getException().toString() : msg, true);
+            setStatus(errorText(task.getException()), true);
             showCredits(source.get());
             if (rows.isEmpty()) {
                 placeholder.setText(status.getText());
@@ -531,7 +536,7 @@ public final class MainView {
 
     private void rebuildTypeMenu() {
         typeMenu.getItems().clear();
-        List<CheckBox> boxes = new java.util.ArrayList<>();
+        List<CheckBox> boxes = new ArrayList<>();
         for (AircraftTypeList.Type t : typeList) {
             CheckBox box = new CheckBox(t.name().isEmpty() ? t.code() : t.code() + "   " + t.name());
             box.getStyleClass().add("type-check");
@@ -639,32 +644,36 @@ public final class MainView {
         dbInfo.textProperty().bind(task.messageProperty());
         task.setOnSucceeded(e -> {
             aircraft = task.getValue();
-            dbInfo.textProperty().unbind();
-            dbInfo.setText(t("db.size", I18n.number(aircraft.size())));
-            dbReady.set(true);
-            finish();
+            aircraftDone(dbSize());
         });
         task.setOnFailed(e -> {
-            if (aircraft == null) {
-                aircraft = AircraftDatabase.empty(); // still usable, just without types
-            }
-            dbInfo.textProperty().unbind();
-            dbInfo.setText(t("db.unavailable"));
             setStatus(t("db.error", task.getException().getMessage()), true);
-            dbReady.set(true);
-            finish();
+            aircraftDone(t("db.unavailable"));
         });
         task.setOnCancelled(e -> {
-            if (aircraft == null) {
-                aircraft = AircraftDatabase.empty();
-            }
-            dbInfo.textProperty().unbind();
-            dbInfo.setText(aircraft.size() > 0 ? t("db.size", I18n.number(aircraft.size())) : t("db.unavailable"));
             setStatus(t("db.stopped"), false);
-            dbReady.set(true);
-            finish();
+            aircraftDone(aircraft != null && aircraft.size() > 0 ? dbSize() : t("db.unavailable"));
         });
         start(task, "aircraft-db");
+    }
+
+    /** Ends an aircraft database load: without a database the app still works, just without types. */
+    private void aircraftDone(String info) {
+        if (aircraft == null) {
+            aircraft = AircraftDatabase.empty();
+        }
+        dbInfo.textProperty().unbind();
+        dbInfo.setText(info);
+        dbReady.set(true);
+        finish();
+    }
+
+    private String dbSize() {
+        return t("db.size", I18n.number(aircraft.size()));
+    }
+
+    private static String errorText(Throwable e) {
+        return e.getMessage() == null ? e.toString() : e.getMessage();
     }
 
     private void start(Task<?> task, String name) {
@@ -713,8 +722,7 @@ public final class MainView {
             finish();
         });
         task.setOnFailed(e -> {
-            String msg = task.getException().getMessage();
-            setStatus(msg == null ? task.getException().toString() : msg, true);
+            setStatus(errorText(task.getException()), true);
             showCredits(source.get());
             finish();
         });
@@ -728,7 +736,7 @@ public final class MainView {
                 Instant now = Instant.now();
                 setCredits(c, now);
                 try {
-                    Config.write(Config.STATE, java.util.Map.of(
+                    Config.write(Config.STATE, Map.of(
                             "opensky.credits", Long.toString(c), "opensky.creditsAt", now.toString()));
                 } catch (Exception e) {
                     // not critical: only the start-up value is lost
@@ -746,7 +754,7 @@ public final class MainView {
         kpiCreditsNote.setText(t("kpi.credits.note", I18n.number(DAILY_CREDITS), when));
         kpiCreditsBar.setProgress(Math.min(1, c / (double) DAILY_CREDITS));
         kpiCreditsBar.getStyleClass().remove("low");
-        if (c < 500) {
+        if (c < LOW_CREDITS) {
             kpiCreditsBar.getStyleClass().add("low");
         }
     }
@@ -841,33 +849,32 @@ public final class MainView {
         refresh.setTooltip(new Tooltip(t("kpi.credits.refresh.tip")));
         refresh.disableProperty().bind(running);
         refresh.setOnAction(e -> refreshCredits());
-        VBox credits = kpi("kpi-purple", t("kpi.credits"), kpiCredits, new VBox(6, kpiCreditsBar, kpiCreditsNote));
-        Node caption = credits.getChildren().get(0);
-        Region gap = new Region();
-        HBox.setHgrow(gap, Priority.ALWAYS);
-        HBox top = new HBox(8, caption, gap, refresh);
-        top.setAlignment(Pos.CENTER_LEFT);
-        credits.getChildren().add(0, top);
+        HBox creditsTop = new HBox(8, caption(t("kpi.credits")), spacer(), refresh);
+        creditsTop.setAlignment(Pos.CENTER_LEFT);
+        kpiCreditsNote.getStyleClass().add("kpi-note");
+        VBox creditsNote = new VBox(6, kpiCreditsBar, kpiCreditsNote);
+        creditsNote.getStyleClass().add("kpi-note");
         HBox box = new HBox(
-                credits,
-                kpi("kpi-blue", t("kpi.routes"), kpiRoutes, null),
-                kpi("kpi-green", t("kpi.flights"), kpiFlights, null),
-                kpi("kpi-violet", t("kpi.airlines"), kpiAirlines, null));
+                kpi("kpi-purple", creditsTop, kpiCredits, creditsNote),
+                kpi("kpi-blue", caption(t("kpi.routes")), kpiRoutes, null),
+                kpi("kpi-green", caption(t("kpi.flights")), kpiFlights, null),
+                kpi("kpi-violet", caption(t("kpi.airlines")), kpiAirlines, null));
         box.getStyleClass().add("kpi-strip");
         box.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
         return box;
     }
 
-    private static VBox kpi(String colorClass, String caption, Label value, Node note) {
-        Label c = new Label(caption);
+    private static Label caption(String text) {
+        Label c = new Label(text);
         c.getStyleClass().add("kpi-caption");
+        return c;
+    }
+
+    /** {@code top}: the caption, with any controls beside it; {@code note}: optional, under the value. */
+    private static VBox kpi(String colorClass, Node top, Label value, Node note) {
         value.getStyleClass().add("kpi-value");
-        VBox tile = new VBox(2, c, value);
+        VBox tile = new VBox(2, top, value);
         if (note != null) {
-            note.getStyleClass().add("kpi-note");
-            if (note instanceof VBox v) {
-                v.getChildren().get(1).getStyleClass().add("kpi-note");
-            }
             tile.getChildren().add(note);
         }
         tile.getStyleClass().addAll("kpi", colorClass);
@@ -891,7 +898,7 @@ public final class MainView {
 
     private static String readVersion() {
         try (var in = MainView.class.getResourceAsStream("/callsign/version.properties")) {
-            var p = new java.util.Properties();
+            var p = new Properties();
             p.load(in);
             return p.getProperty("version");
         } catch (Exception e) {
