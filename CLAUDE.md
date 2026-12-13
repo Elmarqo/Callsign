@@ -187,6 +187,15 @@ Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez
    - **A:** każda wersja (każdy „commit i push”) od razu jako wydanie na GitHubie,
    - **B (rekomendowane):** wersje rosną jak teraz, wydanie tylko na polecenie użytkownika (np. „wydaj”),
    - czy dodać w Ustawieniach przełącznik „Sprawdzaj aktualizacje” (domyślnie włączony).
+
+   **Zasady automatycznej aktualizacji (decyzja użytkownika 2026-12-13; wdrożenie nadal czeka na „koduj”):**
+   - Ustalenie: SmartScreen ostrzega tylko o plikach z „Mark of the Web” (`Zone.Identifier`, dopisuje go przeglądarka itp.). Instalator zbudowany lokalnie albo pobrany przez `HttpClient` aplikacji go nie ma → instaluje się bez ostrzeżenia; instalacja per-user → bez UAC. Ostrzeżenie widzi tylko ktoś, kto pobiera pierwszą wersję przeglądarką.
+   - Skutek: aktualizator uruchamia bez kontroli Windows to, co jest w Release na GitHubie → zabezpieczenia:
+     1. pobieranie wyłącznie przez HTTPS z `github.com/Elmarqo/Callsign/releases`, sprawdzenie adresu i nazwy pliku (`Callsign-Setup-<wersja>.exe`) przed uruchomieniem;
+     2. zawsze pytanie użytkownika przed instalacją („Dostępna wersja X — zainstalować?”), żadnych cichych aktualizacji bez zgody;
+     3. weryfikacja dwuetapowa na koncie GitHub (po stronie użytkownika);
+     4. później, opcjonalnie: własny podpis instalatora (klucz publiczny w aplikacji, plik z niepasującym podpisem odrzucany). Suma SHA-256 w tym samym wydaniu nie chroni (kto podmieni plik, podmieni sumę).
+   - Aktualizacja wymaga **rosnących numerów wersji**: instalator z tym samym numerem Windows odrzuca (błąd MSI 1638, „inna wersja tego produktu jest już zainstalowana” — sprawdzone 2026-12-13 przy wstrzymanym wersjonowaniu).
 5. **Otwarte z planu (bez terminu):** cache odpowiedzi OpenSky (krok 5; dziś każde wyszukiwanie kosztuje kredyty), eksport CSV (krok 7), wersja na Maca, źródło FR24, odmiana „Pobrano 1 lotów” po polsku, przejrzenie tłumaczeń CS/DE/FR/IT przez znających język.
 
 ## Ustalenia
