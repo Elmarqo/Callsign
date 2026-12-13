@@ -199,7 +199,7 @@ Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez
      4. później, opcjonalnie: własny podpis instalatora (klucz publiczny w aplikacji, plik z niepasującym podpisem odrzucany). Suma SHA-256 w tym samym wydaniu nie chroni (kto podmieni plik, podmieni sumę).
    - Aktualizacja wymaga **rosnących numerów wersji**: instalator z tym samym numerem Windows odrzuca (błąd MSI 1638, „inna wersja tego produktu jest już zainstalowana” — sprawdzone 2026-12-13 przy wstrzymanym wersjonowaniu).
 5. **Dystrybucja przez flightsim.to (decyzja użytkownika 2026-12-13):** główny kanał dla użytkowników to https://flightsim.to/; GitHub zostaje dla kodu i jako źródło numeru najnowszej wersji (Release na GitHubie: sam kod albo też instalator — do decyzji). Wydanie nadal zablokowane do zgody OpenSky (punkt 2). Zasady flightsim.to (support, sprawdzone 2026-12-13):
-   - pliki do pobrania **tylko `.zip` lub `.rar`** → paczka `Callsign-<wersja>.zip` z `Callsign-Setup-<wersja>.exe` (czy sam `.exe` w archiwum przejdzie moderację — nie znalazłem w zasadach, potwierdzić u nich);
+   - pliki do pobrania **tylko `.zip` lub `.rar`** → paczka `Callsign-<wersja>.zip` z `Callsign-Setup-<wersja>.exe`, jak inne programy w kategorii Tools; `build-installer.ps1` tworzy ją obok instalatora w `target\dist`;
    - wszystko darmowe; darowizny dozwolone, płatne funkcje/aktualizacje nie;
    - zakaz uploadów będących tylko linkiem do innej strony; README/dokumenty nie jako osobne pozycje (mogą być w archiwum);
    - limit ok. 2,5–3 GB na plik (nas nie dotyczy).

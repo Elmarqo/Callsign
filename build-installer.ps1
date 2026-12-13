@@ -32,5 +32,7 @@ jpackage --type exe --name Callsign --app-version $version --icon callsign.ico `
 if ($LASTEXITCODE -ne 0) { throw "jpackage: exit code $LASTEXITCODE" }
 # jpackage names it Callsign-<version>.exe; "Setup" says it is the installer
 Move-Item -Force "target\dist\Callsign-$version.exe" "target\dist\Callsign-Setup-$version.exe"
+# flightsim.to accepts only .zip/.rar uploads: the installer goes inside a zip
+Compress-Archive -Force "target\dist\Callsign-Setup-$version.exe" "target\dist\Callsign-$version.zip"
 
-Write-Host "Built Callsign ${version}: target\dist\Callsign-Setup-$version.exe"
+Write-Host "Built Callsign ${version}: target\dist\Callsign-Setup-$version.exe, target\dist\Callsign-$version.zip"
