@@ -21,10 +21,19 @@ if ($LASTEXITCODE -ne 0) { throw "mvn clean package: exit code $LASTEXITCODE" }
 
 New-Item -ItemType Directory -Force target\jpkg | Out-Null
 Copy-Item target\callsign.jar target\jpkg\
+
+# Trimmed Java runtime (~50 MB instead of ~150 MB): modules from `jdeps --print-module-deps` plus those
+# loaded only at run time, which jdeps cannot see: jdk.crypto.ec (TLS to OpenSky/GitHub), jdk.localedata
+# (language names, month names). Locales limited to the UI languages.
+$modules = 'java.base,java.desktop,java.net.http,java.sql,jdk.jfr,jdk.unsupported,jdk.crypto.ec,jdk.localedata'
+jlink --add-modules $modules --include-locales=en,cs,de,es,fr,it,pl --compress=zip-6 `
+    --strip-debug --no-header-files --no-man-pages --output target/runtime
+if ($LASTEXITCODE -ne 0) { throw "jlink: exit code $LASTEXITCODE" }
 # per-user install (no administrator rights); the fixed upgrade UUID makes a new version replace the old one
 # vendor without Polish letters: WiX 3 writes the MSI in codepage 1252, which has no 'Ś' (light error 311)
 jpackage --type exe --name Callsign --app-version $version --icon callsign.ico `
     --vendor 'Marek Sliwinski' --description 'Callsign: real departures for online flight planning' `
+    --runtime-image target/runtime `
     --input target/jpkg --main-jar callsign.jar --main-class callsign.Main --dest target/dist `
     --license-file LICENSE.txt `
     --win-per-user-install --win-menu --win-menu-group Callsign --win-shortcut `
