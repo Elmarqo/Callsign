@@ -188,7 +188,9 @@ Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez
    - **B (rekomendowane):** wersje rosną jak teraz, wydanie tylko na polecenie użytkownika (np. „wydaj”),
    - czy dodać w Ustawieniach przełącznik „Sprawdzaj aktualizacje” (domyślnie włączony).
 
-   **Zasady automatycznej aktualizacji (decyzja użytkownika 2026-12-13; wdrożenie nadal czeka na „koduj”):**
+   **ZASTĄPIONE 2026-12-13 (dystrybucja przez flightsim.to, punkt 5):** bez automatycznego pobierania i instalacji. Aplikacja tylko sprawdza numer najnowszej wersji (`releases/latest` na GitHubie, bez pobierania plików) i pokazuje „Dostępna wersja X” z linkiem do strony Callsign na flightsim.to; użytkownik pobiera i instaluje sam. Poniższe zasady zostają jako ustalenie na wypadek powrotu do automatycznych aktualizacji (zabezpieczenie 3 — 2FA na GitHubie — obowiązuje nadal).
+
+   Zasady automatycznej aktualizacji (decyzja 2026-12-13, zastąpiona — patrz wyżej):
    - Ustalenie: SmartScreen ostrzega tylko o plikach z „Mark of the Web” (`Zone.Identifier`, dopisuje go przeglądarka itp.). Instalator zbudowany lokalnie albo pobrany przez `HttpClient` aplikacji go nie ma → instaluje się bez ostrzeżenia; instalacja per-user → bez UAC. Ostrzeżenie widzi tylko ktoś, kto pobiera pierwszą wersję przeglądarką.
    - Skutek: aktualizator uruchamia bez kontroli Windows to, co jest w Release na GitHubie → zabezpieczenia:
      1. pobieranie wyłącznie przez HTTPS z `github.com/Elmarqo/Callsign/releases`, sprawdzenie adresu i nazwy pliku (`Callsign-Setup-<wersja>.exe`) przed uruchomieniem;
@@ -196,7 +198,13 @@ Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez
      3. weryfikacja dwuetapowa na koncie GitHub (po stronie użytkownika);
      4. później, opcjonalnie: własny podpis instalatora (klucz publiczny w aplikacji, plik z niepasującym podpisem odrzucany). Suma SHA-256 w tym samym wydaniu nie chroni (kto podmieni plik, podmieni sumę).
    - Aktualizacja wymaga **rosnących numerów wersji**: instalator z tym samym numerem Windows odrzuca (błąd MSI 1638, „inna wersja tego produktu jest już zainstalowana” — sprawdzone 2026-12-13 przy wstrzymanym wersjonowaniu).
-5. **Otwarte z planu (bez terminu):** cache odpowiedzi OpenSky (krok 5; dziś każde wyszukiwanie kosztuje kredyty), eksport CSV (krok 7), wersja na Maca, źródło FR24, odmiana „Pobrano 1 lotów” po polsku, przejrzenie tłumaczeń CS/DE/FR/IT przez znających język.
+5. **Dystrybucja przez flightsim.to (decyzja użytkownika 2026-12-13):** główny kanał dla użytkowników to https://flightsim.to/; GitHub zostaje dla kodu i jako źródło numeru najnowszej wersji (Release na GitHubie: sam kod albo też instalator — do decyzji). Wydanie nadal zablokowane do zgody OpenSky (punkt 2). Zasady flightsim.to (support, sprawdzone 2026-12-13):
+   - pliki do pobrania **tylko `.zip` lub `.rar`** → paczka `Callsign-<wersja>.zip` z `Callsign-Setup-<wersja>.exe` (czy sam `.exe` w archiwum przejdzie moderację — nie znalazłem w zasadach, potwierdzić u nich);
+   - wszystko darmowe; darowizny dozwolone, płatne funkcje/aktualizacje nie;
+   - zakaz uploadów będących tylko linkiem do innej strony; README/dokumenty nie jako osobne pozycje (mogą być w archiwum);
+   - limit ok. 2,5–3 GB na plik (nas nie dotyczy).
+   - Pobranie przeglądarką z flightsim.to dodaje „Mark of the Web” → ostrzeżenie SmartScreen przy **każdej** instalacji (także aktualizacji); obejście opisać na stronie Callsign na flightsim.to.
+6. **Otwarte z planu (bez terminu):** cache odpowiedzi OpenSky (krok 5; dziś każde wyszukiwanie kosztuje kredyty), eksport CSV (krok 7), wersja na Maca, źródło FR24, odmiana „Pobrano 1 lotów” po polsku, przejrzenie tłumaczeń CS/DE/FR/IT przez znających język.
 
 ## Ustalenia
 
