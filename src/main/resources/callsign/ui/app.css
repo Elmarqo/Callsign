@@ -182,6 +182,15 @@
     -fx-padding: 4;
 }
 .kpi .progress-bar.low > .bar { -fx-background-color: #dc2626; }
+.button.kpi-refresh {
+    -fx-font-size: 11px;
+    -fx-padding: 2 9 2 9;
+    -fx-text-fill: -c-purple;
+    -fx-background-color: -c-purple, -c-surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+}
+.button.kpi-refresh:hover { -fx-background-color: -c-purple, -c-border-soft; }
 
 /* ---------- results ---------- */
 .results { -fx-padding: 14 20 12 20; -fx-spacing: 10; }

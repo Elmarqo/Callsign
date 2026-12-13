@@ -697,6 +697,31 @@ public final class MainView {
         }
     }
 
+    /** "Refresh" in the credits tile: one paid request (30 credits), only for the credits count. */
+    private void refreshCredits() {
+        AtomicReference<OpenSkySource> source = new AtomicReference<>();
+        Task<Void> task = new Task<>() {
+            @Override
+            protected Void call() throws Exception {
+                source.set(OpenSkySource.fromConfig(Config.load(), AircraftDatabase.empty()));
+                source.get().checkCredits();
+                return null;
+            }
+        };
+        task.setOnSucceeded(e -> {
+            showCredits(source.get());
+            finish();
+        });
+        task.setOnFailed(e -> {
+            String msg = task.getException().getMessage();
+            setStatus(msg == null ? task.getException().toString() : msg, true);
+            showCredits(source.get());
+            finish();
+        });
+        task.setOnCancelled(e -> finish());
+        start(task, "opensky-credits");
+    }
+
     private void showCredits(OpenSkySource source) {
         if (source != null) {
             source.remainingCredits().ifPresent(c -> {
@@ -810,8 +835,21 @@ public final class MainView {
 
     private Node kpis() {
         kpiCreditsBar.setMaxWidth(Double.MAX_VALUE);
+        Button refresh = new Button(t("kpi.credits.refresh"));
+        refresh.getStyleClass().add("kpi-refresh");
+        refresh.setMinWidth(Region.USE_PREF_SIZE);
+        refresh.setTooltip(new Tooltip(t("kpi.credits.refresh.tip")));
+        refresh.disableProperty().bind(running);
+        refresh.setOnAction(e -> refreshCredits());
+        VBox credits = kpi("kpi-purple", t("kpi.credits"), kpiCredits, new VBox(6, kpiCreditsBar, kpiCreditsNote));
+        Node caption = credits.getChildren().get(0);
+        Region gap = new Region();
+        HBox.setHgrow(gap, Priority.ALWAYS);
+        HBox top = new HBox(8, caption, gap, refresh);
+        top.setAlignment(Pos.CENTER_LEFT);
+        credits.getChildren().add(0, top);
         HBox box = new HBox(
-                kpi("kpi-purple", t("kpi.credits"), kpiCredits, new VBox(6, kpiCreditsBar, kpiCreditsNote)),
+                credits,
                 kpi("kpi-blue", t("kpi.routes"), kpiRoutes, null),
                 kpi("kpi-green", t("kpi.flights"), kpiFlights, null),
                 kpi("kpi-violet", t("kpi.airlines"), kpiAirlines, null));
@@ -820,7 +858,7 @@ public final class MainView {
         return box;
     }
 
-    private static Node kpi(String colorClass, String caption, Label value, Node note) {
+    private static VBox kpi(String colorClass, String caption, Label value, Node note) {
         Label c = new Label(caption);
         c.getStyleClass().add("kpi-caption");
         value.getStyleClass().add("kpi-value");

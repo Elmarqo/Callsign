@@ -202,7 +202,8 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Nagłówek `X-Rate-Limit-Remaining` = pozostałe kredyty (do paska statusu). 429 + `X-Rate-Limit-Retry-After-Seconds` przy wyczerpaniu.
 - **Maks. okno `flights/departure` — niejasne:** dokumentacja pisze „must cover more than two days” (prawdopodobnie błąd w dokumentacji; przy arrivals stoi „not be larger than two days”). Do sprawdzenia na prawdziwym koncie. Przy dzieleniu na ≤ 2 dni problem znika.
 - **Dane departures są na bieżąco** (sprawdzone 2026-12-12 ok. 10:00 UTC: w odpowiedzi lot z `firstSeen` 09:27 UTC tego dnia). Dzisiejszy dzień można odpytywać, ale nie cache'ować go na stałe.
-- Zmierzony koszt: okno 1 pełnego dnia = 30 kredytów; okno „dziś od 00:00 do teraz” też = 30 (nie 4). `X-Rate-Limit-Remaining` przychodzi przy 200.
+- Zmierzony koszt: okno 1 pełnego dnia = 30 kredytów; okno „dziś od 00:00 do teraz” też = 30 (nie 4); okno ostatniej 1 godziny też = 30 (2026-12-13). Nie ma darmowego sposobu na odczyt kredytów — przycisk „Odśwież” w kafelku kredytów (`OpenSkySource.checkCredits`, EPWA, ostatnia godzina) kosztuje 30.
+- Liczby w UI zawsze z twardą spacją jako separatorem tysięcy (`I18n.number`), niezależnie od języka (decyzja 2026-12-13). `X-Rate-Limit-Remaining` przychodzi przy 200.
 - Kolejność rekordów w odpowiedzi nie jest posortowana po `firstSeen` — sortować samemu.
 - Token: odpowiedź ma `expires_in=1800`, `token_type="Bearer"`.
 - **Pola odpowiedzi potwierdzone** na prawdziwym zapytaniu, identyczne jak w `src/test/resources/opensky/departures-KPHX.json`: `icao24`, `firstSeen`, `estDepartureAirport`, `lastSeen`, `estArrivalAirport` (bywa `null`), `callsign` (ze spacjami na końcu), `estDepartureAirportHorizDistance`, `estDepartureAirportVertDistance`, `estArrivalAirportHorizDistance`, `estArrivalAirportVertDistance`, `departureAirportCandidatesCount`, `arrivalAirportCandidatesCount`.

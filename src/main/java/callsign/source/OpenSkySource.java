@@ -61,6 +61,16 @@ public final class OpenSkySource implements FlightDataSource {
     }
 
     /**
+     * OpenSky has no free "credits left" call: the count comes only with a flights request, so this asks
+     * for the last hour of departures at a fixed airport and keeps only the header.
+     */
+    public OptionalLong checkCredits() throws IOException, InterruptedException {
+        Instant now = Instant.now();
+        fetchDepartures("EPWA", now.minus(1, ChronoUnit.HOURS), now);
+        return remainingCredits();
+    }
+
+    /**
      * Splits the window into chunks within two UTC calendar days: a chunk touching 1-2 days costs
      * 30 credits, one window over 7 days ~480 (see CLAUDE.md, "Ustalenia").
      */

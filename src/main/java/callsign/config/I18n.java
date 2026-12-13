@@ -1,6 +1,5 @@
 package callsign.config;
 
-import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -63,7 +62,8 @@ public final class I18n {
         return args.length == 0 ? text : String.format(locale, text, args);
     }
 
+    /** Thousands always separated by a no-break space (1 510), whatever the language (user decision 2026-12-13). */
     public static String number(long n) {
-        return NumberFormat.getIntegerInstance(locale).format(n);
+        return String.format(Locale.ROOT, "%,d", n).replace(',', ' ');
     }
 }
