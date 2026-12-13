@@ -1,0 +1,62 @@
+Callsign - license agreement
+
+By installing or using Callsign you accept the terms below.
+
+1. Callsign software (MIT License)
+
+Copyright (c) 2026 Marek Sliwinski
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Flight data: The OpenSky Network
+
+Callsign reads flight data and the aircraft database from The OpenSky Network
+(https://opensky-network.org) using the user's own OpenSky account and API
+keys. The data is not part of Callsign and is not distributed with it. The
+user is responsible for complying with the OpenSky Network terms of use
+(https://opensky-network.org/about/terms-of-use), which allow non-commercial
+use only. Data source: The OpenSky Network, https://opensky-network.org.
+
+3. Airline data: OpenFlights
+
+The file airlines.csv is derived from the OpenFlights airline database
+(https://openflights.org/data) and is made available under the Open Database
+License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/.
+
+4. Third-party components
+
+- OpenJFX (JavaFX): GNU General Public License v2 with the Classpath Exception.
+- Java runtime included in the installer (OpenJDK): GNU General Public License
+  v2 with the Classpath Exception; its license texts are in the installed
+  runtime\legal folder.
+- Jackson (jackson-databind, jackson-core, jackson-annotations): Apache
+  License 2.0, https://www.apache.org/licenses/LICENSE-2.0.
+
+5. Flight simulation only
+
+Destinations, aircraft types and flight numbers are estimates from public
+data and may be wrong or incomplete. Callsign is for flight simulation and
+online flight planning only. Do not use it for real-world aviation or
+navigation.
+
+6. No affiliation
+
+Callsign is an independent project. It is not affiliated with or endorsed by
+The OpenSky Network, OpenFlights, VATSIM, SimBrief, Navigraph or Microsoft.
+All names are the property of their respective owners.

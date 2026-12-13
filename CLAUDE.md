@@ -179,7 +179,7 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez decyzji i „koduj”.
 
 1. **Publikacja na GitHubie (Release `v1.0.0`)** z `Callsign-Setup-1.0.0.exe` i opisem: instalacja, obejście ostrzeżenia SmartScreen („Więcej informacji” → „Uruchom mimo to”), jak założyć darmowe klucze OpenSky, źródła danych. Wydanie jest od razu publiczne. Repozytorium jest publiczne, ale dziś da się z niego pobrać tylko kod.
-2. **Licencja:** w repo nie ma pliku `LICENSE` (formalnie nikt nie może używać ani zmieniać kodu). Propozycja: MIT. Dane OpenFlights (`airlines.csv`) są na ODbL i wymagają podania źródła, np. w README (README też nie ma).
+2. ~~Licencja~~ — zrobione 2026-12-13: `LICENSE.txt` (MIT + OpenSky + ODbL + składniki + brak gwarancji/powiązań) pokazywany w instalatorze do akceptacji (`--license-file`), `README.md` ze źródłami. Pełnego regulaminu OpenSky (opensky-network.org/about/terms-of-use) nie udało się pobrać (403) — przeczytać ręcznie przed wydaniem.
 3. **Podpis instalatora:** bez certyfikatu Windows pokazuje ostrzeżenie SmartScreen. Certyfikat kosztuje od kilkuset zł rocznie. Propozycja: na razie bez podpisu, obejście opisane w wydaniu.
 4. **Sprawdzanie aktualizacji po uruchomieniu:** w tle `GET https://api.github.com/repos/Elmarqo/Callsign/releases/latest` (bez kluczy, bez kredytów OpenSky), przy nowszej wersji informacja w nagłówku „Dostępna wersja X — pobierz” z linkiem do wydania; bez sieci nic się nie pokazuje. Pełna automatyczna aktualizacja (pobranie i instalacja) odłożona. Do decyzji:
    - **A:** każda wersja (każdy „commit i push”) od razu jako wydanie na GitHubie,

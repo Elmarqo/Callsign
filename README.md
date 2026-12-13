@@ -1,0 +1,29 @@
+# Callsign
+
+Desktop app for virtual pilots (VATSIM, MSFS): which real flights depart from airport X with aircraft type Y, where to and under which callsign. Use the result to plan realistic flights in the simulator.
+
+## Installation (Windows)
+
+1. Download `Callsign-Setup-<version>.exe` from [Releases](https://github.com/Elmarqo/Callsign/releases).
+2. The installer is not signed, so Windows SmartScreen may warn you: click **More info** → **Run anyway**.
+3. Accept the license agreement. Callsign installs for the current user (no administrator rights needed).
+
+## OpenSky API keys (free)
+
+1. Create a free account at [opensky-network.org](https://opensky-network.org).
+2. In your account, create an API client and copy the client ID and secret.
+3. In Callsign, open Settings and paste both keys.
+
+A free account has 4000 API credits a day; a 7-day search costs about 120.
+
+## Build from source
+
+Java 21 and Maven: `mvn javafx:run` (run), `mvn clean verify` (build and tests), `pwsh -File build-installer.ps1` (Windows installer, needs WiX Toolset 3.14).
+
+## Data sources and licenses
+
+- Flight data and aircraft database: **The OpenSky Network, https://opensky-network.org** — read with each user's own account, non-commercial use only ([terms of use](https://opensky-network.org/about/terms-of-use)).
+- `airlines.csv`: derived from [OpenFlights](https://openflights.org/data), Open Database License (ODbL) 1.0.
+- Code: MIT License. Full terms, including third-party components, in [LICENSE.txt](LICENSE.txt).
+
+Callsign is an independent project, not affiliated with OpenSky Network, VATSIM, SimBrief, Navigraph or Microsoft. For flight simulation only.

@@ -26,6 +26,7 @@ Copy-Item target\callsign.jar target\jpkg\
 jpackage --type exe --name Callsign --app-version $version --icon callsign.ico `
     --vendor 'Marek Sliwinski' --description 'Callsign: real departures for online flight planning' `
     --input target/jpkg --main-jar callsign.jar --main-class callsign.Main --dest target/dist `
+    --license-file LICENSE.txt `
     --win-per-user-install --win-menu --win-menu-group Callsign --win-shortcut `
     --win-upgrade-uuid 0ee4531d-d31d-482d-956d-5d2e9911ce0b
 if ($LASTEXITCODE -ne 0) { throw "jpackage: exit code $LASTEXITCODE" }
