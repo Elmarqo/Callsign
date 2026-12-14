@@ -180,7 +180,7 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 
 ## Stan na koniec sesji 2026-12-13
 
-- Gałąź **`slim-runtime`** (wypchnięta): instalator z okrojoną Javą (`jlink`, runtime ~49 MB zamiast ~151 MB, instalator 46 MB zamiast 65 MB); przetestowana przez użytkownika po instalacji. Na `main` zostaje pełny instalator (decyzja użytkownika). 2026-12-14: `main` połączony do `slim-runtime` (okrojona Java w instalatorze i w `-Portable`), `main` bez zmian.
+- **Okrojona Java na `main`** (decyzja użytkownika 2026-12-14, połączone z gałęzi `slim-runtime`): instalator i `-Portable` z runtime z `jlink` (~49 MB zamiast ~151 MB, instalator 46 MB zamiast 65 MB). Przy problemach wracamy do pełnej Javy: usunąć krok `jlink` i `--runtime-image` z `build-installer.ps1` (wersja pełna = commit `a60ee1f`).
 - Wersjonowanie wstrzymane (wersja 1.0.1); testy przez `build-installer.ps1 -Portable`.
 - Czeka: mail do OpenSky o pisemną zgodę (użytkownik wysyła sam), potwierdzenie hipotezy o odnawianiu kredytów (sekcja „Odnowienie kredytów”), propozycje z dzisiejszej sesji niezrealizowane: mniejsza baza samolotów (tylko 3 kolumny, ~15–20 MB zamiast 108 MB), sprawdzanie aktualizacji z linkiem do flightsim.to.
 
