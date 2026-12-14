@@ -10,6 +10,7 @@ import callsign.core.SimBrief;
 import callsign.data.AircraftDatabase;
 import callsign.data.AircraftTypeList;
 import callsign.data.AirlineDirectory;
+import callsign.data.AirportDirectory;
 import callsign.source.FlightRecord;
 import callsign.source.OpenSkySource;
 import java.nio.file.Files;
@@ -72,6 +73,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -80,6 +82,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
+import javafx.util.Duration;
 import javafx.util.converter.LocalDateStringConverter;
 
 /** The single main window: search form, results table, status bar. */
@@ -114,9 +117,9 @@ public final class MainView {
     private final Label kpiCredits = new Label("—");
     private final Label kpiCreditsNote = new Label(t("kpi.credits.pending"));
     private final ProgressBar kpiCreditsBar = new ProgressBar(0);
-    private final Label kpiRoutes = new Label("—");
-    private final Label kpiFlights = new Label("—");
+    private final Label kpiFlights = new Label("—"); // table rows: callsign + destination + type
     private final Label kpiAirlines = new Label("—");
+    private final Label kpiDestinations = new Label("—");
     private final TableView<FlightRow> table = new TableView<>();
     private final Label placeholder = new Label(t("placeholder.start"));
     private final ObservableList<FlightRow> rows = FXCollections.observableArrayList();
@@ -130,6 +133,7 @@ public final class MainView {
     private final SimpleBooleanProperty dbReady = new SimpleBooleanProperty(false);
     private volatile AircraftDatabase aircraft;
     private final AirlineDirectory airlines = AirlineDirectory.bundled();
+    private final AirportDirectory airports = AirportDirectory.bundled();
     private Task<?> currentTask;
     private List<FlightRecord> flights = List.of();
     private String lastAirport;
@@ -306,7 +310,7 @@ public final class MainView {
         table.getColumns().addAll(List.of(
                 column(t("col.callsign"), FlightRow::callsign, s -> s, 110, "strong", "mono", "c-callsign"),
                 column(t("col.airline"), FlightRow::airline, s -> s, 200),
-                column(t("col.destination"), FlightRow::destination, s -> s, 110, "mono"),
+                column(t("col.destination"), FlightRow::destination, s -> s, airports::describe, 110, "mono"),
                 column(t("col.type"), FlightRow::typeCode, s -> s, 120, "mono", "c-type"),
                 column(t("col.time"), FlightRow::flightTime,
                         d -> d.toHours() + ":" + String.format("%02d", d.toMinutesPart()), 110, "mono"),
@@ -328,6 +332,14 @@ public final class MainView {
         table.setContextMenu(new ContextMenu(copy));
         table.setRowFactory(tv -> {
             TableRow<FlightRow> row = new TableRow<>();
+            // a single click on the selected row deselects it; the second press of a double-click does not
+            row.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> {
+                if (e.getButton() == MouseButton.PRIMARY && e.getClickCount() == 1 && !row.isEmpty()
+                        && row.isSelected()) {
+                    table.getSelectionModel().clearSelection();
+                    e.consume();
+                }
+            });
             row.setOnMouseClicked(e -> {
                 if (e.getButton() == MouseButton.PRIMARY && e.getClickCount() == 2 && !row.isEmpty()) {
                     copySelectedCallsign();
@@ -601,10 +613,11 @@ public final class MainView {
 
     private void updateKpis() {
         boolean any = !flights.isEmpty();
-        kpiRoutes.setText(any ? I18n.number(filtered.size()) : "—");
-        kpiFlights.setText(any ? I18n.number(filtered.stream().mapToInt(FlightRow::count).sum()) : "—");
+        kpiFlights.setText(any ? I18n.number(filtered.size()) : "—");
         kpiAirlines.setText(any ? I18n.number(filtered.stream().map(FlightRow::airline).filter(Objects::nonNull)
                 .distinct().count()) : "—");
+        kpiDestinations.setText(any ? I18n.number(filtered.stream().map(FlightRow::destination)
+                .filter(Objects::nonNull).distinct().count()) : "—");
     }
 
     /** Shown at all: known type from the list file, a known destination and a recognised airline. */
@@ -816,17 +829,30 @@ public final class MainView {
 
     private static <T> TableColumn<FlightRow, T> column(String title, Function<FlightRow, T> value,
             Function<T, String> format, double width, String... cellClasses) {
+        return column(title, value, format, null, width, cellClasses);
+    }
+
+    /** {@code tooltip}: hover text for a cell's value, or null for none. */
+    private static <T> TableColumn<FlightRow, T> column(String title, Function<FlightRow, T> value,
+            Function<T, String> format, Function<T, String> tooltip, double width, String... cellClasses) {
         TableColumn<FlightRow, T> col = new TableColumn<>(title);
         col.setCellValueFactory(cd -> new ReadOnlyObjectWrapper<>(value.apply(cd.getValue())));
         col.setCellFactory(c -> new TableCell<>() {
+            private final Tooltip tip = tooltip == null ? null : new Tooltip();
+
             {
                 getStyleClass().addAll(cellClasses);
+                if (tip != null) { // quicker and longer than the JavaFX default (1 s, 5 s): read while scanning rows
+                    tip.setShowDelay(Duration.millis(500));
+                    tip.setShowDuration(Duration.seconds(10));
+                }
             }
 
             @Override
             protected void updateItem(T item, boolean empty) {
                 super.updateItem(item, empty);
                 getStyleClass().remove("missing");
+                setTooltip(null);
                 if (empty) {
                     setText(null);
                 } else if (item == null) {
@@ -834,6 +860,10 @@ public final class MainView {
                     getStyleClass().add("missing");
                 } else {
                     setText(format.apply(item));
+                    if (tip != null) {
+                        tip.setText(tooltip.apply(item));
+                        setTooltip(tip);
+                    }
                 }
             }
         });
@@ -856,9 +886,9 @@ public final class MainView {
         creditsNote.getStyleClass().add("kpi-note");
         HBox box = new HBox(
                 kpi("kpi-purple", creditsTop, kpiCredits, creditsNote),
-                kpi("kpi-blue", caption(t("kpi.routes")), kpiRoutes, null),
-                kpi("kpi-green", caption(t("kpi.flights")), kpiFlights, null),
-                kpi("kpi-violet", caption(t("kpi.airlines")), kpiAirlines, null));
+                kpi("kpi-blue", caption(t("kpi.flights")), kpiFlights, null),
+                kpi("kpi-green", caption(t("kpi.airlines")), kpiAirlines, null),
+                kpi("kpi-violet", caption(t("kpi.destinations")), kpiDestinations, null));
         box.getStyleClass().add("kpi-strip");
         box.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
         return box;

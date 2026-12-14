@@ -149,12 +149,14 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 - Tabela z sortowaniem po kolumnach, filtr tekstowy nad tabelą.
 - Pasek statusu: tylko „Pobrano N lotów” (wszystkie odloty z OpenSky, przed filtrami); liczby pominiętych (bez typu/destynacji/linii) nie są pokazywane.
 - Zapytania w tle (`Task`/`Service`), UI nigdy nie zamarza; przycisk Anuluj.
-- Kopiowanie callsignu do schowka (dwuklik lub menu kontekstowe).
+- Kopiowanie callsignu do schowka (dwuklik lub menu kontekstowe). Pojedyncze kliknięcie w zaznaczony wiersz go odznacza (2026-12-13).
+- Podpowiedź nad kolumną „Destynacja”: kod + miasto i nazwa lotniska (`AirportDirectory`), po 500 ms, przez 10 s (pozostałe podpowiedzi: domyślne 1 s / 5 s) — decyzja 2026-12-13.
 - Eksport wyniku do CSV.
 - Języki UI (decyzja użytkownika 2026-12-12): CS, DE, EN (domyślny), ES, FR, IT, PL — wybór w Ustawieniach → „Wygląd”, lista alfabetycznie, zapis `ui.language` w `config.properties`; zmiana przebudowuje okno po zamknięciu ustawień, wyniki zostają. Teksty w `src/main/resources/callsign/i18n/messages*.properties` (plik bazowy = angielski), `config/I18n`. Tłumaczenia FR/IT/CS/DE do przejrzenia przez znającego język. Daty zawsze `yyyy-MM-dd`.
 - Motyw dzień/noc: Ustawienia → „Wygląd”, `ui.theme` (`day`/`night`), `night.css` nakładany na `app.css`.
 - Nagłówek: „Marek Śliwiński · v<wersja>”, wersja z `version.properties`.
-- Pasek statusu po wyszukaniu: tylko „Pobrano N lotów”; kafelki Rejsy/Loty/Linie bez podpisów.
+- Pasek statusu po wyszukaniu: tylko „Pobrano N lotów”.
+- Kafelki (decyzja 2026-12-13): **Kredyty OpenSky** (przycisk „Odśwież” w prawym górnym rogu, 30 kredytów) | **Loty** (= wiersze tabeli: callsign + destynacja + typ; dawne „Rejsy”) | **Linie lotnicze** | **Destynacje** (różne lotniska docelowe). Liczą to, co widać po filtrach. Dawny kafelek z sumą pojedynczych przelotów usunięty. Liczby z twardą spacją jako separatorem tysięcy.
 - Kod, nazwy klas i komentarze: angielski.
 
 ## Zasady pracy
@@ -176,7 +178,13 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 7. Eksport CSV, kopiowanie callsignu.
 8. (Opcjonalnie) `Fr24Source`.
 
-## Do rozstrzygnięcia (stan 2026-12-12, decyzje w następnej sesji)
+## Stan na koniec sesji 2026-12-13
+
+- Gałąź **`slim-runtime`** (wypchnięta): instalator z okrojoną Javą (`jlink`, runtime ~49 MB zamiast ~151 MB, instalator 46 MB zamiast 65 MB); przetestowana przez użytkownika po instalacji. Na `main` zostaje pełny instalator (decyzja użytkownika). 2026-12-14: `main` połączony do `slim-runtime` (okrojona Java w instalatorze i w `-Portable`), `main` bez zmian.
+- Wersjonowanie wstrzymane (wersja 1.0.1); testy przez `build-installer.ps1 -Portable`.
+- Czeka: mail do OpenSky o pisemną zgodę (użytkownik wysyła sam), potwierdzenie hipotezy o odnawianiu kredytów (sekcja „Odnowienie kredytów”), propozycje z dzisiejszej sesji niezrealizowane: mniejsza baza samolotów (tylko 3 kolumny, ~15–20 MB zamiast 108 MB), sprawdzanie aktualizacji z linkiem do flightsim.to.
+
+## Do rozstrzygnięcia (stan 2026-12-13)
 
 Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez decyzji i „koduj”.
 
@@ -245,6 +253,17 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 
 - Raz spadek był większy niż koszt zapytania (150 zamiast 30), bo w tym samym czasie użytkownik szukał w uruchomionej aplikacji — kredyty są wspólne dla konta. Kolejny pomiar w spokoju: 1 dzień = 30 (3190 → 3160). Koszty z sekcji wyżej obowiązują.
 
+### Odnowienie kredytów (zaobserwowane 2026-12-13)
+
+- Dokumentacja podaje tylko „Daily” (bez godziny). Obserwacja: **o północy (UTC ani lokalnie) nic się nie dzieje** (12.12 20:40 UTC: 1510; 13.12 rano: 1480).
+- **Pełny reset do 4000 jednorazowo** (nie stopniowy zwrot) między 09:29 a 10:15 UTC 13.12 (1420 → 4000; o 10:15 UTC 3940 po dwóch „Odśwież”). Pierwsze płatne zapytania na koncie: 12.12 ok. 09:58–10:11 UTC.
+- Hipoteza: pula odnawia się **~24 h po pierwszym zapytaniu „dnia”** (okno startuje z pierwszym zużyciem), a nie o stałej godzinie. Do potwierdzenia przy kolejnym resecie (spodziewany 14.12 ok. 10:15 UTC, jeśli okno liczy się od pierwszego zapytania po resecie).
+
+### Słownik lotnisk (2026-12-13)
+
+- `src/main/resources/callsign/data/airports.csv` (`icao,label`, etykieta = reszta linii): z OurAirports `airports.csv` (https://davidmegginson.github.io/ourairports-data/airports.csv, **domena publiczna**). Zostawione: 4-literowe kody ICAO (`icao_code`, inaczej `ident`) lotnisk large/medium albo z `scheduled_service=yes` — 5800 pozycji, ~150 KB. Etykieta: miasto (bez nawiasów) + nazwa bez „International Airport”/„Airport” itp.; miasto pomijane, gdy już jest w nazwie. Nazwy po angielsku/lokalnie, nie tłumaczone.
+- Używane w podpowiedzi nad kolumną „Destynacja” (`AirportDirectory.describe`: „LIRF – Rome–Fiumicino Leonardo da Vinci”, nieznane = sam kod).
+
 ### Słownik linii
 
 - `airlines.csv` wygenerowany z OpenFlights `airlines.dat` (ODbL): 5774 kody ICAO; przy duplikatach wygrywa wpis aktywny z kodem IATA. Część linii nie ma IATA (np. `ENY` Envoy) → „Nr lotu” puste. Brakuje niektórych operatorów (np. `WSN`).
@@ -264,6 +283,7 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Numer wersji tylko w `<version>` w `pom.xml`; okno czyta go z `src/main/resources/callsign/version.properties` (filtrowany przez Mavena). Start: **1.0.0** (tag `v1.0.0`).
 - **WSTRZYMANE (decyzja użytkownika 2026-12-13, do odwołania):** przy „commit i push” nie podnosić wersji, nie budować instalatora, nie tworzyć tagów — tylko commit i push. Wersja zostaje 1.0.1.
 - Przy każdym „commit i push” ze zmianą kodu Claude sam podnosi trzecią cyfrę o 1 (1.0.0 → 1.0.1; po 9 następna druga cyfra i trzecia 0: 1.0.9 → 1.1.0), buduje instalator, robi commit, tag `vX.Y.Z` z opisem i wypycha gałąź oraz tag. Zmiany samej notatki lub ustawień bez zmiany działania: bez nowej wersji. Wypchniętych tagów nie przesuwać.
+- Wersja testowa bez instalacji (decyzja użytkownika 2026-12-13: na czas testów przy „zbuduj” tylko ona, instalator i zip na wyraźne polecenie): `pwsh -File build-installer.ps1 -Portable` → `target\dist\Callsign\Callsign.exe` (folder z `app` i `runtime`, uruchamiany wprost; dane wspólne z instalacją w `~/.callsign`).
 - Instalator: `pwsh -File build-installer.ps1` → `target\dist\Callsign-Setup-<wersja>.exe` (jpackage, instalacja tylko dla użytkownika bez uprawnień administratora, skróty w menu Start i na pulpicie, wbudowana Java, stały `--win-upgrade-uuid`, więc nowa wersja zastępuje starą). Skrypt przerywa, gdy działa `Callsign.exe`.
 - Wymaga **WiX Toolset 3.14** (jpackage z JDK 21 nie obsługuje WiX 4+). Instalacja przez winget wymaga administratora i .NET 3.5, więc użyte są rozpakowane binaria `wix314-binaries.zip` z github.com/wixtoolset/wix3 w `%USERPROFILE%\tools\wix314` (skrypt dopisuje je do PATH tylko na czas budowy). Na drugim komputerze z Windows trzeba je rozpakować tak samo.
 - Wydawca w instalatorze: `Marek Sliwinski` bez polskich znaków (WiX 3 zapisuje MSI w stronie kodowej 1252, „Ś” daje błąd light 311).
