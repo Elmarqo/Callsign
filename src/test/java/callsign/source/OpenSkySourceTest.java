@@ -47,6 +47,13 @@ class OpenSkySourceTest {
     }
 
     @Test
+    void destinationSameAsOriginIsUnknown() throws Exception {
+        String json = "[{\"icao24\":\"a4b1c2\",\"callsign\":\"DAL999  \",\"estDepartureAirport\":\"KSEA\","
+                + "\"estArrivalAirport\":\"KSEA\",\"firstSeen\":1765324800,\"lastSeen\":1765371600}]";
+        assertNull(OpenSkySource.parseDepartures(json, aircraft).get(0).destination());
+    }
+
+    @Test
     void parsesEmptyArray() throws Exception {
         assertEquals(List.of(), OpenSkySource.parseDepartures("[]", aircraft));
     }

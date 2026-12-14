@@ -146,13 +146,18 @@ public final class OpenSkySource implements FlightDataSource {
         for (JsonNode f : JSON.readTree(json)) {
             String icao24 = trimToNull(f.path("icao24").asText(null));
             var known = aircraft.find(icao24);
+            String origin = trimToNull(f.path("estDepartureAirport").asText(null));
+            String destination = trimToNull(f.path("estArrivalAirport").asText(null));
+            if (destination != null && destination.equals(origin)) {
+                destination = null; // out-and-back glued into one flight (landing not seen): real destination unknown
+            }
             out.add(new FlightRecord(
                     trimToNull(f.path("callsign").asText(null)),
                     icao24,
                     known.map(AircraftDatabase.Aircraft::typeCode).orElse(null),
                     known.map(AircraftDatabase.Aircraft::registration).orElse(null),
-                    trimToNull(f.path("estDepartureAirport").asText(null)),
-                    trimToNull(f.path("estArrivalAirport").asText(null)),
+                    origin,
+                    destination,
                     Instant.ofEpochSecond(f.path("firstSeen").asLong()),
                     f.path("lastSeen").isNumber() ? Instant.ofEpochSecond(f.path("lastSeen").asLong()) : null));
         }

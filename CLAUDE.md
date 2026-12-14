@@ -32,6 +32,7 @@ Wynik służy do planowania realistycznych lotów w symulatorze (callsign do fli
 Grupowanie: ten sam callsign + ta sama destynacja + ten sam typ = jeden wiersz (decyzja użytkownika 2026-12-12: jeden typ = jeden wiersz, ten sam callsign może wystąpić w kilku wierszach, np. A320 i A20N).
 Loty bez rozpoznanej linii (callsign spoza `airlines.csv`, np. prywatne) **nie są wyświetlane** (decyzja 2026-12-12).
 Loty bez destynacji (`estArrivalAirport` = null) **nie są wyświetlane** (decyzja użytkownika 2026-12-12), tak jak loty bez rozpoznanego typu; ich liczba jest w KPI i pasku statusu.
+Destynacja równa lotnisku wylotu (OpenSky skleja lot tam i z powrotem, gdy nie zauważy lądowania; np. KSEA → KSEA, ~13 h) liczy się jako brak destynacji i też nie jest wyświetlana (decyzja użytkownika 2026-12-14; `OpenSkySource.parseDepartures`).
 Sortowanie domyślne: po liczbie wystąpień malejąco (licznik nie jest już pokazywany).
 
 ## Stack i środowisko
