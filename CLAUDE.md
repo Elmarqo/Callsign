@@ -184,27 +184,14 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 - Wersjonowanie wstrzymane (wersja 1.0.1); testy przez `build-installer.ps1 -Portable`.
 - Czeka: mail do OpenSky o pisemną zgodę (użytkownik wysyła sam), potwierdzenie hipotezy o odnawianiu kredytów (sekcja „Odnowienie kredytów”), propozycje z dzisiejszej sesji niezrealizowane: mniejsza baza samolotów (tylko 3 kolumny, ~15–20 MB zamiast 108 MB), sprawdzanie aktualizacji z linkiem do flightsim.to.
 
-## Następny krok: wersja na Maca (plan z 2026-12-14, na Macu M1)
+## Wersja na Maca (zrobiona 2026-12-14 na Macu M1)
 
-Na start sesji na Macu: `git pull` na `main`, przedstawić użytkownikowi ten plan, kodować dopiero po „koduj”. Bez nowej gałęzi: kod Javy/JavaFX jest wspólny, dochodzi tylko skrypt budowania (jpackage buduje wyłącznie dla systemu, na którym działa).
-
-1. **Sprawdzić start:** `mvn clean verify` i `mvn javafx:run` na Macu (Temurin 21 arm64). `pom.xml` nie wymaga zmian: openjfx sam dobiera klasyfikator (`mac-aarch64`), a `target/callsign.jar` z maven-shade zawiera natywne biblioteki JavaFX tylko dla systemu, na którym go zbudowano.
-2. **`build-mac.sh`** (obok `build-installer.ps1`, ten sam układ):
-   - przerwać, gdy działa Callsign; wersja z `<version>` w `pom.xml`; `mvn -q clean package`; `target/jpkg` z `callsign.jar`;
-   - ten sam krok `jlink` co w `build-installer.ps1` (te same moduły i locale) → `target/runtime`;
-   - wspólne argumenty jpackage jak `$common` (nazwa, wersja, ikona `callsign.icns`, vendor `Marek Sliwinski`, opis, `--runtime-image`, `--input`, `--main-jar`, `--main-class callsign.Main`, `--dest target/dist`) plus `--mac-package-identifier` (np. `io.github.elmarqo.callsign`) i `--mac-package-name Callsign`;
-   - `-p` / `--portable` (do testów, odpowiednik `-Portable`): `--type app-image` → `target/dist/Callsign.app`;
-   - bez przełącznika: `--type dmg` → `target/dist/Callsign-<wersja>.dmg` (zmienić nazwę na `Callsign-Setup-<wersja>.dmg`? do decyzji) + zip dla flightsim.to (`ditto -c -k` albo `zip`);
-   - `--license-file LICENSE.txt` w dmg (jpackage pokazuje licencję przy otwarciu obrazu); bez WiX.
-   - Skrypt z prawem wykonywania (`git update-index --chmod=+x build-mac.sh`), końce linii LF (dopisać `*.sh text eol=lf` do `.gitattributes`, bo repo edytowane też na Windowsie).
-3. **Ikona `callsign.icns`** w katalogu głównym (obok `callsign.ico`): z `src/main/resources/callsign/ui/icons/icon-*.png` przez `iconutil -c icns` z katalogu `callsign.iconset` (`icon_16x16.png`, `icon_16x16@2x.png` = 32, `icon_32x32.png`, `icon_32x32@2x.png` = 64, `icon_128x128.png`, `icon_128x128@2x.png` = 256, `icon_256x256.png`; brak PNG 512 — powiększyć `sips -z 512 512` albo pominąć rozmiary 512). Commitować sam `.icns`.
-4. **Przetestować `.app`** (podpowiedzi nad „Destynacja”, kafelki, ustawienia, wyszukiwanie, SimBrief w przeglądarce); dane w `~/.callsign` jak na Windowsie.
-5. **Dopisać ustalenia** (sekcja „Wersje i instalator”): polecenia budowy na Macu, rozmiary, problemy.
-
-Wiadomo z góry:
+- `build-mac.sh` (odpowiednik `build-installer.ps1`), ikona `callsign.icns`; kod Javy i `pom.xml` bez zmian. Szczegóły budowy w sekcji „Wersje i instalator”.
+- Przetestowana przez użytkownika `.app` z `--portable`: działa.
+- `.dmg` zbudowany, ale nie instalowany (decyzja użytkownika 2026-12-14: instalacja na Macu dopiero po wyjściu Windows ze stanu rozwojowego).
 - **Gatekeeper:** bez podpisu i notaryzacji (konto Apple Developer, 99 USD/rok) macOS blokuje start po dwukliku. Obejście: prawy przycisk → „Otwórz”; w nowszych macOS Ustawienia systemowe → Prywatność i ochrona → „Otwórz mimo to”. Opisać na flightsim.to, jak SmartScreen. Podpis — do decyzji użytkownika, na razie bez.
 - **Tylko Apple Silicon:** build z M1 działa na Macach arm64. Intel wymaga osobnego builda (Mac Intel albo JDK/JavaFX x64) — do decyzji, na razie nie.
-- Wersjonowanie nadal wstrzymane (1.0.1).
+- Przy starcie JavaFX loguje `WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module'` (skutek jara z maven-shade) — nie przeszkadza.
 
 ## Do rozstrzygnięcia (stan 2026-12-13)
 
@@ -235,7 +222,7 @@ Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez
    - zakaz uploadów będących tylko linkiem do innej strony; README/dokumenty nie jako osobne pozycje (mogą być w archiwum);
    - limit ok. 2,5–3 GB na plik (nas nie dotyczy).
    - Pobranie przeglądarką z flightsim.to dodaje „Mark of the Web” → ostrzeżenie SmartScreen przy **każdej** instalacji (także aktualizacji); obejście opisać na stronie Callsign na flightsim.to.
-6. **Otwarte z planu (bez terminu):** cache odpowiedzi OpenSky (krok 5; dziś każde wyszukiwanie kosztuje kredyty), eksport CSV (krok 7), wersja na Maca, źródło FR24, odmiana „Pobrano 1 lotów” po polsku, przejrzenie tłumaczeń CS/DE/FR/IT przez znających język.
+6. **Otwarte z planu (bez terminu):** cache odpowiedzi OpenSky (krok 5; dziś każde wyszukiwanie kosztuje kredyty), eksport CSV (krok 7), źródło FR24, odmiana „Pobrano 1 lotów” po polsku, przejrzenie tłumaczeń CS/DE/FR/IT przez znających język.
 
 ## Ustalenia
 
@@ -309,7 +296,9 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Instalator: `pwsh -File build-installer.ps1` → `target\dist\Callsign-Setup-<wersja>.exe` (jpackage, instalacja tylko dla użytkownika bez uprawnień administratora, skróty w menu Start i na pulpicie, wbudowana Java, stały `--win-upgrade-uuid`, więc nowa wersja zastępuje starą). Skrypt przerywa, gdy działa `Callsign.exe`.
 - Wymaga **WiX Toolset 3.14** (jpackage z JDK 21 nie obsługuje WiX 4+). Instalacja przez winget wymaga administratora i .NET 3.5, więc użyte są rozpakowane binaria `wix314-binaries.zip` z github.com/wixtoolset/wix3 w `%USERPROFILE%\tools\wix314` (skrypt dopisuje je do PATH tylko na czas budowy). Na drugim komputerze z Windows trzeba je rozpakować tak samo.
 - Wydawca w instalatorze: `Marek Sliwinski` bez polskich znaków (WiX 3 zapisuje MSI w stronie kodowej 1252, „Ś” daje błąd light 311).
-- Ikona instalatora i exe: `callsign.ico` (z ikon PNG aplikacji). Wersja na Maca: plan w sekcji „Następny krok: wersja na Maca”.
+- Ikona instalatora i exe: `callsign.ico` (z ikon PNG aplikacji).
+- **Mac** (tylko na Macu, jpackage buduje wyłącznie dla bieżącego systemu): `./build-mac.sh --portable` (albo `-p`) → `target/dist/Callsign.app` (~61 MB, w tym runtime ~51 MB; ~16 s); `./build-mac.sh` → `target/dist/Callsign-Setup-<wersja>.dmg` (~45 MB, z licencją) + `target/dist/Callsign-Mac-<wersja>.zip` dla flightsim.to (nazwa z „Mac”, żeby nie kolidowała z zipem z Windows). Ten sam `jlink` co na Windows, `--mac-package-identifier io.github.elmarqo.callsign`. Skrypt przerywa, gdy działa Callsign. `mvn clean` usuwa poprzednią `.app`.
+- Ikona Maca `callsign.icns`: z `src/main/resources/callsign/ui/icons/icon-*.png` przez `iconutil -c icns` (rozmiary 16–256 z @2x; bez 512 — brak PNG, macOS sam skaluje).
 
 ### Uruchamianie
 
