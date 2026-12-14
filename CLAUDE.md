@@ -31,7 +31,7 @@ Wynik służy do planowania realistycznych lotów w symulatorze (callsign do fli
 
 Grupowanie: ten sam callsign + ta sama destynacja + ten sam typ = jeden wiersz (decyzja użytkownika 2026-12-12: jeden typ = jeden wiersz, ten sam callsign może wystąpić w kilku wierszach, np. A320 i A20N).
 Loty bez rozpoznanej linii (callsign spoza `airlines.csv`, np. prywatne) **nie są wyświetlane** (decyzja 2026-12-12).
-Loty bez destynacji (`estArrivalAirport` = null) **nie są wyświetlane** (decyzja użytkownika 2026-12-12), tak jak loty bez rozpoznanego typu; ich liczba jest w KPI i pasku statusu.
+Loty bez destynacji (`estArrivalAirport` = null) **nie są wyświetlane** (decyzja użytkownika 2026-12-12), tak jak loty bez rozpoznanego typu. Liczba pominiętych nie jest nigdzie pokazywana — nad tabelą tylko stała podpowiedź „Pomijane są loty bez typu, destynacji lub linii oraz spoza listy typów” (stan 2026-12-14).
 Destynacja równa lotnisku wylotu (OpenSky skleja lot tam i z powrotem, gdy nie zauważy lądowania; np. KSEA → KSEA, ~13 h) liczy się jako brak destynacji i też nie jest wyświetlana (decyzja użytkownika 2026-12-14; `OpenSkySource.parseDepartures`).
 Sortowanie domyślne: po liczbie wystąpień malejąco (licznik nie jest już pokazywany).
 
@@ -82,7 +82,7 @@ public interface FlightDataSource {
   - pola odpowiedzi m.in.: `icao24`, `callsign` (z białymi znakami — trimować), `firstSeen`, `lastSeen`, `estDepartureAirport`, `estArrivalAirport` (może być `null`),
   - 404 = brak lotów w oknie (to nie błąd),
   - 429 = wyczerpane kredyty → pokazać komunikat z nagłówka `X-Rate-Limit-Retry-After-Seconds`.
-- **Typu samolotu NIE ma w odpowiedzi.** Dopasowanie po `icao24` z publicznej bazy samolotów OpenSky (CSV, pobierana raz i trzymana lokalnie, odświeżana ręcznie z UI). Brak wpisu → lot **pomijany na liście** (decyzja użytkownika 2026-12-12, zamiast przełącznika „pokaż nieznane typy”); liczba pominiętych widoczna w KPI i pasku statusu.
+- **Typu samolotu NIE ma w odpowiedzi.** Dopasowanie po `icao24` z publicznej bazy samolotów OpenSky (CSV, pobierana raz i trzymana lokalnie, odświeżana ręcznie z UI). Brak wpisu → lot **pomijany na liście** (decyzja użytkownika 2026-12-12, zamiast przełącznika „pokaż nieznane typy”); liczba pominiętych nie jest pokazywana (zob. „Grupowanie” wyżej).
 
 ### Do zweryfikowania przy implementacji (nie zgadywać)
 
@@ -147,7 +147,7 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 
 - Jedno okno: pola Lotnisko (ICAO, walidacja 4 znaki), Typ (ComboBox z rodzinami + wpis ręczny), Okres (DatePicker od/do lub szybkie 1/3/7 dni), przycisk **Szukaj**.
 - Tabela z sortowaniem po kolumnach, filtr tekstowy nad tabelą.
-- Pasek statusu: źródło danych, liczba lotów, ile bez typu/destynacji, stan kredytów (jeśli dostępny).
+- Pasek statusu: tylko „Pobrano N lotów” (wszystkie odloty z OpenSky, przed filtrami); liczby pominiętych (bez typu/destynacji/linii) nie są pokazywane.
 - Zapytania w tle (`Task`/`Service`), UI nigdy nie zamarza; przycisk Anuluj.
 - Kopiowanie callsignu do schowka (dwuklik lub menu kontekstowe).
 - Eksport wyniku do CSV.
