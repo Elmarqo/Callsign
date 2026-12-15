@@ -77,6 +77,9 @@ public final class AircraftDatabase {
                 continue;
             }
             String t = rec.get(type).trim();
+            if (t.equals("A380")) {
+                t = "A388"; // not an ICAO code; OpenSky has it on one Emirates A380 (A6-EEQ)
+            }
             String r = rec.get(reg).trim();
             if (t.isEmpty() && r.isEmpty()) {
                 continue;

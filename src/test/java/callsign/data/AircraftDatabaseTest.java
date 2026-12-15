@@ -52,6 +52,12 @@ class AircraftDatabaseTest {
     }
 
     @Test
+    void fixesA380TypeCode() throws Exception {
+        AircraftDatabase db = AircraftDatabase.parse(new StringReader("'icao24','registration','typecode'\n'89abcd','A6-ZZZ','A380'\n"));
+        assertEquals(Optional.of(new Aircraft("A388", "A6-ZZZ")), db.find("89abcd"));
+    }
+
+    @Test
     void rejectsUnknownFormat() {
         assertThrows(IOException.class, () -> AircraftDatabase.parse(new StringReader("\"icao24\",\"model\"\n")));
     }
