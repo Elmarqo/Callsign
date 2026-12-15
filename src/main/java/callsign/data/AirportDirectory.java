@@ -12,6 +12,7 @@ import java.util.Optional;
 
 /** Airport ICAO code → label (city and name), from the bundled airports.csv (OurAirports, public domain). */
 public final class AirportDirectory {
+    private static final Map<String, String> ALIASES = load("/callsign/data/airport-aliases.csv");
     private final Map<String, String> byIcao;
 
     private AirportDirectory(Map<String, String> byIcao) {
@@ -19,9 +20,18 @@ public final class AirportDirectory {
     }
 
     public static AirportDirectory bundled() {
+        return new AirportDirectory(load("/callsign/data/airports.csv"));
+    }
+
+    /** OurAirports ident (as OpenSky returns it, e.g. "IN-0276") → ICAO code ("VANM"); other codes unchanged. */
+    public static String toIcao(String ident) {
+        return ident == null ? null : ALIASES.getOrDefault(ident, ident);
+    }
+
+    private static Map<String, String> load(String resource) {
         try (Reader in = new InputStreamReader(
-                AirportDirectory.class.getResourceAsStream("/callsign/data/airports.csv"), StandardCharsets.UTF_8)) {
-            return parse(in);
+                AirportDirectory.class.getResourceAsStream(resource), StandardCharsets.UTF_8)) {
+            return parse(in).byIcao;
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

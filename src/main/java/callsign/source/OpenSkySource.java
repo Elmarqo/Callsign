@@ -3,6 +3,7 @@ package callsign.source;
 import callsign.config.Config;
 import callsign.config.I18n;
 import callsign.data.AircraftDatabase;
+import callsign.data.AirportDirectory;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
@@ -146,8 +147,8 @@ public final class OpenSkySource implements FlightDataSource {
         for (JsonNode f : JSON.readTree(json)) {
             String icao24 = trimToNull(f.path("icao24").asText(null));
             var known = aircraft.find(icao24);
-            String origin = trimToNull(f.path("estDepartureAirport").asText(null));
-            String destination = trimToNull(f.path("estArrivalAirport").asText(null));
+            String origin = AirportDirectory.toIcao(trimToNull(f.path("estDepartureAirport").asText(null)));
+            String destination = AirportDirectory.toIcao(trimToNull(f.path("estArrivalAirport").asText(null)));
             if (destination != null && destination.equals(origin)) {
                 destination = null; // out-and-back glued into one flight (landing not seen): real destination unknown
             }

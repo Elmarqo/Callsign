@@ -54,6 +54,13 @@ class OpenSkySourceTest {
     }
 
     @Test
+    void ourAirportsIdentBecomesIcaoCode() throws Exception {
+        String json = "[{\"icao24\":\"a4b1c2\",\"callsign\":\"UAE500  \",\"estDepartureAirport\":\"OMDB\","
+                + "\"estArrivalAirport\":\"IN-0276\",\"firstSeen\":1765324800,\"lastSeen\":1765335600}]";
+        assertEquals("VANM", OpenSkySource.parseDepartures(json, aircraft).get(0).destination());
+    }
+
+    @Test
     void parsesEmptyArray() throws Exception {
         assertEquals(List.of(), OpenSkySource.parseDepartures("[]", aircraft));
     }

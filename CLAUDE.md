@@ -272,6 +272,7 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 
 - `src/main/resources/callsign/data/airports.csv` (`icao,label`, etykieta = reszta linii): z OurAirports `airports.csv` (https://davidmegginson.github.io/ourairports-data/airports.csv, **domena publiczna**). Zostawione: 4-literowe kody ICAO (`icao_code`, inaczej `ident`) lotnisk large/medium albo z `scheduled_service=yes` — 5800 pozycji, ~150 KB. Etykieta: miasto (bez nawiasów) + nazwa bez „International Airport”/„Airport” itp.; miasto pomijane, gdy już jest w nazwie. Nazwy po angielsku/lokalnie, nie tłumaczone.
 - Używane w podpowiedzi nad kolumną „Destynacja” (`AirportDirectory.describe`: „LIRF – Rome–Fiumicino Leonardo da Vinci”, nieznane = sam kod).
+- **OpenSky zwraca identyfikatory OurAirports, nie zawsze ICAO** (2026-12-15): nowe lotniska mają `ident` typu `IN-0276` (= `VANM` Navi Mumbai). `airport-aliases.csv` (`ident,icao`, 213 pozycji: lotniska z `airports.csv`, których `ident` ≠ ICAO; ICAO z `icao_code`, inaczej `gps_code`) — `AirportDirectory.toIcao` zamienia lotnisko wylotu i destynację w `OpenSkySource.parseDepartures`. Niesprawdzone: czy zapytanie `flights/departure` z `airport=VANM` działa, czy OpenSky zna tylko `IN-0276`.
 
 ### Słownik linii
 
