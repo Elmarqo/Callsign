@@ -33,6 +33,7 @@ Grupowanie: ten sam callsign + ta sama destynacja + ten sam typ = jeden wiersz (
 Loty bez rozpoznanej linii (callsign spoza `airlines.csv`, np. prywatne) **nie są wyświetlane** (decyzja 2026-12-12).
 Loty bez destynacji (`estArrivalAirport` = null) **nie są wyświetlane** (decyzja użytkownika 2026-12-12), tak jak loty bez rozpoznanego typu. Liczba pominiętych nie jest nigdzie pokazywana — nad tabelą tylko stała podpowiedź „Pomijane są loty bez typu, destynacji lub linii oraz spoza listy typów” (stan 2026-12-14).
 Destynacja równa lotnisku wylotu (OpenSky skleja lot tam i z powrotem, gdy nie zauważy lądowania; np. KSEA → KSEA, ~13 h) liczy się jako brak destynacji i też nie jest wyświetlana (decyzja użytkownika 2026-12-14; `OpenSkySource.parseDepartures`).
+Destynacja spoza `airports.csv` (małe lądowisko najbliższe miejscu, gdzie OpenSky zgubił samolot, np. `KR-0299` zamiast RKSI, `RU-10179` zamiast UUDD) też liczy się jako brak destynacji (decyzja użytkownika 2026-12-15).
 Sortowanie domyślne: po liczbie wystąpień malejąco (licznik nie jest już pokazywany).
 
 ## Stack i środowisko

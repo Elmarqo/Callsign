@@ -151,6 +151,8 @@ public final class OpenSkySource implements FlightDataSource {
             String destination = AirportDirectory.toIcao(trimToNull(f.path("estArrivalAirport").asText(null)));
             if (destination != null && destination.equals(origin)) {
                 destination = null; // out-and-back glued into one flight (landing not seen): real destination unknown
+            } else if (AirportDirectory.bundled().label(destination).isEmpty()) {
+                destination = null; // small airfield near the last seen position (e.g. KR-0299 instead of RKSI): a guess
             }
             out.add(new FlightRecord(
                     trimToNull(f.path("callsign").asText(null)),
