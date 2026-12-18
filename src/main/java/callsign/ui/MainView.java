@@ -49,6 +49,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.CustomMenuItem;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.ContextMenu;
@@ -152,7 +154,11 @@ public final class MainView {
         if (previous != null) {
             selectedTypes.addAll(previous.selectedTypes); // before the type menu is built
         }
-        root.setTop(new VBox(header(), searchBar(), kpis()));
+        VBox top = new VBox(header(), searchBar(), kpis());
+        if (System.getProperty("os.name", "").startsWith("Mac")) {
+            top.getChildren().add(0, macMenuBar());
+        }
+        root.setTop(top);
         root.setCenter(results());
         root.setBottom(statusBar());
         wireBehaviour();
@@ -220,6 +226,16 @@ public final class MainView {
         box.setAlignment(Pos.BASELINE_LEFT);
         box.getStyleClass().add("header");
         return box;
+    }
+
+    /** macOS: Options > Settings… in the system menu bar at the top of the screen (takes no space in the window). */
+    private Node macMenuBar() {
+        MenuItem settings = new MenuItem(t("settings") + "\u2026");
+        settings.setAccelerator(new KeyCodeCombination(KeyCode.COMMA, KeyCombination.SHORTCUT_DOWN));
+        settings.setOnAction(e -> openSettings());
+        MenuBar bar = new MenuBar(new Menu(t("menu.options"), null, settings));
+        bar.setUseSystemMenuBar(true);
+        return bar;
     }
 
     private Node searchBar() {
