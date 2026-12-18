@@ -148,6 +148,10 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 
 - Jedno okno: pola Lotnisko (ICAO, walidacja 4 znaki), Typ (ComboBox z rodzinami + wpis ręczny), Okres (DatePicker od/do lub szybkie 1/3/7 dni), przycisk **Szukaj**.
 - Tabela z sortowaniem po kolumnach, filtr tekstowy nad tabelą.
+- Pola **Wylot** i **Przylot** (decyzja użytkownika 2026-12-18; pole „Przylot” dawniej „Destynacja (opcja)”):
+  - wylot wypełniony (4 znaki) → odloty z tego lotniska; destynacja to filtr po początku kodu (`KORD`, `KL`), działa od razu, bez kredytów;
+  - wylot pusty, destynacja z pełnym kodem ICAO → **szukanie odwrócone**: przyloty na to lotnisko (`flights/arrival`), pole wylotu filtruje po lotnisku wylotu (po początku kodu); oba wypełnione = odloty;
+  - tryb ustala się przy „Szukaj”; w trybie przylotów kolumna „Destynacja” → „Wylot”, kafelek „Destynacje” → „Lotniska wylotu”, grupowanie callsign + lotnisko wylotu + typ (`FlightRow.airport` = drugi koniec lotu), SimBrief z zamienionymi `orig`/`dest`; pomijane loty symetrycznie (wylot nieznany, równy lotnisku przylotu albo spoza `airports.csv`).
 - Pasek statusu: tylko „Pobrano N lotów” (wszystkie odloty z OpenSky, przed filtrami); liczby pominiętych (bez typu/destynacji/linii) nie są pokazywane.
 - Zapytania w tle (`Task`/`Service`), UI nigdy nie zamarza; przycisk Anuluj.
 - Kopiowanie callsignu do schowka (dwuklik lub menu kontekstowe). Pojedyncze kliknięcie w zaznaczony wiersz go odznacza (2026-12-13).
@@ -244,6 +248,12 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Token: odpowiedź ma `expires_in=1800`, `token_type="Bearer"`.
 - **Pola odpowiedzi potwierdzone** na prawdziwym zapytaniu, identyczne jak w `src/test/resources/opensky/departures-KPHX.json`: `icao24`, `firstSeen`, `estDepartureAirport`, `lastSeen`, `estArrivalAirport` (bywa `null`), `callsign` (ze spacjami na końcu), `estDepartureAirportHorizDistance`, `estDepartureAirportVertDistance`, `estArrivalAirportHorizDistance`, `estArrivalAirportVertDistance`, `departureAirportCandidatesCount`, `arrivalAirportCandidatesCount`.
 - Skala: KPHX, 1 dzień = 622 odloty (wszystkie typy, w tym GA i biznesowe).
+
+### Przyloty `flights/arrival` (dokumentacja, sprawdzone 2026-12-18)
+
+- `GET /api/flights/arrival?airport=…&begin=…&end=…`, okno „must not be larger than two days”, 404 = brak lotów. Pola odpowiedzi dokumentacja nie wymienia (tabela pusta na stronie) — przyjęte jak w `departure`, **niesprawdzone na prawdziwym koncie**.
+- Dokumentacja: „arrivals are updated by a batch process at night, i.e., only arrivals from the previous day or earlier are available”. Przy `departure` takiej uwagi nie ma (i odloty są na bieżąco). Dlatego w trybie przylotów okno kończy się o 00:00 UTC dziś (dzisiejszy dzień nie jest odpytywany, nie marnuje kredytów); okres tylko z dzisiaj = błąd w formularzu. Do sprawdzenia, czy dane rzeczywiście pojawiają się dopiero po nocy.
+- Koszt jak dla `departure` (te same kawałki po ≤ 2 dni UTC; 7 dni = 120, przy oknie do wczoraj zwykle tyle samo).
 
 ### Baza samolotów OpenSky (sprawdzone 2026-12-12)
 

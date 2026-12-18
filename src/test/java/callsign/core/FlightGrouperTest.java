@@ -37,6 +37,16 @@ class FlightGrouperTest {
     }
 
     @Test
+    void arrivalsGroupByOrigin() {
+        Instant t = Instant.ofEpochSecond(100);
+        FlightRecord fromOrd = new FlightRecord("AAL1", "a", "A321", "N1", "KORD", "KPHX", t, t.plusSeconds(3600));
+        FlightRecord fromDfw = new FlightRecord("AAL1", "b", "A321", "N2", "KDFW", "KPHX", t, t.plusSeconds(3600));
+        List<FlightRow> rows = FlightGrouper.group(List.of(fromOrd, fromDfw, fromOrd), AIRLINES, true);
+        assertEquals(List.of("KORD", "KDFW"), rows.stream().map(FlightRow::airport).toList());
+        assertEquals(2, rows.get(0).count());
+    }
+
+    @Test
     void flightTimeIsTheMedianOfKnownTimes() {
         Instant t = Instant.EPOCH;
         FlightRecord a = new FlightRecord("X", "a", "A320", null, "KPHX", "KORD", t, t.plusSeconds(100));

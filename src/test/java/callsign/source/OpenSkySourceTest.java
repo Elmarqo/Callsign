@@ -68,6 +68,22 @@ class OpenSkySourceTest {
     }
 
     @Test
+    void arrivalsCheckTheOriginInsteadOfTheDestination() throws Exception {
+        String json = "[{\"icao24\":\"a4b1c2\",\"callsign\":\"AAL1234 \",\"estDepartureAirport\":\"KORD\","
+                + "\"estArrivalAirport\":\"KPHX\",\"firstSeen\":1765324800,\"lastSeen\":1765335600},"
+                + "{\"icao24\":\"a4b1c2\",\"callsign\":\"DAL999  \",\"estDepartureAirport\":\"KPHX\","
+                + "\"estArrivalAirport\":\"KPHX\",\"firstSeen\":1765324800,\"lastSeen\":1765371600},"
+                + "{\"icao24\":\"a4b1c2\",\"callsign\":\"UAE322  \",\"estDepartureAirport\":\"KR-0299\","
+                + "\"estArrivalAirport\":\"KPHX\",\"firstSeen\":1765324800,\"lastSeen\":1765335600}]";
+        List<FlightRecord> flights = OpenSkySource.parseArrivals(json, aircraft);
+        assertEquals("KORD", flights.get(0).origin());
+        assertEquals("KPHX", flights.get(0).destination());
+        assertNull(flights.get(1).origin()); // same as the queried airport
+        assertEquals("KPHX", flights.get(1).destination());
+        assertNull(flights.get(2).origin()); // not on the airport list
+    }
+
+    @Test
     void parsesEmptyArray() throws Exception {
         assertEquals(List.of(), OpenSkySource.parseDepartures("[]", aircraft));
     }

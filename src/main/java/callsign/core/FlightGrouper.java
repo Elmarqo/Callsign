@@ -11,9 +11,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Function;
 
 /**
- * Groups flights by callsign + destination + aircraft type (one type per row, so a callsign flown with
+ * Groups flights by callsign + other airport (destination, or origin for arrivals) + aircraft type (one type per row, so a callsign flown with
  * A320 and A20N gives two rows) and names the airline from the callsign; rows sorted by
  * count, most frequent first.
  */
@@ -22,9 +23,16 @@ public final class FlightGrouper {
     }
 
     public static List<FlightRow> group(Collection<FlightRecord> flights, AirlineDirectory airlines) {
+        return group(flights, airlines, false);
+    }
+
+    /** {@code arrivals}: rows keyed and labelled by the origin instead of the destination. */
+    public static List<FlightRow> group(Collection<FlightRecord> flights, AirlineDirectory airlines,
+            boolean arrivals) {
+        Function<FlightRecord, String> other = arrivals ? FlightRecord::origin : FlightRecord::destination;
         Map<List<String>, List<FlightRecord>> groups = new LinkedHashMap<>();
         for (FlightRecord f : flights) {
-            groups.computeIfAbsent(Arrays.asList(f.callsign(), f.destination(), f.typeCode()), k -> new ArrayList<>())
+            groups.computeIfAbsent(Arrays.asList(f.callsign(), other.apply(f), f.typeCode()), k -> new ArrayList<>())
                     .add(f);
         }
         List<FlightRow> rows = new ArrayList<>();
@@ -33,7 +41,7 @@ public final class FlightGrouper {
             FlightRecord last = g.get(0);
             rows.add(new FlightRow(last.callsign(),
                     airlines.airline(last.callsign()).map(AirlineDirectory.Airline::name).orElse(null),
-                    last.destination(),
+                    other.apply(last),
                     last.typeCode(), g.size(), medianFlightTime(g), last.departureTime(),
                     g.stream().map(FlightRecord::registration).filter(Objects::nonNull).findFirst().orElse(null)));
         }

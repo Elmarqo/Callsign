@@ -68,7 +68,7 @@ public final class OpenSkySource implements FlightDataSource {
      */
     public OptionalLong checkCredits() throws IOException, InterruptedException {
         Instant now = Instant.now();
-        fetchDepartures("EPWA", now.minus(1, ChronoUnit.HOURS), now);
+        fetch("departure", "EPWA", now.minus(1, ChronoUnit.HOURS), now);
         return remainingCredits();
     }
 
@@ -79,19 +79,32 @@ public final class OpenSkySource implements FlightDataSource {
     @Override
     public List<FlightRecord> departures(String airportIcao, Instant from, Instant to)
             throws IOException, InterruptedException {
+        return inChunks("departure", airportIcao, from, to);
+    }
+
+    /** Arrivals come from a nightly batch: only the previous UTC day or earlier (OpenSky docs). */
+    @Override
+    public List<FlightRecord> arrivals(String airportIcao, Instant from, Instant to)
+            throws IOException, InterruptedException {
+        return inChunks("arrival", airportIcao, from, to);
+    }
+
+    private List<FlightRecord> inChunks(String kind, String airportIcao, Instant from, Instant to)
+            throws IOException, InterruptedException {
         List<FlightRecord> all = new ArrayList<>();
         for (Instant start = from; start.isBefore(to); ) {
             Instant next = start.truncatedTo(ChronoUnit.DAYS).plus(2, ChronoUnit.DAYS);
             Instant end = next.isBefore(to) ? next : to;
-            all.addAll(fetchDepartures(airportIcao, start, end.minusSeconds(1))); // end is inclusive
+            all.addAll(fetch(kind, airportIcao, start, end.minusSeconds(1))); // end is inclusive
             start = end;
         }
         return all;
     }
 
-    private List<FlightRecord> fetchDepartures(String airportIcao, Instant from, Instant to)
+    /** {@code kind}: "departure" or "arrival" (same response format). */
+    private List<FlightRecord> fetch(String kind, String airportIcao, Instant from, Instant to)
             throws IOException, InterruptedException {
-        URI uri = URI.create(API + "/flights/departure?airport=" + enc(airportIcao)
+        URI uri = URI.create(API + "/flights/" + kind + "?airport=" + enc(airportIcao)
                 + "&begin=" + from.getEpochSecond() + "&end=" + to.getEpochSecond());
         HttpResponse<String> resp = get(uri);
         if (resp.statusCode() == 401) { // token expired early: refresh once and retry
@@ -102,7 +115,8 @@ public final class OpenSkySource implements FlightDataSource {
         }
         resp.headers().firstValueAsLong("X-Rate-Limit-Remaining").ifPresent(r -> remainingCredits = r);
         return switch (resp.statusCode()) {
-            case 200 -> parseDepartures(resp.body(), aircraft);
+            case 200 -> kind.equals("arrival") ? parseArrivals(resp.body(), aircraft)
+                    : parseDepartures(resp.body(), aircraft);
             case 404 -> List.of(); // no flights in the window
             case 429 -> throw new FlightDataException(I18n.t("err.credits",
                     resp.headers().firstValue("X-Rate-Limit-Retry-After-Seconds").orElse("?")));
@@ -141,18 +155,38 @@ public final class OpenSkySource implements FlightDataSource {
         return token;
     }
 
-    /** OpenSky has no aircraft type: it comes from the aircraft database by icao24 (null if unknown). */
     static List<FlightRecord> parseDepartures(String json, AircraftDatabase aircraft) throws IOException {
+        return parse(json, aircraft, false);
+    }
+
+    static List<FlightRecord> parseArrivals(String json, AircraftDatabase aircraft) throws IOException {
+        return parse(json, aircraft, true);
+    }
+
+    /**
+     * OpenSky has no aircraft type: it comes from the aircraft database by icao24 (null if unknown).
+     * The other airport (destination of departures, origin of arrivals) is an estimate and becomes null
+     * when it is the queried airport or not on the airport list.
+     */
+    private static List<FlightRecord> parse(String json, AircraftDatabase aircraft, boolean arrivals)
+            throws IOException {
         List<FlightRecord> out = new ArrayList<>();
         for (JsonNode f : JSON.readTree(json)) {
             String icao24 = trimToNull(f.path("icao24").asText(null));
             var known = aircraft.find(icao24);
             String origin = AirportDirectory.toIcao(trimToNull(f.path("estDepartureAirport").asText(null)));
             String destination = AirportDirectory.toIcao(trimToNull(f.path("estArrivalAirport").asText(null)));
-            if (destination != null && destination.equals(origin)) {
-                destination = null; // out-and-back glued into one flight (landing not seen): real destination unknown
-            } else if (AirportDirectory.bundled().label(destination).isEmpty()) {
-                destination = null; // small airfield near the last seen position (e.g. KR-0299 instead of RKSI): a guess
+            String other = arrivals ? origin : destination;
+            String queried = arrivals ? destination : origin;
+            if (other != null && other.equals(queried)) {
+                other = null; // out-and-back glued into one flight (landing or take-off not seen): unknown
+            } else if (AirportDirectory.bundled().label(other).isEmpty()) {
+                other = null; // small airfield near the first/last seen position (e.g. KR-0299 instead of RKSI)
+            }
+            if (arrivals) {
+                origin = other;
+            } else {
+                destination = other;
             }
             out.add(new FlightRecord(
                     trimToNull(f.path("callsign").asText(null)),

@@ -119,7 +119,9 @@ public final class MainView {
     private final ProgressBar kpiCreditsBar = new ProgressBar(0);
     private final Label kpiFlights = new Label("—"); // table rows: callsign + destination + type
     private final Label kpiAirlines = new Label("—");
-    private final Label kpiDestinations = new Label("—");
+    private final Label kpiDestinations = new Label("—"); // other airports: destinations, or origins for arrivals
+    private final Label kpiDestinationsCaption = caption(t("kpi.destinations"));
+    private TableColumn<FlightRow, String> airportColumn;
     private final TableView<FlightRow> table = new TableView<>();
     private final Label placeholder = new Label(t("placeholder.start"));
     private final ObservableList<FlightRow> rows = FXCollections.observableArrayList();
@@ -136,7 +138,8 @@ public final class MainView {
     private final AirportDirectory airports = AirportDirectory.bundled();
     private Task<?> currentTask;
     private List<FlightRecord> flights = List.of();
-    private String lastAirport;
+    private String lastAirport; // airport of the last search
+    private boolean arrivals; // the last search was for arrivals at lastAirport (departure field filters)
     private final HostServices browser;
 
     public MainView(HostServices browser) {
@@ -173,6 +176,8 @@ public final class MainView {
         filter.setText(p.filter.getText());
         flights = p.flights;
         lastAirport = p.lastAirport;
+        arrivals = p.arrivals;
+        updateModeLabels();
         regroup();
         int airline = p.airlineFilter.getSelectionModel().getSelectedIndex(); // 0 = "all", named differently now
         if (airline > 0 && airline < airlineFilter.getItems().size()) {
@@ -218,7 +223,7 @@ public final class MainView {
     }
 
     private Node searchBar() {
-        airport.setPromptText("KPHX");
+        airport.setPromptText("EPWR");
         airport.setPrefColumnCount(5);
         airport.setTextFormatter(icaoFormatter());
         airport.setTooltip(new Tooltip(t("airport.tooltip")));
@@ -267,7 +272,7 @@ public final class MainView {
         Pane hintSlot = new Pane(formHint);
         hintSlot.setPrefSize(0, 16);
 
-        destination.setPromptText(t("destination.prompt"));
+        destination.setPromptText("YSSY");
         destination.setPrefColumnCount(7);
         destination.setTextFormatter(icaoFormatter());
         destination.setTooltip(new Tooltip(t("destination.tooltip")));
@@ -310,7 +315,8 @@ public final class MainView {
         table.getColumns().addAll(List.of(
                 column(t("col.callsign"), FlightRow::callsign, s -> s, 110, "strong", "mono", "c-callsign"),
                 column(t("col.airline"), FlightRow::airline, s -> s, 200),
-                column(t("col.destination"), FlightRow::destination, s -> s, airports::describe, 110, "mono"),
+                airportColumn = column(t("col.destination"), FlightRow::airport, s -> s, airports::describe, 110,
+                        "mono"),
                 column(t("col.type"), FlightRow::typeCode, s -> s, 120, "mono", "c-type"),
                 column(t("col.time"), FlightRow::flightTime,
                         d -> d.toHours() + ":" + String.format("%02d", d.toMinutesPart()), 110, "mono"),
@@ -382,7 +388,11 @@ public final class MainView {
         busy.visibleProperty().bind(running);
         refreshDb.disableProperty().bind(running.or(dbReady.not()));
 
-        airport.textProperty().addListener((o, a, b) -> validate());
+        airport.textProperty().addListener((o, a, b) -> {
+            validate();
+            applyFilters();
+        });
+        destination.textProperty().addListener((o, a, b) -> validate());
         fromDate.valueProperty().addListener((o, a, b) -> onDatesChanged());
         toDate.valueProperty().addListener((o, a, b) -> onDatesChanged());
         running.addListener((o, a, b) -> validate());
@@ -415,7 +425,9 @@ public final class MainView {
         String problem = null;
         LocalDate from = fromDate.getValue();
         LocalDate to = toDate.getValue();
-        if (airport.getText().length() != 4) {
+        String info = null;
+        LocalDate today = LocalDate.now(ZoneOffset.UTC);
+        if (!searchingArrivals() && airport.getText().length() != 4) {
             problem = ""; // the disabled button says enough while the code is being typed
         } else if (from == null || to == null) {
             problem = t("form.period");
@@ -427,22 +439,37 @@ public final class MainView {
             problem = t("form.maxDays", MAX_DAYS);
         } else if (!dbReady.get()) {
             problem = t("form.waitDb");
+        } else if (searchingArrivals() && !from.isBefore(today)) {
+            problem = t("form.arrivalsToday");
+        } else if (searchingArrivals() && !to.isBefore(today)) {
+            info = t("form.arrivalsUntilYesterday");
         }
         search.setDisable(problem != null || running.get());
-        formHint.setText(running.get() || problem == null ? "" : problem);
+        formHint.setText(running.get() ? "" : problem != null ? problem : info != null ? info : "");
         formHint.getStyleClass().remove("error");
         if (problem != null && !problem.isEmpty() && dbReady.get()) {
             formHint.getStyleClass().add("error");
         }
     }
 
+    /**
+     * Empty departure field + full ICAO code in the destination field: search arrivals at that airport,
+     * the departure field then filters by origin. Otherwise departures, as before.
+     */
+    private boolean searchingArrivals() {
+        return airport.getText().isEmpty() && destination.getText().length() == 4;
+    }
+
     private void search() {
-        String apt = airport.getText();
+        boolean arr = searchingArrivals();
+        String apt = arr ? destination.getText() : airport.getText();
         LocalDate fromDay = fromDate.getValue();
         LocalDate toDay = toDate.getValue();
         Instant from = fromDay.atStartOfDay(ZoneOffset.UTC).toInstant();
         Instant dayAfter = toDay.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
-        Instant to = dayAfter.isAfter(Instant.now()) ? Instant.now() : dayAfter;
+        // arrivals come from a nightly batch: nothing for today yet, so do not pay credits for it
+        Instant limit = arr ? Instant.now().truncatedTo(ChronoUnit.DAYS) : Instant.now();
+        Instant to = dayAfter.isAfter(limit) ? limit : dayAfter;
         AircraftDatabase db = aircraft;
 
         AtomicReference<OpenSkySource> source = new AtomicReference<>();
@@ -450,12 +477,14 @@ public final class MainView {
             @Override
             protected List<FlightRecord> call() throws Exception {
                 source.set(OpenSkySource.fromConfig(Config.load(), db));
-                return source.get().departures(apt, from, to);
+                return arr ? source.get().arrivals(apt, from, to) : source.get().departures(apt, from, to);
             }
         };
         task.setOnSucceeded(e -> {
             flights = task.getValue();
             lastAirport = apt;
+            arrivals = arr;
+            updateModeLabels();
             regroup();
             placeholder.setText(t("placeholder.none"));
             setStatus(summary(), false);
@@ -480,7 +509,7 @@ public final class MainView {
         });
 
         placeholder.getStyleClass().remove("error");
-        placeholder.setText(t("placeholder.loading", apt));
+        placeholder.setText(t(arr ? "placeholder.loadingArrivals" : "placeholder.loading", apt));
         setStatus(t("status.fetching"), false);
         start(task, "opensky-search");
     }
@@ -492,7 +521,7 @@ public final class MainView {
                 .filter(this::listable)
                 .filter(f -> allowed.contains(f.typeCode()))
                 .toList();
-        rows.setAll(FlightGrouper.group(selected, airlines));
+        rows.setAll(FlightGrouper.group(selected, airlines, arrivals));
         updateAirlineChoices();
         if (!flights.isEmpty()) {
             setStatus(summary(), false);
@@ -601,13 +630,14 @@ public final class MainView {
 
     private void applyFilters() {
         String q = filter.getText().trim().toLowerCase(Locale.ROOT);
-        String dest = destination.getText();
+        // the field the last search did not use filters the other end of the flight
+        String other = (arrivals ? airport : destination).getText();
         String airline = airlineFilter.getValue();
         boolean anyAirline = airline == null || allAirlines.equals(airline);
-        filtered.setPredicate(r -> (dest.isEmpty() || (r.destination() != null && r.destination().startsWith(dest)))
+        filtered.setPredicate(r -> (other.isEmpty() || (r.airport() != null && r.airport().startsWith(other)))
                 && (anyAirline || airline.equals(r.airline()))
                 && (q.isEmpty() || Stream.of(
-                        r.callsign(), r.airline(), r.destination(), r.typeCode(), r.registration())
+                        r.callsign(), r.airline(), r.airport(), r.typeCode(), r.registration())
                 .anyMatch(v -> v != null && v.toLowerCase(Locale.ROOT).contains(q))));
     }
 
@@ -616,13 +646,20 @@ public final class MainView {
         kpiFlights.setText(any ? I18n.number(filtered.size()) : "—");
         kpiAirlines.setText(any ? I18n.number(filtered.stream().map(FlightRow::airline).filter(Objects::nonNull)
                 .distinct().count()) : "—");
-        kpiDestinations.setText(any ? I18n.number(filtered.stream().map(FlightRow::destination)
+        kpiDestinations.setText(any ? I18n.number(filtered.stream().map(FlightRow::airport)
                 .filter(Objects::nonNull).distinct().count()) : "—");
     }
 
-    /** Shown at all: known type from the list file, a known destination and a recognised airline. */
+    /** Column and tile name the other airport: destinations for departures, origins for arrivals. */
+    private void updateModeLabels() {
+        airportColumn.setText(t(arrivals ? "col.origin" : "col.destination"));
+        kpiDestinationsCaption.setText(t(arrivals ? "kpi.origins" : "kpi.destinations"));
+    }
+
+    /** Shown at all: known type from the list file, a known other airport and a recognised airline. */
     private boolean listable(FlightRecord f) {
-        return f.typeCode() != null && f.destination() != null && typeCodes.contains(f.typeCode())
+        String other = arrivals ? f.origin() : f.destination();
+        return f.typeCode() != null && other != null && typeCodes.contains(f.typeCode())
                 && airlines.airline(f.callsign()).isPresent();
     }
 
@@ -823,8 +860,10 @@ public final class MainView {
         if (row == null || lastAirport == null || row.typeCode() == null) {
             return;
         }
-        browser.showDocument(SimBrief.url(lastAirport, row, row.typeCode()));
-        setStatus(t("simbrief.opening", row.callsign(), lastAirport, row.destination()), false);
+        String orig = arrivals ? row.airport() : lastAirport;
+        String dest = arrivals ? lastAirport : row.airport();
+        browser.showDocument(SimBrief.url(orig, dest, row, row.typeCode()));
+        setStatus(t("simbrief.opening", row.callsign(), orig, dest), false);
     }
 
     private static <T> TableColumn<FlightRow, T> column(String title, Function<FlightRow, T> value,
@@ -888,7 +927,7 @@ public final class MainView {
                 kpi("kpi-purple", creditsTop, kpiCredits, creditsNote),
                 kpi("kpi-blue", caption(t("kpi.flights")), kpiFlights, null),
                 kpi("kpi-green", caption(t("kpi.airlines")), kpiAirlines, null),
-                kpi("kpi-violet", caption(t("kpi.destinations")), kpiDestinations, null));
+                kpi("kpi-violet", kpiDestinationsCaption, kpiDestinations, null));
         box.getStyleClass().add("kpi-strip");
         box.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
         return box;

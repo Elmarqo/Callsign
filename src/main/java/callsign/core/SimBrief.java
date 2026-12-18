@@ -16,10 +16,10 @@ public final class SimBrief {
     }
 
     /** {@code type} is the ICAO type to plan with; airline and fltnum only for airline callsigns (AAL1614). */
-    public static String url(String origin, FlightRow row, String type) {
+    public static String url(String origin, String destination, FlightRow row, String type) {
         Map<String, String> p = new LinkedHashMap<>();
         p.put("orig", origin);
-        p.put("dest", row.destination());
+        p.put("dest", destination);
         p.put("type", type);
         if (row.callsign() != null) {
             Matcher m = AirlineDirectory.CALLSIGN.matcher(row.callsign());

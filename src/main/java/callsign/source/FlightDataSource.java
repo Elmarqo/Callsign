@@ -10,5 +10,9 @@ public interface FlightDataSource {
     List<FlightRecord> departures(String airportIcao, Instant from, Instant to)
             throws IOException, InterruptedException;
 
+    /** Flights that landed at the airport; origin is the other airport, destination the given one. */
+    List<FlightRecord> arrivals(String airportIcao, Instant from, Instant to)
+            throws IOException, InterruptedException;
+
     String name();
 }
