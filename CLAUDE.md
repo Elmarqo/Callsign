@@ -23,7 +23,7 @@ Wynik służy do planowania realistycznych lotów w symulatorze (callsign do fli
 | Callsign | `AAL1234` | z danych; to wpisuje się w flight plan VATSIM |
 | Nr lotu | `AA1234` | wyliczany z callsignu (ICAO linii → IATA) |
 | Linia | American Airlines | z prefiksu callsignu |
-| Destynacja | `KORD` (+ nazwa, jeśli dostępna) | szacowana przez źródło danych; może być pusta |
+| Przylot | `KORD` (+ nazwa, jeśli dostępna) | destynacja szacowana przez źródło danych; może być pusta; w UI „Przylot” (dawniej „Destynacja”, zmiana 2026-12-18) |
 | Typ dokładny | `A21N` | kod ICAO typu |
 | Czas lotu | `3:05` | mediana `lastSeen − firstSeen` lotów z wiersza (OpenSky); zastąpił kolumnę „Widziany” (decyzja 2026-12-12) |
 | Ostatnio | `2026-12-11` | data ostatniego lotu |
@@ -148,20 +148,21 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 
 - Jedno okno: pola Lotnisko (ICAO, walidacja 4 znaki), Typ (ComboBox z rodzinami + wpis ręczny), Okres (DatePicker od/do lub szybkie 1/3/7 dni), przycisk **Szukaj**.
 - Tabela z sortowaniem po kolumnach, filtr tekstowy nad tabelą.
+- W tekstach UI słowo „destynacja” zastąpione przez „przylot” (decyzja użytkownika 2026-12-18); filtr tekstowy: „callsign, lotnisko, typ, rejestracja”. Tak samo w pozostałych językach.
 - Pola **Wylot** i **Przylot** (decyzja użytkownika 2026-12-18; pole „Przylot” dawniej „Destynacja (opcja)”):
   - wylot wypełniony (4 znaki) → odloty z tego lotniska; destynacja to filtr po początku kodu (`KORD`, `KL`), działa od razu, bez kredytów;
   - wylot pusty, destynacja z pełnym kodem ICAO → **szukanie odwrócone**: przyloty na to lotnisko (`flights/arrival`), pole wylotu filtruje po lotnisku wylotu (po początku kodu); oba wypełnione = odloty;
-  - tryb ustala się przy „Szukaj”; w trybie przylotów kolumna „Destynacja” → „Wylot”, kafelek „Destynacje” → „Lotniska wylotu”, grupowanie callsign + lotnisko wylotu + typ (`FlightRow.airport` = drugi koniec lotu), SimBrief z zamienionymi `orig`/`dest`; pomijane loty symetrycznie (wylot nieznany, równy lotnisku przylotu albo spoza `airports.csv`).
+  - tryb ustala się przy „Szukaj”; w trybie przylotów kolumna „Przylot” → „Wylot”, kafelek „Przyloty” → „Wyloty”, grupowanie callsign + lotnisko wylotu + typ (`FlightRow.airport` = drugi koniec lotu), SimBrief z zamienionymi `orig`/`dest`; pomijane loty symetrycznie (wylot nieznany, równy lotnisku przylotu albo spoza `airports.csv`).
 - Pasek statusu: tylko „Pobrano N lotów” (wszystkie odloty z OpenSky, przed filtrami); liczby pominiętych (bez typu/destynacji/linii) nie są pokazywane.
 - Zapytania w tle (`Task`/`Service`), UI nigdy nie zamarza; przycisk Anuluj.
 - Kopiowanie callsignu do schowka (dwuklik lub menu kontekstowe). Pojedyncze kliknięcie w zaznaczony wiersz go odznacza (2026-12-13).
-- Podpowiedź nad kolumną „Destynacja”: kod + miasto i nazwa lotniska (`AirportDirectory`), po 500 ms, przez 10 s (pozostałe podpowiedzi: domyślne 1 s / 5 s) — decyzja 2026-12-13.
+- Podpowiedź nad kolumną „Przylot” (w trybie przylotów „Wylot”): kod + miasto i nazwa lotniska (`AirportDirectory`), po 500 ms, przez 10 s (pozostałe podpowiedzi: domyślne 1 s / 5 s) — decyzja 2026-12-13.
 - Eksport wyniku do CSV.
 - Języki UI (decyzja użytkownika 2026-12-12): CS, DE, EN (domyślny), ES, FR, IT, PL — wybór w Ustawieniach → „Wygląd”, lista alfabetycznie, zapis `ui.language` w `config.properties`; zmiana przebudowuje okno po zamknięciu ustawień, wyniki zostają. Teksty w `src/main/resources/callsign/i18n/messages*.properties` (plik bazowy = angielski), `config/I18n`. Tłumaczenia FR/IT/CS/DE do przejrzenia przez znającego język. Daty zawsze `yyyy-MM-dd`.
 - Motyw dzień/noc: Ustawienia → „Wygląd”, `ui.theme` (`day`/`night`), `night.css` nakładany na `app.css`.
 - Nagłówek: „Marek Śliwiński · v<wersja>”, wersja z `version.properties`.
 - Pasek statusu po wyszukaniu: tylko „Pobrano N lotów”.
-- Kafelki (decyzja 2026-12-13): **Kredyty OpenSky** (przycisk „Odśwież” w prawym górnym rogu, 30 kredytów) | **Loty** (= wiersze tabeli: callsign + destynacja + typ; dawne „Rejsy”) | **Linie lotnicze** | **Destynacje** (różne lotniska docelowe). Liczą to, co widać po filtrach. Dawny kafelek z sumą pojedynczych przelotów usunięty. Liczby z twardą spacją jako separatorem tysięcy.
+- Kafelki (decyzja 2026-12-13): **Kredyty OpenSky** (przycisk „Odśwież” w prawym górnym rogu, 30 kredytów) | **Loty** (= wiersze tabeli: callsign + destynacja + typ; dawne „Rejsy”) | **Linie lotnicze** | **Przyloty** (różne lotniska docelowe; w trybie przylotów **Wyloty** = różne lotniska wylotu; dawniej „Destynacje”, zmiana 2026-12-18). Liczą to, co widać po filtrach. Dawny kafelek z sumą pojedynczych przelotów usunięty. Liczby z twardą spacją jako separatorem tysięcy.
 - Kod, nazwy klas i komentarze: angielski.
 
 ## Zasady pracy
@@ -282,7 +283,7 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 ### Słownik lotnisk (2026-12-13)
 
 - `src/main/resources/callsign/data/airports.csv` (`icao,label`, etykieta = reszta linii): z OurAirports `airports.csv` (https://davidmegginson.github.io/ourairports-data/airports.csv, **domena publiczna**). Zostawione: 4-literowe kody ICAO (`icao_code`, inaczej `ident`) lotnisk large/medium albo z `scheduled_service=yes` — 5800 pozycji, ~150 KB. Etykieta: miasto (bez nawiasów) + nazwa bez „International Airport”/„Airport” itp.; miasto pomijane, gdy już jest w nazwie. Nazwy po angielsku/lokalnie, nie tłumaczone.
-- Używane w podpowiedzi nad kolumną „Destynacja” (`AirportDirectory.describe`: „LIRF – Rome–Fiumicino Leonardo da Vinci”, nieznane = sam kod).
+- Używane w podpowiedzi nad kolumną „Przylot”/„Wylot” (`AirportDirectory.describe`: „LIRF – Rome–Fiumicino Leonardo da Vinci”, nieznane = sam kod).
 - **OpenSky zwraca identyfikatory OurAirports, nie zawsze ICAO** (2026-12-15): nowe lotniska mają `ident` typu `IN-0276` (= `VANM` Navi Mumbai). `airport-aliases.csv` (`ident,icao`, 213 pozycji: lotniska z `airports.csv`, których `ident` ≠ ICAO; ICAO z `icao_code`, inaczej `gps_code`) — `AirportDirectory.toIcao` zamienia lotnisko wylotu i destynację w `OpenSkySource.parseDepartures`. Niesprawdzone: czy zapytanie `flights/departure` z `airport=VANM` działa, czy OpenSky zna tylko `IN-0276`.
 
 ### Słownik linii
