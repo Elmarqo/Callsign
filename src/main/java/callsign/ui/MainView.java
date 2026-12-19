@@ -39,6 +39,8 @@ import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.FXCollections;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -229,7 +231,6 @@ public final class MainView {
         updateTile.setVisible(false);
         updateTile.managedProperty().bind(updateTile.visibleProperty());
         updateTile.setOnAction(e -> startUpdate());
-        updateTile.disableProperty().bind(running); // one task at a time; Cancel stops the download
         HBox box = new HBox(title, subtitle, spacer(), updateTile, settings);
         box.setAlignment(Pos.BASELINE_LEFT);
         box.getStyleClass().add("header");
@@ -856,7 +857,7 @@ public final class MainView {
         update = release;
         if (release != null) {
             updateTile.setText(t("update.tile", release.version()));
-            updateTile.setVisible(true);
+            whenIdle(() -> updateTile.setVisible(true)); // not before the start-up loading has ended
         }
     }
 
@@ -880,6 +881,10 @@ public final class MainView {
         if (ask.showAndWait().orElse(no) != yes) {
             return;
         }
+        if (currentTask != null) {
+            currentTask.cancel(); // a search or database download: the app closes for the update anyway
+        }
+        updateTile.setDisable(true); // one download at a time
         Task<Path> task = new Task<>() {
             @Override
             protected Path call() throws Exception {
@@ -894,18 +899,38 @@ public final class MainView {
                 Platform.exit(); // the install script waits for this process to end
             } catch (Exception ex) {
                 setStatus(t("update.failed", errorText(ex)), true);
+                updateTile.setDisable(false);
                 finish();
             }
         });
         task.setOnFailed(e -> {
             setStatus(t("update.failed", errorText(task.getException())), true);
+            updateTile.setDisable(false);
             finish();
         });
         task.setOnCancelled(e -> {
             setStatus(t("status.cancelled"), false);
+            updateTile.setDisable(false);
             finish();
         });
         start(task, "update-download");
+    }
+
+    /** Runs {@code action} now if no task is running, else once the running one has ended. */
+    private void whenIdle(Runnable action) {
+        if (!running.get()) {
+            action.run();
+            return;
+        }
+        running.addListener(new ChangeListener<>() {
+            @Override
+            public void changed(ObservableValue<? extends Boolean> o, Boolean was, Boolean now) {
+                if (!now) {
+                    running.removeListener(this);
+                    action.run();
+                }
+            }
+        });
     }
 
     private void openSettings() {
