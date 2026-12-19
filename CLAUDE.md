@@ -191,6 +191,15 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 - Wersjonowanie wstrzymane (wersja 1.0.1); testy przez `build-installer.ps1 -Portable`.
 - Czeka: mail do OpenSky o pisemną zgodę (użytkownik wysyła sam), potwierdzenie hipotezy o odnawianiu kredytów (sekcja „Odnowienie kredytów”), propozycje z dzisiejszej sesji niezrealizowane: mniejsza baza samolotów (tylko 3 kolumny, ~15–20 MB zamiast 108 MB), sprawdzanie aktualizacji z linkiem do flightsim.to.
 
+## Stan na koniec sesji 2026-12-19
+
+- **Automatyczna aktualizacja gotowa i przetestowana** (szczegóły: „Ustalenia” → „Aktualizacje”), połączona z `main`; gałąź `autoupdate` zostaje (lokalnie i na GitHubie) do usunięcia na polecenie użytkownika.
+- Testy na dummy: 1.0.1 → 1.0.2 → 1.0.3 → 1.0.4 przez kafelek, cicha instalacja z restartem działa; zachowanie kafelka (po starcie, bursztyn, Tak/Nie) sprawdzone na 1.0.5, potem wycofanej.
+- Stan u użytkownika: **zainstalowana 1.0.4** (testowa), `pom.xml` = 1.0.1 (wersji nie podnosimy — decyzja użytkownika 2026-12-19). Instalator 1.0.1 nie zainstaluje się na 1.0.4: do testów instalacji odinstalować Callsign albo budować testowe od 1.0.5 (`-Version`). Portable działa bez zmian.
+- `dev-updates/` = 1.0.4 (`latest.json` + instalator); w `~/.callsign/config.properties` u użytkownika linia `update.source=C:/Projekty/Callsign/dev-updates` (usunąć, gdy wydania będą na GitHubie).
+- Autor i wersja przeniesione z nagłówka do lewego dolnego rogu Ustawień (styl `hint`).
+- Otwarte: okna błędów w Ustawieniach mają tytuł/nagłówek „Error” po angielsku (JavaFX) — zaproponowane tłumaczenie (`error` w 7 językach), czeka na decyzję. Publiczne wydanie nadal czeka na zgodę OpenSky.
+
 ## Wersja na Maca (zrobiona 2026-12-14 na Macu M1)
 
 - `build-mac.sh` (odpowiednik `build-installer.ps1`), ikona `callsign.icns`; kod Javy i `pom.xml` bez zmian. Szczegóły budowy w sekcji „Wersje i instalator”.
@@ -223,7 +232,7 @@ Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez
      3. weryfikacja dwuetapowa na koncie GitHub (po stronie użytkownika);
      4. później, opcjonalnie: własny podpis instalatora (klucz publiczny w aplikacji, plik z niepasującym podpisem odrzucany). Suma SHA-256 w tym samym wydaniu nie chroni (kto podmieni plik, podmieni sumę).
    - Aktualizacja wymaga **rosnących numerów wersji**: instalator z tym samym numerem Windows odrzuca (błąd MSI 1638, „inna wersja tego produktu jest już zainstalowana” — sprawdzone 2026-12-13 przy wstrzymanym wersjonowaniu).
-   **ZASTĄPIONE 2026-12-19 (decyzja użytkownika, gałąź `autoupdate`): pełna automatyczna aktualizacja** — patrz „Aktualizacje” w „Ustaleniach”.
+   **ZASTĄPIONE 2026-12-19 (decyzja użytkownika; na `main` od 2026-12-19): pełna automatyczna aktualizacja** — patrz „Aktualizacje” w „Ustaleniach”.
 5. **Dystrybucja przez flightsim.to (decyzja użytkownika 2026-12-13):** główny kanał dla użytkowników to https://flightsim.to/; GitHub zostaje dla kodu i jako źródło numeru najnowszej wersji (Release na GitHubie: sam kod albo też instalator — do decyzji). Wydanie nadal zablokowane do zgody OpenSky (punkt 2). Zasady flightsim.to (support, sprawdzone 2026-12-13):
    - pliki do pobrania **tylko `.zip` lub `.rar`** → paczka `Callsign-<wersja>.zip` z `Callsign-Setup-<wersja>.exe`, jak inne programy w kategorii Tools; `build-installer.ps1` tworzy ją obok instalatora w `target\dist`;
    - wszystko darmowe; darowizny dozwolone, płatne funkcje/aktualizacje nie;
@@ -316,7 +325,7 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - **Mac** (tylko na Macu, jpackage buduje wyłącznie dla bieżącego systemu): `./build-mac.sh --portable` (albo `-p`) → `target/dist/Callsign.app` (~61 MB, w tym runtime ~51 MB; ~16 s); `./build-mac.sh` → `target/dist/Callsign-Setup-<wersja>.dmg` (~45 MB, z licencją) + `target/dist/Callsign-Mac-<wersja>.zip` dla flightsim.to (nazwa z „Mac”, żeby nie kolidowała z zipem z Windows). Ten sam `jlink` co na Windows, `--mac-package-identifier io.github.elmarqo.callsign`. Skrypt przerywa, gdy działa Callsign. `mvn clean` usuwa poprzednią `.app`.
 - Ikona Maca `callsign.icns`: z `src/main/resources/callsign/ui/icons/icon-*.png` przez `iconutil -c icns` (rozmiary 16–256 z @2x; bez 512 — brak PNG, macOS sam skaluje).
 
-### Aktualizacje (decyzja użytkownika 2026-12-19, gałąź `autoupdate`)
+### Aktualizacje (decyzja użytkownika 2026-12-19; połączone z `main` tego dnia)
 
 - flightsim.to: pierwsza instalacja i powiadomienia dla obserwujących (Subscribe), ale **brak publicznego API** (zapowiadane, niewydane) → nie nadaje się na źródło aktualizacji. Źródło: wydania na GitHubie.
 - `update/Updater`: po starcie w tle `GET https://api.github.com/repos/Elmarqo/Callsign/releases/latest`; nowsza wersja (`tag_name` `vX.Y.Z`, porównanie liczbowe) → kafelek „Aktualizacja X” obok „Ustawienia”, bursztynowe tło (wariant A z makiet, decyzja użytkownika 2026-12-19). Pokazuje się dopiero po zakończeniu startowego wczytywania bazy samolotów (udanym lub nie); potem zawsze aktywny — „Tak” w trakcie wyszukiwania/pobierania bazy przerywa je (decyzja użytkownika 2026-12-19). Bez sieci / 404 nic.
