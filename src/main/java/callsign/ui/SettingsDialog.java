@@ -163,7 +163,7 @@ final class SettingsDialog {
 
     private static Label credit() {
         Label credit = new Label("Marek Śliwiński · v" + readVersion());
-        credit.getStyleClass().add("app-credit");
+        credit.getStyleClass().add("hint");
         credit.setMaxWidth(Double.MAX_VALUE);
         credit.setAlignment(Pos.CENTER_RIGHT);
         return credit;
