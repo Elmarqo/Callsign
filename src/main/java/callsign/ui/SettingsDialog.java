@@ -8,6 +8,7 @@ import callsign.data.AircraftTypeList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Properties;
 import javafx.application.HostServices;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -120,7 +121,7 @@ final class SettingsDialog {
         ButtonType save = new ButtonType(t("save"), ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(save, new ButtonType(t("cancel"), ButtonBar.ButtonData.CANCEL_CLOSE));
         dialog.getDialogPane().setContent(
-                new VBox(18, lookSection, new Separator(), keysSection, new Separator(), typesSection));
+                new VBox(18, lookSection, new Separator(), keysSection, new Separator(), typesSection, credit()));
         dialog.getDialogPane().getStylesheets().addAll(owner.getScene().getStylesheets());
         // applied and saved at once: no need to press Save, which is about the keys
         theme.selectedToggleProperty().addListener((o, was, now) -> {
@@ -157,6 +158,24 @@ final class SettingsDialog {
         } catch (Exception e) {
             new Alert(Alert.AlertType.ERROR, t("settings.saveFailed", e.getMessage())).showAndWait();
             return false;
+        }
+    }
+
+    private static Label credit() {
+        Label credit = new Label("Marek Śliwiński · v" + readVersion());
+        credit.getStyleClass().add("app-credit");
+        credit.setMaxWidth(Double.MAX_VALUE);
+        credit.setAlignment(Pos.CENTER_RIGHT);
+        return credit;
+    }
+
+    private static String readVersion() { // from <version> in pom.xml
+        try (var in = SettingsDialog.class.getResourceAsStream("/callsign/version.properties")) {
+            var p = new Properties();
+            p.load(in);
+            return p.getProperty("version");
+        } catch (Exception e) {
+            return "?";
         }
     }
 

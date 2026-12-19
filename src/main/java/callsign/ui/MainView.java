@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Properties;
 import java.util.Locale;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -89,8 +88,6 @@ import javafx.util.converter.LocalDateStringConverter;
 
 /** The single main window: search form, results table, status bar. */
 public final class MainView {
-    private static final String VERSION = readVersion(); // from <version> in pom.xml
-    private static final String AUTHOR = "Marek Śliwiński";
     private static final int MAX_DAYS = 7;
     private static final int DEFAULT_DAYS = 3; // period selected at start-up
     private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
@@ -218,11 +215,7 @@ public final class MainView {
         subtitle.getStyleClass().add("app-subtitle");
         Button settings = new Button(t("settings"));
         settings.setOnAction(e -> openSettings());
-        Label credit = new Label(AUTHOR + " · v" + VERSION);
-        credit.getStyleClass().add("app-credit");
-        HBox right = new HBox(16, credit, settings);
-        right.setAlignment(Pos.CENTER_RIGHT);
-        HBox box = new HBox(title, subtitle, spacer(), right);
+        HBox box = new HBox(title, subtitle, spacer(), settings);
         box.setAlignment(Pos.BASELINE_LEFT);
         box.getStyleClass().add("header");
         return box;
@@ -979,16 +972,6 @@ public final class MainView {
         Label l = new Label(label);
         l.getStyleClass().add("field-label");
         return new VBox(6, l, control);
-    }
-
-    private static String readVersion() {
-        try (var in = MainView.class.getResourceAsStream("/callsign/version.properties")) {
-            var p = new Properties();
-            p.load(in);
-            return p.getProperty("version");
-        } catch (Exception e) {
-            return "?";
-        }
     }
 
     private static Region spacer() {
