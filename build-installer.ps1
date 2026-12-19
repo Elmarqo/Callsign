@@ -18,6 +18,7 @@ if (-not $Portable -and -not (Get-Command candle.exe -ErrorAction SilentlyContin
     $env:PATH = "$wix;$env:PATH" # this build only
 }
 
+$testRelease = [bool]$Version # PowerShell names ignore case: the next line overwrites $Version
 $version = $Version ? $Version : ([xml](Get-Content pom.xml -Encoding utf8)).project.version
 
 mvn -q clean package "-Dapp.version=$version"
@@ -59,7 +60,7 @@ Compress-Archive -Force "target\dist\Callsign-Setup-$version.exe" "target\dist\C
 
 Write-Host "Built Callsign ${version}: target\dist\Callsign-Setup-$version.exe, target\dist\Callsign-$version.zip"
 
-if ($Version) { # test release: the same answer as GitHub's releases/latest, read from a local folder
+if ($testRelease) { # test release: the same answer as GitHub's releases/latest, read from a local folder
     New-Item -ItemType Directory -Force dev-updates | Out-Null
     $exe = Join-Path $PSScriptRoot "dev-updates\Callsign-Setup-$version.exe"
     Copy-Item -Force "target\dist\Callsign-Setup-$version.exe" $exe
