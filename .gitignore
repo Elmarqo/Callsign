@@ -9,3 +9,5 @@ cache/
 .idea/
 *.iml
 .DS_Store
+# test releases for the updater (build-installer.ps1 -Version)
+dev-updates/

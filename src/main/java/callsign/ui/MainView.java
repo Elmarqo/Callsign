@@ -13,7 +13,9 @@ import callsign.data.AirlineDirectory;
 import callsign.data.AirportDirectory;
 import callsign.source.FlightRecord;
 import callsign.source.OpenSkySource;
+import callsign.update.Updater;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.LocalDate;
@@ -33,6 +35,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import javafx.application.HostServices;
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.FXCollections;
@@ -44,7 +47,9 @@ import javafx.concurrent.Task;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.CustomMenuItem;
@@ -140,6 +145,8 @@ public final class MainView {
     private String lastAirport; // airport of the last search
     private boolean arrivals; // the last search was for arrivals at lastAirport (departure field filters)
     private final HostServices browser;
+    private final Button updateTile = new Button();
+    private Updater.Release update; // newer release found on start, or null
 
     public MainView(HostServices browser) {
         this(browser, null);
@@ -162,7 +169,9 @@ public final class MainView {
         if (previous == null) {
             setRange(DEFAULT_DAYS);
             loadAircraft(false);
+            checkForUpdate();
         } else {
+            showUpdate(previous.update);
             takeOver(previous);
         }
         showSavedCredits();
@@ -215,7 +224,12 @@ public final class MainView {
         subtitle.getStyleClass().add("app-subtitle");
         Button settings = new Button(t("settings"));
         settings.setOnAction(e -> openSettings());
-        HBox box = new HBox(title, subtitle, spacer(), settings);
+        updateTile.getStyleClass().add("update-tile");
+        updateTile.setVisible(false);
+        updateTile.managedProperty().bind(updateTile.visibleProperty());
+        updateTile.setOnAction(e -> startUpdate());
+        updateTile.disableProperty().bind(running); // one task at a time; Cancel stops the download
+        HBox box = new HBox(title, subtitle, spacer(), updateTile, settings);
         box.setAlignment(Pos.BASELINE_LEFT);
         box.getStyleClass().add("header");
         return box;
@@ -824,6 +838,71 @@ public final class MainView {
         if (error) {
             status.getStyleClass().add("error");
         }
+    }
+
+    // ---------------------------------------------------------------- updates
+
+    /** On start, in the background: a newer release on GitHub shows the update tile; offline shows nothing. */
+    private void checkForUpdate() {
+        // shortcut: an answer arriving after a language change reaches the old view, shown again on next start
+        Thread t = new Thread(() -> Updater.check().ifPresent(r -> Platform.runLater(() -> showUpdate(r))),
+                "update-check");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private void showUpdate(Updater.Release release) {
+        update = release;
+        if (release != null) {
+            updateTile.setText(t("update.tile", release.version()));
+            updateTile.setVisible(true);
+        }
+    }
+
+    /** Update tile: download and install after a question; portable, macOS or no installer: the release page. */
+    private void startUpdate() {
+        Updater.Release release = update;
+        if (release.installer() == null || !Updater.canInstall()) {
+            if (release.page() != null) {
+                browser.showDocument(release.page().toString());
+            }
+            return;
+        }
+        Alert ask = new Alert(Alert.AlertType.CONFIRMATION, t("update.ask", release.version()),
+                ButtonType.YES, ButtonType.NO);
+        ask.initOwner(root.getScene().getWindow());
+        ask.setTitle(t("update.title"));
+        ask.setHeaderText(null);
+        ask.getDialogPane().getStylesheets().addAll(root.getScene().getStylesheets());
+        if (ask.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
+            return;
+        }
+        Task<Path> task = new Task<>() {
+            @Override
+            protected Path call() throws Exception {
+                return Updater.download(release, p ->
+                        updateMessage(t("update.downloading", p < 0 ? "" : (int) (p * 100) + " %")));
+            }
+        };
+        task.messageProperty().addListener((o, was, now) -> setStatus(now, false));
+        task.setOnSucceeded(e -> {
+            try {
+                Updater.install(task.getValue());
+                Platform.exit(); // the install script waits for this process to end
+            } catch (Exception ex) {
+                setStatus(t("update.failed", errorText(ex)), true);
+                finish();
+            }
+        });
+        task.setOnFailed(e -> {
+            setStatus(t("update.failed", errorText(task.getException())), true);
+            finish();
+        });
+        task.setOnCancelled(e -> {
+            setStatus(t("status.cancelled"), false);
+            finish();
+        });
+        start(task, "update-download");
     }
 
     private void openSettings() {

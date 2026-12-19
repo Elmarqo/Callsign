@@ -13,6 +13,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <javafx.version>21.0.5</javafx.version>
         <junit.version>5.11.4</junit.version>
+        <!-- shown in the app; build-installer.ps1 -Version overrides it for test installers of the updater -->
+        <app.version>${project.version}</app.version>
     </properties>
 
     <dependencies>

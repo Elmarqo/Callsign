@@ -1,9 +1,11 @@
 # Builds the jar and the Windows installer; the version comes only from <version> in pom.xml.
 # Run: pwsh -File build-installer.ps1   (result: target\dist\Callsign-Setup-<version>.exe and a zip of it)
 #      pwsh -File build-installer.ps1 -Portable   (for testing: target\dist\Callsign\Callsign.exe, no install)
+#      pwsh -File build-installer.ps1 -Version 1.0.2   (test release for the updater, pom.xml unchanged:
+#      installer and latest.json in dev-updates\; set update.source=<project>/dev-updates in config.properties)
 # Needs WiX Toolset 3.14 (jpackage in JDK 21 does not work with WiX 4+): on PATH, or unpacked binaries
 # (wix314-binaries.zip from github.com/wixtoolset/wix3) in %USERPROFILE%\tools\wix314.
-param([switch]$Portable)
+param([switch]$Portable, [string]$Version)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
@@ -16,9 +18,9 @@ if (-not $Portable -and -not (Get-Command candle.exe -ErrorAction SilentlyContin
     $env:PATH = "$wix;$env:PATH" # this build only
 }
 
-$version = ([xml](Get-Content pom.xml -Encoding utf8)).project.version
+$version = $Version ? $Version : ([xml](Get-Content pom.xml -Encoding utf8)).project.version
 
-mvn -q clean package
+mvn -q clean package "-Dapp.version=$version"
 if ($LASTEXITCODE -ne 0) { throw "mvn clean package: exit code $LASTEXITCODE" }
 
 New-Item -ItemType Directory -Force target\jpkg | Out-Null
@@ -39,6 +41,7 @@ $common = @('--name', 'Callsign', '--app-version', $version, '--icon', 'callsign
 if ($Portable) { # same program, no installer: run Callsign.exe straight from the folder
     jpackage --type app-image @common
     if ($LASTEXITCODE -ne 0) { throw "jpackage: exit code $LASTEXITCODE" }
+    New-Item -ItemType File target\dist\Callsign\app\portable | Out-Null # the updater only links here (Updater.canInstall)
     Write-Host "Built Callsign ${version} (portable): target\dist\Callsign\Callsign.exe"
     return
 }
@@ -55,3 +58,13 @@ Move-Item -Force "target\dist\Callsign-$version.exe" "target\dist\Callsign-Setup
 Compress-Archive -Force "target\dist\Callsign-Setup-$version.exe" "target\dist\Callsign-$version.zip"
 
 Write-Host "Built Callsign ${version}: target\dist\Callsign-Setup-$version.exe, target\dist\Callsign-$version.zip"
+
+if ($Version) { # test release: the same answer as GitHub's releases/latest, read from a local folder
+    New-Item -ItemType Directory -Force dev-updates | Out-Null
+    $exe = Join-Path $PSScriptRoot "dev-updates\Callsign-Setup-$version.exe"
+    Copy-Item -Force "target\dist\Callsign-Setup-$version.exe" $exe
+    @{ tag_name = "v$version"; html_url = 'https://github.com/Elmarqo/Callsign/releases'
+       assets = @(@{ name = "Callsign-Setup-$version.exe"; browser_download_url = ([uri]$exe).AbsoluteUri }) } |
+        ConvertTo-Json -Depth 3 | Set-Content -Encoding utf8 dev-updates\latest.json
+    Write-Host "Test release ${version}: dev-updates\latest.json"
+}

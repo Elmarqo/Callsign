@@ -5,10 +5,10 @@ import static callsign.config.I18n.t;
 import callsign.config.Config;
 import callsign.config.I18n;
 import callsign.data.AircraftTypeList;
+import callsign.update.Updater;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Properties;
 import javafx.application.HostServices;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -167,20 +167,10 @@ final class SettingsDialog {
     }
 
     private static Label credit() {
-        Label credit = new Label("Marek Śliwiński · v" + readVersion());
+        Label credit = new Label("Marek Śliwiński · v" + Updater.current());
         credit.getStyleClass().add("hint");
         credit.setMinWidth(Region.USE_PREF_SIZE); // the button bar would otherwise shrink it to "…"
         return credit;
-    }
-
-    private static String readVersion() { // from <version> in pom.xml
-        try (var in = SettingsDialog.class.getResourceAsStream("/callsign/version.properties")) {
-            var p = new Properties();
-            p.load(in);
-            return p.getProperty("version");
-        } catch (Exception e) {
-            return "?";
-        }
     }
 
     private static void saveLook(String key, String value) {

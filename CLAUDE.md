@@ -223,6 +223,7 @@ Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez
      3. weryfikacja dwuetapowa na koncie GitHub (po stronie użytkownika);
      4. później, opcjonalnie: własny podpis instalatora (klucz publiczny w aplikacji, plik z niepasującym podpisem odrzucany). Suma SHA-256 w tym samym wydaniu nie chroni (kto podmieni plik, podmieni sumę).
    - Aktualizacja wymaga **rosnących numerów wersji**: instalator z tym samym numerem Windows odrzuca (błąd MSI 1638, „inna wersja tego produktu jest już zainstalowana” — sprawdzone 2026-12-13 przy wstrzymanym wersjonowaniu).
+   **ZASTĄPIONE 2026-12-19 (decyzja użytkownika, gałąź `autoupdate`): pełna automatyczna aktualizacja** — patrz „Aktualizacje” w „Ustaleniach”.
 5. **Dystrybucja przez flightsim.to (decyzja użytkownika 2026-12-13):** główny kanał dla użytkowników to https://flightsim.to/; GitHub zostaje dla kodu i jako źródło numeru najnowszej wersji (Release na GitHubie: sam kod albo też instalator — do decyzji). Wydanie nadal zablokowane do zgody OpenSky (punkt 2). Zasady flightsim.to (support, sprawdzone 2026-12-13):
    - pliki do pobrania **tylko `.zip` lub `.rar`** → paczka `Callsign-<wersja>.zip` z `Callsign-Setup-<wersja>.exe`, jak inne programy w kategorii Tools; `build-installer.ps1` tworzy ją obok instalatora w `target\dist`;
    - wszystko darmowe; darowizny dozwolone, płatne funkcje/aktualizacje nie;
@@ -314,6 +315,16 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Ikona instalatora i exe: `callsign.ico` (z ikon PNG aplikacji).
 - **Mac** (tylko na Macu, jpackage buduje wyłącznie dla bieżącego systemu): `./build-mac.sh --portable` (albo `-p`) → `target/dist/Callsign.app` (~61 MB, w tym runtime ~51 MB; ~16 s); `./build-mac.sh` → `target/dist/Callsign-Setup-<wersja>.dmg` (~45 MB, z licencją) + `target/dist/Callsign-Mac-<wersja>.zip` dla flightsim.to (nazwa z „Mac”, żeby nie kolidowała z zipem z Windows). Ten sam `jlink` co na Windows, `--mac-package-identifier io.github.elmarqo.callsign`. Skrypt przerywa, gdy działa Callsign. `mvn clean` usuwa poprzednią `.app`.
 - Ikona Maca `callsign.icns`: z `src/main/resources/callsign/ui/icons/icon-*.png` przez `iconutil -c icns` (rozmiary 16–256 z @2x; bez 512 — brak PNG, macOS sam skaluje).
+
+### Aktualizacje (decyzja użytkownika 2026-12-19, gałąź `autoupdate`)
+
+- flightsim.to: pierwsza instalacja i powiadomienia dla obserwujących (Subscribe), ale **brak publicznego API** (zapowiadane, niewydane) → nie nadaje się na źródło aktualizacji. Źródło: wydania na GitHubie.
+- `update/Updater`: po starcie w tle `GET https://api.github.com/repos/Elmarqo/Callsign/releases/latest`; nowsza wersja (`tag_name` `vX.Y.Z`, porównanie liczbowe) → kafelek „Aktualizacja X” w czerwonej obwódce obok „Ustawienia”. Bez sieci / 404 nic.
+- Klik: pytanie „Zainstalować wersję X?” → pobranie `Callsign-Setup-X.exe` (tylko HTTPS z `github.com/Elmarqo/Callsign/releases/download/` i dokładnie ta nazwa) do `%TEMP%\callsign-update` z postępem na pasku statusu (Anuluj działa) → `install.ps1` (ukryty PowerShell) czeka na koniec procesu, uruchamia instalator z `/passive` (sam pasek postępu, bez licencji), potem uruchamia Callsign. Aplikacja wychodzi zaraz po starcie skryptu.
+- Automatyczna instalacja tylko w wersji zainstalowanej na Windows (`jpackage.app-path` ustawiony i brak pliku `app\portable`, który `build-installer.ps1 -Portable` tworzy). Portable, Mac, jar → kafelek otwiera `html_url` wydania.
+- **Niesprawdzone:** czy instalator jpackage (exe opakowujący MSI) przekazuje argumenty (`/passive`) do msiexec; jeśli nie, pokaże się zwykły kreator.
+- Dummy do testów: `pwsh -File build-installer.ps1 -Version 1.0.2` buduje instalator z podaną wersją (`-Dapp.version`, `pom.xml` bez zmian) i kopiuje go z `latest.json` (format GitHuba, link `file:///`) do `dev-updates/` (w `.gitignore`). W `~/.callsign/config.properties`: `update.source=C:/Projekty/Callsign/dev-updates` (ukośniki `/`) → aplikacja czyta stamtąd zamiast z GitHuba; lokalne pliki instalatora akceptowane tylko z tego źródła.
+- Wydania wymagają rosnących wersji (wariant B: na „wydaj”); publiczne wydanie nadal czeka na zgodę OpenSky. Konto GitHub z passkey.
 
 ### Uruchamianie
 
