@@ -37,12 +37,12 @@
     -fx-text-fill: white;
 }
 .header .button:hover { -fx-background-color: rgba(255, 255, 255, 0.26); }
-.header .button.update-tile { /* new version available: red outline */
-    -fx-border-color: #ef4444;
-    -fx-border-width: 2;
-    -fx-border-radius: 6;
+.header .button.update-tile { /* new version available: amber, stands out on purple and blue */
+    -fx-background-color: #fbbf24;
+    -fx-text-fill: #1f1300;
     -fx-font-weight: bold;
 }
+.header .button.update-tile:hover { -fx-background-color: #fcd34d; }
 
 /* ---------- search form ---------- */
 .search-bar {

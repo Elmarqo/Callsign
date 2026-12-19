@@ -49,6 +49,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -868,13 +869,15 @@ public final class MainView {
             }
             return;
         }
-        Alert ask = new Alert(Alert.AlertType.CONFIRMATION, t("update.ask", release.version()),
-                ButtonType.YES, ButtonType.NO);
+        // own buttons: JavaFX labels YES/NO in the system language, and has no Polish or Czech
+        ButtonType yes = new ButtonType(t("yes"), ButtonBar.ButtonData.YES);
+        ButtonType no = new ButtonType(t("no"), ButtonBar.ButtonData.NO);
+        Alert ask = new Alert(Alert.AlertType.CONFIRMATION, t("update.ask", release.version()), yes, no);
         ask.initOwner(root.getScene().getWindow());
         ask.setTitle(t("update.title"));
         ask.setHeaderText(null);
         ask.getDialogPane().getStylesheets().addAll(root.getScene().getStylesheets());
-        if (ask.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
+        if (ask.showAndWait().orElse(no) != yes) {
             return;
         }
         Task<Path> task = new Task<>() {
