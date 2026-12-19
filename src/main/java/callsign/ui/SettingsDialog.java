@@ -26,6 +26,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 import javafx.util.StringConverter;
@@ -121,7 +122,11 @@ final class SettingsDialog {
         ButtonType save = new ButtonType(t("save"), ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(save, new ButtonType(t("cancel"), ButtonBar.ButtonData.CANCEL_CLOSE));
         dialog.getDialogPane().setContent(
-                new VBox(18, lookSection, new Separator(), keysSection, new Separator(), typesSection, credit()));
+                new VBox(18, lookSection, new Separator(), keysSection, new Separator(), typesSection));
+        // bottom left, level with Save/Cancel; added after the button types, which rebuild the bar
+        Label credit = credit();
+        ButtonBar.setButtonData(credit, ButtonBar.ButtonData.LEFT);
+        ((ButtonBar) dialog.getDialogPane().lookup(".button-bar")).getButtons().add(credit);
         dialog.getDialogPane().getStylesheets().addAll(owner.getScene().getStylesheets());
         // applied and saved at once: no need to press Save, which is about the keys
         theme.selectedToggleProperty().addListener((o, was, now) -> {
@@ -164,8 +169,7 @@ final class SettingsDialog {
     private static Label credit() {
         Label credit = new Label("Marek Śliwiński · v" + readVersion());
         credit.getStyleClass().add("hint");
-        credit.setMaxWidth(Double.MAX_VALUE);
-        credit.setAlignment(Pos.CENTER_RIGHT);
+        credit.setMinWidth(Region.USE_PREF_SIZE); // the button bar would otherwise shrink it to "…"
         return credit;
     }
 
