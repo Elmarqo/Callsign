@@ -213,10 +213,16 @@ Pierwotny plan:
 - Autor i wersja przeniesione z nagłówka do lewego dolnego rogu Ustawień (styl `hint`).
 - Otwarte: okna błędów w Ustawieniach mają tytuł/nagłówek „Error” po angielsku (JavaFX) — zaproponowane tłumaczenie (`error` w 7 językach), czeka na decyzję. Publiczne wydanie nadal czeka na zgodę OpenSky.
 
-## Stan sesji 2026-12-21
+## Stan na koniec sesji 2026-12-21
 
-- Praca na gałęzi `autoupdate` (dogoniona do `main`, `main` bez zmian). Commit `b658cb9`: zapis wyników OpenSky na dysku (sekcja „Cache”), „Wymuś nowe zapytanie”, kalendarz do 14 dni, wersja **1.0.5** w `pom.xml`; `e0070e1` wygląd pola. Oba wypchnięte na `origin/autoupdate`.
-- `dev-updates/` = **1.0.5** (`build-installer.ps1 -Version 1.0.5`: `latest.json` + `Callsign-Setup-1.0.5.exe`); zainstalowana u użytkownika 1.0.4 powinna pokazać kafelek „Aktualizacja 1.0.5”. `update.source` w `config.properties` bez zmian. Ten instalator jest sprzed poprawki koloru pola „Wymuś nowe zapytanie”; portable 1.0.5 ma pierwszą wersję (czarny/jasny kwadrat). Ostatecznie (decyzja użytkownika 2026-12-21): pole w kolorze akcentu jak „Odśwież” obok (napis, ramka, ptaszek `-c-accent`; wnętrze gradient `-c-surface` → `-c-accent-soft` z cieniem), noc przez zmienne, bez wpisów w `night.css`. Zasada: nowe elementy w kolorach już używanych w sąsiedztwie, bez własnych barw.
+- **Gałąź `autoupdate`** (decyzja użytkownika: cała praca tutaj, `main` tylko na polecenie). `main` bez zmian (`e16929b`). Wypchnięte commity: `b658cb9` zapis wyników na dysku + „Wymuś nowe zapytanie” + kalendarz do 14 dni + wersja 1.0.5, `e0070e1` i `edd9563` wygląd pola i domyślne 3 dni, `8764539` przyloty od wczoraj, ostatni commit z tymi notatkami.
+- **Wersja w `pom.xml`: 1.0.5** (podniesiona na polecenie użytkownika, powyżej zainstalowanej testowej 1.0.4). Tagu brak, wersjonowanie przy „commit i push” nadal wstrzymane.
+- **Zrobione dziś:** zapis wyników OpenSky na dysku na 7 dni (sekcja „Cache”, pliki w `~/.callsign/cache/`), pole „Wymuś nowe zapytanie” na pasku statusu (kolor akcentu jak „Odśwież”), kalendarz max 14 dni, domyślny okres 3 dni, w trybie przylotów przyciski 1/3/7 od wczoraj i usunięte komunikaty o przylotach (urywały się).
+- **Zmierzone:** 7 dni odlotów = 120 kredytów (bez zmian względem poprzednich wersji).
+- **Buildy u użytkownika:** portable 1.0.5 z wszystkimi zmianami (`target\dist\Callsign\Callsign.exe`). `dev-updates/` = instalator 1.0.5 **z wcześniejszego etapu** (bez koloru akcentu pola, z domyślnymi 7 dniami, z komunikatami o przylotach) — przed testem aktualizacji 1.0.4 → 1.0.5 przebudować: `pwsh -File build-installer.ps1 -Version 1.0.5`. Zainstalowana nadal 1.0.4; `update.source` w `config.properties` bez zmian.
+- **Do sprawdzenia przez użytkownika:** drugie szukanie tego samego lotniska = 0 kredytów (wynik z pliku); wygląd pola w motywie dzień/noc; przyloty z 1/3/7 dniami.
+- **Zasady dopisane dziś** („Zasady pracy” i pamięć): praca na `autoupdate`, wersję liczyć od zainstalowanej/testowej, każde ustalenie zapisywać od razu, nowe elementy UI w kolorach sąsiednich elementów.
+- **Otwarte:** tytuł „Error” po angielsku w oknach błędów Ustawień (czeka na decyzję), brak oznaczenia w UI, że wynik pochodzi z pliku (nie było decyzji), połączenie `autoupdate` z `main` (na polecenie), publiczne wydanie czeka na zgodę OpenSky.
 
 ## Wersja na Maca (zrobiona 2026-12-14 na Macu M1)
 
@@ -257,7 +263,7 @@ Na start sesji przedstawić użytkownikowi tę listę. Nic z niej nie robić bez
    - zakaz uploadów będących tylko linkiem do innej strony; README/dokumenty nie jako osobne pozycje (mogą być w archiwum);
    - limit ok. 2,5–3 GB na plik (nas nie dotyczy).
    - Pobranie przeglądarką z flightsim.to dodaje „Mark of the Web” → ostrzeżenie SmartScreen przy **każdej** instalacji (także aktualizacji); obejście opisać na stronie Callsign na flightsim.to.
-6. **Otwarte z planu (bez terminu):** cache odpowiedzi OpenSky (krok 5; dziś każde wyszukiwanie kosztuje kredyty), eksport CSV (krok 7), źródło FR24, odmiana „Pobrano 1 lotów” po polsku, przejrzenie tłumaczeń CS/DE/FR/IT przez znających język.
+6. **Otwarte z planu (bez terminu):** ~~cache odpowiedzi OpenSky (krok 5)~~ — zrobione 2026-12-21 (sekcja „Cache”), eksport CSV (krok 7), źródło FR24, odmiana „Pobrano 1 lotów” po polsku, przejrzenie tłumaczeń CS/DE/FR/IT przez znających język.
 
 ## Ustalenia
 
