@@ -150,6 +150,7 @@ public final class MainView {
     private List<FlightRecord> flights = List.of();
     private String lastAirport; // airport of the last search
     private boolean arrivals; // the last search was for arrivals at lastAirport (departure field filters)
+    private boolean arrivalsForm; // the form is in arrivals mode now (see searchingArrivals)
     private final HostServices browser;
     private final Button updateTile = new Button();
     private Updater.Release update; // newer release found on start, or null
@@ -420,10 +421,14 @@ public final class MainView {
         refreshDb.disableProperty().bind(running.or(dbReady.not()));
 
         airport.textProperty().addListener((o, a, b) -> {
+            onModeChanged();
             validate();
             applyFilters();
         });
-        destination.textProperty().addListener((o, a, b) -> validate());
+        destination.textProperty().addListener((o, a, b) -> {
+            onModeChanged();
+            validate();
+        });
         fromDate.valueProperty().addListener((o, a, b) -> onDatesChanged());
         toDate.valueProperty().addListener((o, a, b) -> onDatesChanged());
         running.addListener((o, a, b) -> validate());
@@ -436,18 +441,35 @@ public final class MainView {
         updateKpis();
     }
 
-    private void setRange(int days) {
+    /** Last day of the quick 1/3/7-day ranges: yesterday for arrivals (OpenSky has them up to yesterday only). */
+    private LocalDate rangeEnd() {
         LocalDate today = LocalDate.now(ZoneOffset.UTC);
-        toDate.setValue(today);
-        fromDate.setValue(today.minusDays(days - 1));
+        return searchingArrivals() ? today.minusDays(1) : today;
+    }
+
+    private void setRange(int days) {
+        LocalDate end = rangeEnd();
+        toDate.setValue(end);
+        fromDate.setValue(end.minusDays(days - 1));
+    }
+
+    /** Switching between departures and arrivals moves a selected quick range to the new end day. */
+    private void onModeChanged() {
+        if (searchingArrivals() == arrivalsForm) {
+            return;
+        }
+        arrivalsForm = !arrivalsForm;
+        if (quickRange.getSelectedToggle() != null) {
+            setRange((Integer) quickRange.getSelectedToggle().getUserData());
+        }
     }
 
     private void onDatesChanged() {
         LocalDate from = fromDate.getValue();
         LocalDate to = toDate.getValue();
         int days = from == null || to == null ? -1 : (int) ChronoUnit.DAYS.between(from, to) + 1;
-        boolean endsToday = LocalDate.now(ZoneOffset.UTC).equals(to);
-        quickRange.getToggles().forEach(t -> t.setSelected(endsToday && t.getUserData().equals(days)));
+        boolean endsAtRangeEnd = rangeEnd().equals(to);
+        quickRange.getToggles().forEach(t -> t.setSelected(endsAtRangeEnd && t.getUserData().equals(days)));
         validate();
     }
 
@@ -456,8 +478,6 @@ public final class MainView {
         String problem = null;
         LocalDate from = fromDate.getValue();
         LocalDate to = toDate.getValue();
-        String info = null;
-        LocalDate today = LocalDate.now(ZoneOffset.UTC);
         if (!searchingArrivals() && airport.getText().length() != 4) {
             problem = ""; // the disabled button says enough while the code is being typed
         } else if (from == null || to == null) {
@@ -470,13 +490,9 @@ public final class MainView {
             problem = t("form.maxDays", MAX_DAYS);
         } else if (!dbReady.get()) {
             problem = t("form.waitDb");
-        } else if (searchingArrivals() && !from.isBefore(today)) {
-            problem = t("form.arrivalsToday");
-        } else if (searchingArrivals() && !to.isBefore(today)) {
-            info = t("form.arrivalsUntilYesterday");
         }
         search.setDisable(problem != null || running.get());
-        formHint.setText(running.get() ? "" : problem != null ? problem : info != null ? info : "");
+        formHint.setText(running.get() || problem == null ? "" : problem);
         formHint.getStyleClass().remove("error");
         if (problem != null && !problem.isEmpty() && dbReady.get()) {
             formHint.getStyleClass().add("error");
