@@ -2,6 +2,7 @@ package callsign.ui;
 
 import static callsign.config.I18n.t;
 
+import callsign.cache.FlightCache;
 import callsign.config.Config;
 import callsign.config.I18n;
 import callsign.core.FlightGrouper;
@@ -96,8 +97,8 @@ import javafx.util.converter.LocalDateStringConverter;
 
 /** The single main window: search form, results table, status bar. */
 public final class MainView {
-    private static final int MAX_DAYS = 7;
-    private static final int DEFAULT_DAYS = 3; // period selected at start-up
+    private static final int MAX_DAYS = 14;
+    private static final int DEFAULT_DAYS = 7; // period selected at start-up
     private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
     private static final int LOW_CREDITS = 500; // credits bar turns red below this
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);
@@ -137,6 +138,8 @@ public final class MainView {
     private final Label status = new Label(t("status.ready"));
     private final Label dbInfo = new Label();
     private final Hyperlink refreshDb = new Hyperlink(t("db.refresh"));
+    private final CheckBox forceQuery = new CheckBox(t("force.query")); // unticked after each search
+    private final FlightCache cache = FlightCache.standard();
 
     private final SimpleBooleanProperty running = new SimpleBooleanProperty(false);
     private final SimpleBooleanProperty dbReady = new SimpleBooleanProperty(false);
@@ -171,6 +174,7 @@ public final class MainView {
         wireBehaviour();
         if (previous == null) {
             setRange(DEFAULT_DAYS);
+            cache.purge(LocalDate.now());
             loadAircraft(false);
             checkForUpdate();
         } else {
@@ -391,7 +395,9 @@ public final class MainView {
         source.setMinWidth(Region.USE_PREF_SIZE);
         dbInfo.setMinWidth(Region.USE_PREF_SIZE);
         refreshDb.setMinWidth(Region.USE_PREF_SIZE);
-        HBox bar = new HBox(status, separator(), source, spacer(), dbInfo, refreshDb);
+        forceQuery.setMinWidth(Region.USE_PREF_SIZE);
+        forceQuery.disableProperty().bind(running);
+        HBox bar = new HBox(status, separator(), source, separator(), forceQuery, spacer(), dbInfo, refreshDb);
         bar.getStyleClass().add("status-bar");
         bar.setAlignment(Pos.CENTER_LEFT);
         refreshDb.setTooltip(new Tooltip(t("db.refresh.tooltip")));
@@ -496,17 +502,24 @@ public final class MainView {
         Instant limit = arr ? Instant.now().truncatedTo(ChronoUnit.DAYS) : Instant.now();
         Instant to = dayAfter.isAfter(limit) ? limit : dayAfter;
         AircraftDatabase db = aircraft;
+        // periods over the cache's 7 days always go to OpenSky and leave the cache file alone
+        boolean useCache = ChronoUnit.DAYS.between(fromDay, toDay) + 1 <= FlightCache.FRESH_DAYS;
+        boolean force = forceQuery.isSelected();
 
         AtomicReference<OpenSkySource> source = new AtomicReference<>();
         Task<List<FlightRecord>> task = new Task<>() {
             @Override
             protected List<FlightRecord> call() throws Exception {
                 source.set(OpenSkySource.fromConfig(Config.load(), db));
+                if (useCache) {
+                    return source.get().cached(cache, arr, apt, from, to, force);
+                }
                 return arr ? source.get().arrivals(apt, from, to) : source.get().departures(apt, from, to);
             }
         };
         task.setOnSucceeded(e -> {
             flights = task.getValue();
+            forceQuery.setSelected(false);
             lastAirport = apt;
             arrivals = arr;
             updateModeLabels();

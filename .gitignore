@@ -4,7 +4,7 @@ target/
 # UI translations are not secrets
 !src/main/resources/callsign/i18n/*.properties
 !src/main/resources/callsign/version.properties
-cache/
+/cache/
 .vscode/
 .idea/
 *.iml

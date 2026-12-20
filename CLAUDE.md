@@ -139,6 +139,16 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 
 ## Cache
 
+**Zrobione 2026-12-21 (decyzja użytkownika, zastępuje plan niżej):** `cache/FlightCache`, `OpenSkySource.cached`.
+- Plik `~/.callsign/cache/<ICAO>-departure.json` / `<ICAO>-arrival.json` = surowa odpowiedź OpenSky (wszystkie kawałki w jednej tablicy JSON) z ostatniego niepustego zapytania o to lotnisko i kierunek.
+- Liczy się tylko **data pliku** (data modyfikacji, czas lokalny), nie okres, który obejmuje: zapytanie 20.12 → plik używany do 27.12 włącznie, 28.12 nowe zapytanie (`FRESH_DAYS = 7`). Przy okresie ≤ 7 dni i świeżym pliku wynik idzie z pliku (0 kredytów), nawet gdy wybrane daty są inne.
+- 0 lotów → plik nie powstaje. Okres > 7 dni (kalendarz, max 14) → zawsze OpenSky, plik bez zmian.
+- Pole „Wymuś nowe zapytanie” na pasku statusu (za źródłem): zawsze OpenSky, niepusty wynik ≤ 7 dni nadpisuje plik; odznacza się po udanym wyszukiwaniu.
+- Przy starcie aplikacji usuwane pliki starsze niż 7 dni (i resztki `.tmp`). Zapis atomowy przez plik tymczasowy.
+- Domyślny okres 7 dni (dawniej 3), przyciski 1/3/7 zostają.
+
+Pierwotny plan:
+
 - Katalog `~/.callsign/cache/`.
 - Odpowiedzi API cache'owane po kluczu (źródło, lotnisko, początek okna, koniec okna). Loty z przeszłości się nie zmieniają → cache bez wygasania dla zakończonych dni.
 - Baza samolotów i słownik linii trzymane lokalnie, odświeżane ręcznie.
@@ -146,7 +156,7 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 
 ## UI (JavaFX)
 
-- Jedno okno: pola Lotnisko (ICAO, walidacja 4 znaki), Typ (ComboBox z rodzinami + wpis ręczny), Okres (DatePicker od/do lub szybkie 1/3/7 dni), przycisk **Szukaj**.
+- Jedno okno: pola Lotnisko (ICAO, walidacja 4 znaki), Typ (ComboBox z rodzinami + wpis ręczny), Okres (DatePicker od/do, max 14 dni, lub szybkie 1/3/7 dni, domyślnie 7 — decyzja 2026-12-21), przycisk **Szukaj**.
 - Tabela z sortowaniem po kolumnach, filtr tekstowy nad tabelą.
 - W tekstach UI słowo „destynacja” zastąpione przez „przylot” (decyzja użytkownika 2026-12-18); filtr tekstowy: „callsign, lotnisko, typ, rejestracja”. Tak samo w pozostałych językach.
 - Pola **Wylot** i **Przylot** (decyzja użytkownika 2026-12-18; pole „Przylot” dawniej „Destynacja (opcja)”):
@@ -173,6 +183,9 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 - **Żadnych prawdziwych danych OpenSky w repo** (regulamin 3(i), 3(iii)): w testach i przykładach tylko zmyślone `icao24`, rejestracje (`N…ZZ`), właściciele.
 - Nie zgadywać szczegółów API — przy wątpliwości sprawdzić dokumentację i zapisać ustalenie w tym pliku (sekcja „Ustalenia”).
 - Zmiany małymi commitami; projekt edytowany na dwóch komputerach, więc żadnych ścieżek absolutnych ani ustawień zależnych od systemu w repo.
+- **Gałąź (decyzja użytkownika, zapisana 2026-12-21):** wszystkie zmiany na gałęzi `autoupdate`, nigdy wprost na `main`; łączenie z `main` tylko na polecenie użytkownika. Na początku sesji sprawdzić `git branch --show-current` i w razie potrzeby przełączyć się na `autoupdate`.
+- **Wersja:** przy podnoszeniu liczyć od najwyższej wersji zainstalowanej lub testowej u użytkownika (sekcja „Stan na koniec sesji”), nie od `pom.xml` — testowe instalatory (`-Version`) nie zmieniają `pom.xml`.
+- Każde ustalenie z użytkownikiem od razu zapisywać w tym pliku (i w pamięci), nie czekać do końca sesji.
 
 ## Kolejność prac
 
@@ -195,7 +208,7 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 
 - **Automatyczna aktualizacja gotowa i przetestowana** (szczegóły: „Ustalenia” → „Aktualizacje”), połączona z `main`; gałąź `autoupdate` zostaje (lokalnie i na GitHubie) do usunięcia na polecenie użytkownika.
 - Testy na dummy: 1.0.1 → 1.0.2 → 1.0.3 → 1.0.4 przez kafelek, cicha instalacja z restartem działa; zachowanie kafelka (po starcie, bursztyn, Tak/Nie) sprawdzone na 1.0.5, potem wycofanej.
-- Stan u użytkownika: **zainstalowana 1.0.4** (testowa), `pom.xml` = 1.0.1 (wersji nie podnosimy — decyzja użytkownika 2026-12-19). Instalator 1.0.1 nie zainstaluje się na 1.0.4: do testów instalacji odinstalować Callsign albo budować testowe od 1.0.5 (`-Version`). Portable działa bez zmian.
+- Stan u użytkownika: **zainstalowana 1.0.4** (testowa), `pom.xml` = 1.0.1 (wersji nie podnosimy — decyzja użytkownika 2026-12-19; 2026-12-21 na polecenie użytkownika podniesiona do 1.0.5 (powyżej zainstalowanej 1.0.4) przy zapisie wyników na dysku). Instalator 1.0.1 nie zainstaluje się na 1.0.4: do testów instalacji odinstalować Callsign albo budować testowe od 1.0.5 (`-Version`). Portable działa bez zmian.
 - `dev-updates/` = 1.0.4 (`latest.json` + instalator); w `~/.callsign/config.properties` u użytkownika linia `update.source=C:/Projekty/Callsign/dev-updates` (usunąć, gdy wydania będą na GitHubie).
 - Autor i wersja przeniesione z nagłówka do lewego dolnego rogu Ustawień (styl `hint`).
 - Otwarte: okna błędów w Ustawieniach mają tytuł/nagłówek „Error” po angielsku (JavaFX) — zaproponowane tłumaczenie (`error` w 7 językach), czeka na decyzję. Publiczne wydanie nadal czeka na zgodę OpenSky.
