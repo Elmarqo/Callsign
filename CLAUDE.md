@@ -213,6 +213,11 @@ Pierwotny plan:
 - Autor i wersja przeniesione z nagłówka do lewego dolnego rogu Ustawień (styl `hint`).
 - Otwarte: okna błędów w Ustawieniach mają tytuł/nagłówek „Error” po angielsku (JavaFX) — zaproponowane tłumaczenie (`error` w 7 językach), czeka na decyzję. Publiczne wydanie nadal czeka na zgodę OpenSky.
 
+## Stan sesji 2026-12-21
+
+- Praca na gałęzi `autoupdate` (dogoniona do `main`, `main` bez zmian). Commit `b658cb9`: zapis wyników OpenSky na dysku (sekcja „Cache”), „Wymuś nowe zapytanie”, kalendarz do 14 dni, wersja **1.0.5** w `pom.xml`. Niewypchnięte.
+- `dev-updates/` = **1.0.5** (`build-installer.ps1 -Version 1.0.5`: `latest.json` + `Callsign-Setup-1.0.5.exe`); zainstalowana u użytkownika 1.0.4 powinna pokazać kafelek „Aktualizacja 1.0.5”. `update.source` w `config.properties` bez zmian. Ten instalator jest sprzed poprawki koloru pola „Wymuś nowe zapytanie” (środek pola = `-c-text`: ciemny w dzień, jasny w nocy, `app.css`); portable 1.0.5 ją ma.
+
 ## Wersja na Maca (zrobiona 2026-12-14 na Macu M1)
 
 - `build-mac.sh` (odpowiednik `build-installer.ps1`), ikona `callsign.icns`; kod Javy i `pom.xml` bez zmian. Szczegóły budowy w sekcji „Wersje i instalator”.
