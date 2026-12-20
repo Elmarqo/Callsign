@@ -145,7 +145,7 @@ Musi też działać wpisanie dokładnego kodu (`A21N`) = tylko ten kod. Docelowo
 - 0 lotów → plik nie powstaje. Okres > 7 dni (kalendarz, max 14) → zawsze OpenSky, plik bez zmian.
 - Pole „Wymuś nowe zapytanie” na pasku statusu (za źródłem): zawsze OpenSky, niepusty wynik ≤ 7 dni nadpisuje plik; odznacza się po udanym wyszukiwaniu.
 - Przy starcie aplikacji usuwane pliki starsze niż 7 dni (i resztki `.tmp`). Zapis atomowy przez plik tymczasowy.
-- Domyślny okres 7 dni (dawniej 3), przyciski 1/3/7 zostają.
+- Domyślny okres: 3 dni (2026-12-21 najpierw zmieniony na 7, tego samego dnia przywrócony na 3 decyzją użytkownika — 7 dni = 120 kredytów), przyciski 1/3/7 zostają.
 
 Pierwotny plan:
 
@@ -156,7 +156,7 @@ Pierwotny plan:
 
 ## UI (JavaFX)
 
-- Jedno okno: pola Lotnisko (ICAO, walidacja 4 znaki), Typ (ComboBox z rodzinami + wpis ręczny), Okres (DatePicker od/do, max 14 dni, lub szybkie 1/3/7 dni, domyślnie 7 — decyzja 2026-12-21), przycisk **Szukaj**.
+- Jedno okno: pola Lotnisko (ICAO, walidacja 4 znaki), Typ (ComboBox z rodzinami + wpis ręczny), Okres (DatePicker od/do, max 14 dni, lub szybkie 1/3/7 dni, domyślnie 3 — decyzja 2026-12-21), przycisk **Szukaj**.
 - Tabela z sortowaniem po kolumnach, filtr tekstowy nad tabelą.
 - W tekstach UI słowo „destynacja” zastąpione przez „przylot” (decyzja użytkownika 2026-12-18); filtr tekstowy: „callsign, lotnisko, typ, rejestracja”. Tak samo w pozostałych językach.
 - Pola **Wylot** i **Przylot** (decyzja użytkownika 2026-12-18; pole „Przylot” dawniej „Destynacja (opcja)”):
@@ -215,8 +215,8 @@ Pierwotny plan:
 
 ## Stan sesji 2026-12-21
 
-- Praca na gałęzi `autoupdate` (dogoniona do `main`, `main` bez zmian). Commit `b658cb9`: zapis wyników OpenSky na dysku (sekcja „Cache”), „Wymuś nowe zapytanie”, kalendarz do 14 dni, wersja **1.0.5** w `pom.xml`. Niewypchnięte.
-- `dev-updates/` = **1.0.5** (`build-installer.ps1 -Version 1.0.5`: `latest.json` + `Callsign-Setup-1.0.5.exe`); zainstalowana u użytkownika 1.0.4 powinna pokazać kafelek „Aktualizacja 1.0.5”. `update.source` w `config.properties` bez zmian. Ten instalator jest sprzed poprawki koloru pola „Wymuś nowe zapytanie” (środek pola = `-c-text`: ciemny w dzień, jasny w nocy, `app.css`); portable 1.0.5 ją ma.
+- Praca na gałęzi `autoupdate` (dogoniona do `main`, `main` bez zmian). Commit `b658cb9`: zapis wyników OpenSky na dysku (sekcja „Cache”), „Wymuś nowe zapytanie”, kalendarz do 14 dni, wersja **1.0.5** w `pom.xml`; `e0070e1` wygląd pola. Oba wypchnięte na `origin/autoupdate`.
+- `dev-updates/` = **1.0.5** (`build-installer.ps1 -Version 1.0.5`: `latest.json` + `Callsign-Setup-1.0.5.exe`); zainstalowana u użytkownika 1.0.4 powinna pokazać kafelek „Aktualizacja 1.0.5”. `update.source` w `config.properties` bez zmian. Ten instalator jest sprzed poprawki koloru pola „Wymuś nowe zapytanie”; portable 1.0.5 ma pierwszą wersję (czarny/jasny kwadrat). Ostatecznie (decyzja użytkownika 2026-12-21): pole w kolorze akcentu jak „Odśwież” obok (napis, ramka, ptaszek `-c-accent`; wnętrze gradient `-c-surface` → `-c-accent-soft` z cieniem), noc przez zmienne, bez wpisów w `night.css`. Zasada: nowe elementy w kolorach już używanych w sąsiedztwie, bez własnych barw.
 
 ## Wersja na Maca (zrobiona 2026-12-14 na Macu M1)
 
@@ -297,6 +297,7 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 ### Dzielenie okna na kawałki (zmierzone 2026-12-12)
 
 - `OpenSkySource.departures` dzieli okno na kawałki mieszczące się w 2 dniach UTC (koniec kawałka −1 s, żeby nie dotknąć trzeciego dnia). **7 dni = 4 zapytania = 120 kredytów** (zmierzone: 3850 → 3730), zamiast ~480 jednym zapytaniem.
+- Potwierdzone ponownie 2026-12-21 przez użytkownika (wersja 1.0.5): 7 dni odlotów = 120. Wcześniejsze wrażenie „60 za 7 dni” to najpewniej okres 3 dni (dawny domyślny).
 - KPHX, 6–12.12 (7 dni): 4190 lotów, 478 bez typu, 121 bez destynacji, 1329 grup callsign+destynacja.
 
 ### Kredyty — pozorna niezgodność (wyjaśniona 2026-12-12)

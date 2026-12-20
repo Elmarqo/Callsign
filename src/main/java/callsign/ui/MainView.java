@@ -98,7 +98,7 @@ import javafx.util.converter.LocalDateStringConverter;
 /** The single main window: search form, results table, status bar. */
 public final class MainView {
     private static final int MAX_DAYS = 14;
-    private static final int DEFAULT_DAYS = 7; // period selected at start-up
+    private static final int DEFAULT_DAYS = 3; // period selected at start-up
     private static final int DAILY_CREDITS = 4000; // standard OpenSky account, flights bucket
     private static final int LOW_CREDITS = 500; // credits bar turns red below this
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC);

@@ -302,10 +302,15 @@
 .status-bar .label { -fx-text-fill: -c-muted; -fx-font-size: 13px; }
 .status-bar .label.error { -fx-text-fill: -c-danger; }
 .status-bar .hyperlink { -fx-font-size: 13px; -fx-text-fill: -c-accent; -fx-padding: 0; -fx-border-color: transparent; }
-/* "Force new query": box filled with the text colour (dark by day, light at night), mark in the surface colour */
-.status-bar .check-box { -fx-text-fill: -c-muted; -fx-font-size: 13px; }
-.status-bar .check-box > .box { -fx-background-color: -c-text; -fx-background-insets: 0; -fx-background-radius: 3; }
-.status-bar .check-box:selected > .box > .mark { -fx-background-color: -c-surface; }
+/* "Force new query": accent colour like the Refresh link next to it; raised box in accent shades */
+.status-bar .check-box { -fx-text-fill: -c-accent; -fx-font-size: 13px; }
+.status-bar .check-box > .box {
+    -fx-background-color: -c-accent, linear-gradient(to bottom, -c-surface, -c-accent-soft);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 3, 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 2, 0, 0, 1);
+}
+.status-bar .check-box:selected > .box > .mark { -fx-background-color: -c-accent; }
 .status-sep { -fx-background-color: -c-border; -fx-pref-width: 1; -fx-max-height: 14; -fx-min-width: 1; }
 
 .progress-indicator { -fx-progress-color: -c-accent; }
