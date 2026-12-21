@@ -117,6 +117,44 @@ class AircraftDatabaseTest {
     }
 
     @Test
+    void damagedSlimCopyIsRebuiltFromTheFullDump(@TempDir Path dir) throws Exception {
+        Path full = dir.resolve("full.csv");
+        Path slim = dir.resolve("slim.csv");
+        Files.writeString(full, "'icao24','registration','typecode'\n'aaaaaa','N1ZZ','B738'\n");
+        Files.writeString(slim, "garbage\n");
+        Files.setLastModifiedTime(slim, FileTime.from(Files.getLastModifiedTime(full).toInstant().plusSeconds(60)));
+        assertEquals(Optional.of(new Aircraft("B738", "N1ZZ")), AircraftDatabase.load(full, slim).find("aaaaaa"));
+        assertEquals(Optional.of(new Aircraft("B738", "N1ZZ")),
+                AircraftDatabase.readSlim(Files.newBufferedReader(slim)).find("aaaaaa"));
+    }
+
+    @Test
+    void slimCopyIsEnoughWithoutTheFullDump(@TempDir Path dir) throws Exception {
+        Path full = dir.resolve("full.csv");
+        Path slim = dir.resolve("slim.csv");
+        Files.writeString(full, "'icao24','registration','typecode'\n'aaaaaa','N1ZZ','B738'\n");
+        AircraftDatabase.load(full, slim);
+        Files.delete(full);
+        assertEquals(Optional.of(new Aircraft("B738", "N1ZZ")), AircraftDatabase.load(full, slim).find("aaaaaa"));
+    }
+
+    @Test
+    void cancelledLoadFromFilesStopsAndKeepsTheSlimCopy(@TempDir Path dir) throws Exception {
+        Path full = dir.resolve("full.csv");
+        Path slim = dir.resolve("slim.csv");
+        Files.writeString(full, "'icao24','registration','typecode'\n'aaaaaa','N1ZZ','B738'\n");
+        AircraftDatabase.load(full, slim);
+        String before = Files.readString(slim);
+        Thread.currentThread().interrupt();
+        try {
+            assertThrows(IOException.class, () -> AircraftDatabase.load(full, slim));
+        } finally {
+            Thread.interrupted();
+        }
+        assertEquals(before, Files.readString(slim));
+    }
+
+    @Test
     void rejectsUnknownFormat() {
         assertThrows(IOException.class, () -> AircraftDatabase.parse(new StringReader("\"icao24\",\"model\"\n")));
     }

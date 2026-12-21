@@ -73,9 +73,10 @@ public final class AircraftDatabase {
                 || Files.getLastModifiedTime(slim).compareTo(Files.getLastModifiedTime(full)) >= 0)) {
             try (BufferedReader in = Files.newBufferedReader(slim, StandardCharsets.UTF_8)) {
                 return readSlim(in);
-            } catch (InterruptedIOException e) {
-                throw e; // cancelled, not damaged
             } catch (IOException e) {
+                if (Thread.currentThread().isInterrupted()) {
+                    throw e; // cancelled (whatever the exception type), not damaged
+                }
                 // damaged copy: rebuild it from the full dump below
             }
         }
@@ -170,8 +171,9 @@ public final class AircraftDatabase {
     }
 
     /**
-     * Cancelling the loading task interrupts its thread, but reading a file does not notice that: without this
-     * check a cancelled load (e.g. on a language change) would run to the end next to the new one.
+     * Cancelling the loading task interrupts its thread, but reading a file does not notice that (checked on
+     * Java 21, Windows: an interrupted thread reads on): without this check a cancelled load (e.g. on a language
+     * change) would run to the end next to the new one.
      */
     private static void stopIfCancelled(int row) throws InterruptedIOException {
         if (row % 10_000 == 0 && Thread.currentThread().isInterrupted()) {
