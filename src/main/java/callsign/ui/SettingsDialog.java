@@ -85,9 +85,6 @@ final class SettingsDialog {
                 return s;
             }
         });
-        Label languageNote = hint(t("look.languageNote"));
-        languageNote.managedProperty().bind(languageNote.visibleProperty());
-        languageNote.visibleProperty().bind(language.valueProperty().isNotEqualTo(I18n.code()));
         Region gap = new Region();
         HBox.setHgrow(gap, Priority.ALWAYS);
         HBox languageBox = new HBox(10, new Label(t("look.language")), language);
@@ -95,7 +92,7 @@ final class SettingsDialog {
         HBox lookLine = new HBox(24, day, night, gap, languageBox);
         lookLine.setAlignment(Pos.CENTER_LEFT);
         form.title(t("look.title"), false);
-        form.wideRow(t("look.theme"), new VBox(4, lookLine, languageNote)); // language at the right edge
+        form.wideRow(t("look.theme"), lookLine); // language at the right edge
 
         // OpenSky
         TextField clientId = new TextField(config.get("opensky.clientId", "OPENSKY_CLIENT_ID").orElse(""));
