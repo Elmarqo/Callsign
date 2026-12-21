@@ -186,7 +186,7 @@ Pierwotny plan:
 - **Żadnych prawdziwych danych OpenSky w repo** (regulamin 3(i), 3(iii)): w testach i przykładach tylko zmyślone `icao24`, rejestracje (`N…ZZ`), właściciele.
 - Nie zgadywać szczegółów API — przy wątpliwości sprawdzić dokumentację i zapisać ustalenie w tym pliku (sekcja „Ustalenia”).
 - Zmiany małymi commitami; projekt edytowany na dwóch komputerach, więc żadnych ścieżek absolutnych ani ustawień zależnych od systemu w repo.
-- **Gałąź (decyzja użytkownika, zapisana 2026-12-21):** wszystkie zmiany na gałęzi `autoupdate`, nigdy wprost na `main`; łączenie z `main` tylko na polecenie użytkownika. Na początku sesji sprawdzić `git branch --show-current` i w razie potrzeby przełączyć się na `autoupdate`.
+- **Gałąź (decyzja użytkownika 2026-12-21, zastępuje pracę na `autoupdate`):** jedna gałąź **`main`**, praca bezpośrednio na niej. `autoupdate` scalona z `main` (fast-forward, `edc49d8`) i usunięta lokalnie i na GitHubie. **Na Macu przy pierwszej sesji:** `git switch main`, `git pull`, `git branch -D autoupdate`, `git fetch --prune --prune-tags`.
 - **Wersja:** od 2026-12-21 liczy się od `pom.xml` (zob. „Wersje i instalator” → numeracja 0.9.x).
 - Każde ustalenie z użytkownikiem od razu zapisywać w tym pliku (i w pamięci), nie czekać do końca sesji.
 
@@ -218,7 +218,7 @@ Pierwotny plan:
 
 ## Stan na koniec sesji 2026-12-21
 
-- **Gałąź `autoupdate`** (decyzja użytkownika: cała praca tutaj, `main` tylko na polecenie). `main` bez zmian (`e16929b`). Wypchnięte commity: `b658cb9` zapis wyników na dysku + „Wymuś nowe zapytanie” + kalendarz do 14 dni + wersja 1.0.5, `e0070e1` i `edd9563` wygląd pola i domyślne 3 dni, `8764539` przyloty od wczoraj, ostatni commit z tymi notatkami.
+- **Gałąź `autoupdate`** (wtedy cała praca tutaj; od 2026-12-21 wieczorem już jedna gałąź `main`, zob. „Zasady pracy”). Wypchnięte commity: `b658cb9` zapis wyników na dysku + „Wymuś nowe zapytanie” + kalendarz do 14 dni + wersja 1.0.5, `e0070e1` i `edd9563` wygląd pola i domyślne 3 dni, `8764539` przyloty od wczoraj, ostatni commit z tymi notatkami.
 - **Wersja w `pom.xml`: 1.0.5** (podniesiona na polecenie użytkownika, powyżej zainstalowanej testowej 1.0.4). Tagu brak, wersjonowanie przy „commit i push” nadal wstrzymane. _(Nieaktualne: od 2026-12-21 numeracja 0.9.x, zob. „Wersje i instalator”.)_
 - **Zrobione dziś:** zapis wyników OpenSky na dysku na 7 dni (sekcja „Cache”, pliki w `~/.callsign/cache/`), pole „Wymuś nowe zapytanie” na pasku statusu (kolor akcentu jak „Odśwież”), kalendarz max 14 dni, domyślny okres 3 dni, w trybie przylotów przyciski 1/3/7 od wczoraj i usunięte komunikaty o przylotach (urywały się).
 - **Zmierzone:** 7 dni odlotów = 120 kredytów (bez zmian względem poprzednich wersji).
