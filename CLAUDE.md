@@ -189,7 +189,8 @@ Pierwotny plan:
 - **Gałąź (decyzja użytkownika 2026-12-21, zastępuje pracę na `autoupdate`):** jedna gałąź **`main`**, praca bezpośrednio na niej. `autoupdate` scalona z `main` (fast-forward, `edc49d8`) i usunięta lokalnie i na GitHubie. **Na Macu przy pierwszej sesji:** `git switch main`, `git pull`, `git branch -D autoupdate`, `git fetch --prune --prune-tags`.
 - **Wersja:** od 2026-12-21 liczy się od `pom.xml` (zob. „Wersje i instalator” → numeracja 0.9.x).
 - Każde ustalenie z użytkownikiem od razu zapisywać w tym pliku (i w pamięci), nie czekać do końca sesji.
-- **Agent `analityk`** (decyzja użytkownika 2026-12-21): `.claude/agents/analityk.md`, tylko `Read, Glob, Grep` — szuka wąskich gardeł wydajności i zwraca maks. 5 problemów (plik/linia, przyczyna, poprawka, ryzyko, pomiar; fakt vs przypuszczenie), niczego nie zmienia. Uruchamiany tylko na polecenie użytkownika. Poprawki wprowadza główna sesja po „koduj”; optymalizatora i recenzenta (zamiast niego `/code-review`) na razie nie ma.
+- **Agent `analityk`** (decyzja użytkownika 2026-12-21): `.claude/agents/analityk.md`, tylko `Read, Glob, Grep` — szuka wąskich gardeł wydajności i zwraca maks. 5 problemów (plik/linia, przyczyna, poprawka, ryzyko, pomiar; fakt vs przypuszczenie), niczego nie zmienia. Uruchamiany tylko na polecenie użytkownika. Poprawki wprowadza główna sesja po „koduj”; optymalizatora na razie nie ma.
+- **Agent `recenzent`** (decyzja użytkownika 2026-12-21): `.claude/agents/recenzent.md`, `Read, Glob, Grep, Bash` (Bash tylko `git status/diff/log/show` i `mvn -q test`) — sprawdza niezacommitowane zmiany albo wskazany commit przed „commit i push”: poprawność, wątki JavaFX, zgodność z CLAUDE.md (7 języków, brak prawdziwych danych OpenSky, brak ścieżek absolutnych i sekretów), testy; werdykt ZATWIERDZAM / DO POPRAWY. Niczego nie zmienia, uruchamiany tylko na polecenie użytkownika (zamiast `/code-review`).
 
 ## Kolejność prac
 
