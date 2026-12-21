@@ -50,4 +50,15 @@ class FlightCacheTest {
         cache.write("../X", "departure", "[1]");
         assertEquals(Optional.empty(), cache.read("../X", "departure", SAVED));
     }
+
+    @Test
+    void usesTheChosenFolderOnlyWhenItExists() {
+        assertEquals(dir, FlightCache.dirFor(Optional.of(dir.toString())));
+        assertFalse(FlightCache.chosenMissing(Optional.of(dir.toString())));
+        String gone = dir.resolve("unplugged").toString();
+        assertEquals(FlightCache.DEFAULT_DIR, FlightCache.dirFor(Optional.of(gone)));
+        assertTrue(FlightCache.chosenMissing(Optional.of(gone)));
+        assertEquals(FlightCache.DEFAULT_DIR, FlightCache.dirFor(Optional.empty()));
+        assertFalse(FlightCache.chosenMissing(Optional.empty()));
+    }
 }

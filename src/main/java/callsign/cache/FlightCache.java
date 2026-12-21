@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
@@ -19,6 +20,9 @@ import java.util.Optional;
  */
 public final class FlightCache {
     public static final int FRESH_DAYS = 7;
+    /** Setting with the history folder chosen in Settings (per computer); empty = {@link #DEFAULT_DIR}. */
+    public static final String KEY = "cache.dir";
+    public static final Path DEFAULT_DIR = Config.DIR.resolve("cache");
 
     private final Path dir;
 
@@ -26,8 +30,39 @@ public final class FlightCache {
         this.dir = dir;
     }
 
+    /** The cache in the folder chosen in Settings, or in {@link #DEFAULT_DIR} if none is chosen or it is missing. */
     public static FlightCache standard() {
-        return new FlightCache(Config.DIR.resolve("cache"));
+        return new FlightCache(dirFor(chosen()));
+    }
+
+    /** The history folder chosen in Settings, if any (it may not exist). */
+    public static Optional<String> chosen() {
+        try {
+            return Config.load().get(KEY);
+        } catch (IOException e) {
+            return Optional.empty();
+        }
+    }
+
+    /**
+     * The chosen folder if it exists, otherwise {@link #DEFAULT_DIR}: a removed OneDrive, an unplugged drive or
+     * a moved folder must not stop searching (user's decision 2026-12-21).
+     */
+    public static Path dirFor(Optional<String> chosen) {
+        try {
+            return chosen.map(Path::of).filter(Files::isDirectory).orElse(DEFAULT_DIR);
+        } catch (InvalidPathException e) {
+            return DEFAULT_DIR;
+        }
+    }
+
+    /** True when a folder is chosen but does not exist (Settings shows a notice). */
+    public static boolean chosenMissing(Optional<String> chosen) {
+        try {
+            return chosen.isPresent() && !Files.isDirectory(Path.of(chosen.get()));
+        } catch (InvalidPathException e) {
+            return true;
+        }
     }
 
     /** {@code kind}: "departure" or "arrival". Empty if there is no file or it is too old. */

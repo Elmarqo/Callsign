@@ -2,10 +2,14 @@ package callsign.ui;
 
 import static callsign.config.I18n.t;
 
+import callsign.cache.FlightCache;
 import callsign.config.Config;
 import callsign.config.I18n;
 import callsign.data.AircraftTypeList;
 import callsign.update.Updater;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -28,6 +32,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.stage.DirectoryChooser;
 import javafx.stage.Window;
 import javafx.util.StringConverter;
 
@@ -80,6 +85,8 @@ final class SettingsDialog {
         openFolder.setOnAction(e -> openTypes(browser, AircraftTypeList.FILE.getParent().toUri().toString(), typesInfo));
         VBox typesSection = new VBox(10, typesTitle, typesPath, new HBox(10, editTypes, openFolder), typesInfo);
 
+        VBox historySection = historySection(owner);
+
         Label lookTitle = new Label(t("look.title"));
         lookTitle.getStyleClass().add("section-title");
         ToggleGroup theme = new ToggleGroup();
@@ -122,7 +129,8 @@ final class SettingsDialog {
         ButtonType save = new ButtonType(t("save"), ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(save, new ButtonType(t("cancel"), ButtonBar.ButtonData.CANCEL_CLOSE));
         dialog.getDialogPane().setContent(
-                new VBox(18, lookSection, new Separator(), keysSection, new Separator(), typesSection));
+                new VBox(18, lookSection, new Separator(), keysSection, new Separator(), typesSection,
+                        new Separator(), historySection));
         // bottom left, level with Save/Cancel; added after the button types, which rebuild the bar
         Label credit = credit();
         ButtonBar.setButtonData(credit, ButtonBar.ButtonData.LEFT);
@@ -162,6 +170,66 @@ final class SettingsDialog {
             return true;
         } catch (Exception e) {
             new Alert(Alert.AlertType.ERROR, t("settings.saveFailed", e.getMessage())).showAndWait();
+            return false;
+        }
+    }
+
+    /**
+     * Folder for the saved search results, e.g. in OneDrive/Dropbox so that several computers share them.
+     * Saved as soon as it is picked (like the appearance); the main window uses it when this dialog closes.
+     */
+    private static VBox historySection(Window owner) {
+        Label title = new Label(t("history.title"));
+        title.getStyleClass().add("section-title");
+        TextField path = new TextField(FlightCache.chosen().orElse(""));
+        path.setEditable(false);
+        path.setPrefColumnCount(34);
+        path.setPromptText(t("history.prompt", FlightCache.DEFAULT_DIR));
+        Button choose = new Button(t("history.choose"));
+        choose.getStyleClass().add("primary");
+        Button reset = new Button(t("history.default"));
+        reset.disableProperty().bind(path.textProperty().isEmpty());
+        Label missing = new Label();
+        missing.getStyleClass().addAll("hint", "error");
+        missing.setWrapText(true);
+        Label info = new Label(t("history.info"));
+        info.getStyleClass().add("hint");
+        info.setWrapText(true);
+        Runnable showMissing = () -> {
+            boolean gone = FlightCache.chosenMissing(Optional.of(path.getText()).filter(p -> !p.isBlank()));
+            missing.setText(gone ? t("history.missing", FlightCache.DEFAULT_DIR) : "");
+            missing.setVisible(gone);
+            missing.setManaged(gone);
+        };
+        showMissing.run();
+        choose.setOnAction(e -> {
+            DirectoryChooser chooser = new DirectoryChooser();
+            chooser.setTitle(t("history.title"));
+            Path current = FlightCache.dirFor(Optional.of(path.getText()).filter(p -> !p.isBlank()));
+            if (Files.isDirectory(current)) {
+                chooser.setInitialDirectory(current.toFile());
+            }
+            File picked = chooser.showDialog(owner);
+            if (picked != null && saveHistory(picked.getAbsolutePath())) {
+                path.setText(picked.getAbsolutePath());
+                showMissing.run();
+            }
+        });
+        reset.setOnAction(e -> {
+            if (saveHistory("")) {
+                path.setText("");
+                showMissing.run();
+            }
+        });
+        return new VBox(10, title, path, new HBox(10, choose, reset), missing, info);
+    }
+
+    private static boolean saveHistory(String folder) {
+        try {
+            Config.save(Map.of(FlightCache.KEY, folder));
+            return true;
+        } catch (Exception e) {
+            new Alert(Alert.AlertType.ERROR, t("history.saveFailed", e.getMessage())).showAndWait();
             return false;
         }
     }

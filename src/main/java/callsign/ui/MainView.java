@@ -139,7 +139,7 @@ public final class MainView {
     private final Label dbInfo = new Label();
     private final Hyperlink refreshDb = new Hyperlink(t("db.refresh"));
     private final CheckBox forceQuery = new CheckBox(t("force.query")); // unticked after each search
-    private final FlightCache cache = FlightCache.standard();
+    private FlightCache cache = FlightCache.standard(); // the folder may change in Settings
 
     private final SimpleBooleanProperty running = new SimpleBooleanProperty(false);
     private final SimpleBooleanProperty dbReady = new SimpleBooleanProperty(false);
@@ -521,6 +521,7 @@ public final class MainView {
         // periods over the cache's 7 days always go to OpenSky and leave the cache file alone
         boolean useCache = ChronoUnit.DAYS.between(fromDay, toDay) + 1 <= FlightCache.FRESH_DAYS;
         boolean force = forceQuery.isSelected();
+        FlightCache history = cache; // the field may be replaced from Settings while the task runs
 
         AtomicReference<OpenSkySource> source = new AtomicReference<>();
         Task<List<FlightRecord>> task = new Task<>() {
@@ -528,7 +529,7 @@ public final class MainView {
             protected List<FlightRecord> call() throws Exception {
                 source.set(OpenSkySource.fromConfig(Config.load(), db));
                 if (useCache) {
-                    return source.get().cached(cache, arr, apt, from, to, force);
+                    return source.get().cached(history, arr, apt, from, to, force);
                 }
                 return arr ? source.get().arrivals(apt, from, to) : source.get().departures(apt, from, to);
             }
@@ -971,6 +972,7 @@ public final class MainView {
             return;
         }
         loadTypeList(); // the list file may have been edited from the settings
+        cache = FlightCache.standard(); // the history folder may have been changed
         if (saved) {
             setStatus(t("settings.saved"), false);
         }

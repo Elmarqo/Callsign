@@ -53,6 +53,11 @@ public final class Config {
         }
     }
 
+    /** A setting that only lives in config.properties (no environment variable). */
+    public Optional<String> get(String key) {
+        return Optional.ofNullable(file.getProperty(key)).map(String::trim).filter(v -> !v.isEmpty());
+    }
+
     public Optional<String> get(String key, String envVar) {
         String value = env.get(envVar);
         if (value == null || value.isBlank()) {
