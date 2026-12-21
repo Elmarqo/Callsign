@@ -2,7 +2,9 @@ package callsign.data;
 
 import callsign.config.Config;
 import callsign.config.I18n;
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.Writer;
 import java.io.Reader;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -22,9 +24,15 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** icao24 → type code and registration, from the OpenSky aircraft database kept locally. */
+/**
+ * icao24 → type code and registration, from the OpenSky aircraft database kept locally. The full dump
+ * (108 MB, 32 columns) is read once after each download and kept as a slim copy with the 3 needed columns,
+ * which is what later starts read.
+ */
 public final class AircraftDatabase {
     public static final Path FILE = Config.DIR.resolve("aircraft-database.csv");
+    public static final Path SLIM = Config.DIR.resolve("aircraft-slim.csv");
+    private static final String SLIM_HEADER = "icao24,typecode,registration";
 
     private static final String BUCKET = "https://s3.opensky-network.org/data-samples";
     // Only the monthly "complete" dumps are complete (see the bucket's metadata/README.TXT).
@@ -54,6 +62,72 @@ public final class AircraftDatabase {
         return byIcao24.size();
     }
 
+    /** The local database: the slim copy if it is not older than the full dump, else the dump, slimmed for next time. */
+    public static AircraftDatabase load() throws IOException {
+        return load(FILE, SLIM);
+    }
+
+    static AircraftDatabase load(Path full, Path slim) throws IOException {
+        if (Files.isRegularFile(slim) && (!Files.exists(full)
+                || Files.getLastModifiedTime(slim).compareTo(Files.getLastModifiedTime(full)) >= 0)) {
+            try (BufferedReader in = Files.newBufferedReader(slim, StandardCharsets.UTF_8)) {
+                return readSlim(in);
+            } catch (IOException e) {
+                // damaged copy: rebuild it from the full dump below
+            }
+        }
+        AircraftDatabase db = load(full);
+        db.writeSlim(slim);
+        return db;
+    }
+
+    /** Best effort: without the slim copy the next start just reads the full dump again. */
+    void writeSlim(Path slim) {
+        Path part = slim.resolveSibling(slim.getFileName() + ".part");
+        try {
+            try (Writer out = Files.newBufferedWriter(part, StandardCharsets.UTF_8)) {
+                out.write(SLIM_HEADER + "\n");
+                for (Map.Entry<String, Aircraft> e : byIcao24.entrySet()) {
+                    String reg = e.getValue().registration();
+                    out.write(e.getKey() + ',' + plain(e.getValue().typeCode()) + ',' + (reg == null ? "" : plain(reg)) + '\n');
+                }
+            }
+            // atomic: a half-written copy would lose aircraft on every start
+            Files.move(part, slim, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        } catch (IOException e) {
+            try {
+                Files.deleteIfExists(part);
+            } catch (IOException ignored) {
+                // leftover .part is overwritten next time
+            }
+        }
+    }
+
+    /** The slim file has no quoting: a separator inside a value becomes a space. */
+    private static String plain(String value) {
+        return value.replace(',', ' ').replace('\n', ' ').replace('\r', ' ');
+    }
+
+    static AircraftDatabase readSlim(BufferedReader in) throws IOException {
+        if (!SLIM_HEADER.equals(in.readLine())) {
+            throw new IOException(I18n.t("err.dbFormat"));
+        }
+        Map<String, Aircraft> map = new HashMap<>(1 << 20);
+        Map<String, String> typeCodes = new HashMap<>();
+        String line;
+        while ((line = in.readLine()) != null) {
+            int a = line.indexOf(',');
+            int b = line.indexOf(',', a + 1);
+            if (a <= 0 || b <= a + 1) {
+                continue;
+            }
+            String reg = line.substring(b + 1);
+            map.put(line.substring(0, a), new Aircraft(
+                    typeCodes.computeIfAbsent(line.substring(a + 1, b), k -> k), reg.isEmpty() ? null : reg));
+        }
+        return new AircraftDatabase(map);
+    }
+
     public static AircraftDatabase load(Path file) throws IOException {
         try (Reader in = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
             return parse(in);
@@ -80,13 +154,12 @@ public final class AircraftDatabase {
             if (t.equals("A380")) {
                 t = "A388"; // not an ICAO code; OpenSky has it on one Emirates A380 (A6-EEQ)
             }
-            String r = rec.get(reg).trim();
-            if (t.isEmpty() && r.isEmpty()) {
-                continue;
+            if (t.isEmpty()) {
+                continue; // a flight without a type is never listed, so its aircraft only costs memory
             }
+            String r = rec.get(reg).trim();
             map.put(rec.get(icao).trim().toLowerCase(Locale.ROOT), new Aircraft(
-                    t.isEmpty() ? null : typeCodes.computeIfAbsent(t, k -> k),
-                    r.isEmpty() ? null : r));
+                    typeCodes.computeIfAbsent(t, k -> k), r.isEmpty() ? null : r));
         }
         return new AircraftDatabase(map);
     }

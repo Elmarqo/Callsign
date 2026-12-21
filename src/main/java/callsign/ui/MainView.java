@@ -743,7 +743,7 @@ public final class MainView {
                     AircraftDatabase.download(AircraftDatabase.FILE);
                 }
                 updateMessage(t("db.loading"));
-                return AircraftDatabase.load(AircraftDatabase.FILE);
+                return AircraftDatabase.load();
             }
         };
         dbInfo.textProperty().bind(task.messageProperty());

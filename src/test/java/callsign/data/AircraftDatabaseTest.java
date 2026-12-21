@@ -6,13 +6,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import callsign.data.AircraftDatabase.Aircraft;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class AircraftDatabaseTest {
     static AircraftDatabase sample() throws IOException {
@@ -30,17 +35,57 @@ class AircraftDatabaseTest {
         assertEquals(Optional.of(new Aircraft("A321", "N155ZZ")), db.find("A4B1C2"));
         // quoted field with '' and an embedded newline must not shift the columns
         assertEquals(Optional.of(new Aircraft("RV12", "N331ZZ")), db.find("a00adc"));
-        // registration without a type is kept
-        assertEquals(Optional.of(new Aircraft(null, "N999XX")), db.find("a0f3e1"));
     }
 
     @Test
-    void skipsRowsWithNeitherTypeNorRegistration() throws Exception {
+    void skipsRowsWithoutType() throws Exception {
         AircraftDatabase db = sample();
         assertTrue(db.find("000000").isEmpty());
+        assertTrue(db.find("a0f3e1").isEmpty()); // registration only: its flights are never listed
         assertTrue(db.find("ffffff").isEmpty());
         assertTrue(db.find(null).isEmpty());
-        assertEquals(3, db.size());
+        assertEquals(2, db.size());
+    }
+
+    @Test
+    void slimCopyKeepsTheSameAircraft(@TempDir Path dir) throws Exception {
+        Path full = dir.resolve("full.csv");
+        Path slim = dir.resolve("slim.csv");
+        try (InputStream in = AircraftDatabaseTest.class.getResourceAsStream("/opensky/aircraft-database-sample.csv")) {
+            Files.copy(in, full);
+        }
+        AircraftDatabase first = AircraftDatabase.load(full, slim);
+        assertTrue(Files.exists(slim));
+        Files.writeString(full, "not a csv"); // proves the second load reads only the slim copy
+        Files.setLastModifiedTime(full, Files.getLastModifiedTime(slim));
+        AircraftDatabase second = AircraftDatabase.load(full, slim);
+        assertEquals(first.size(), second.size());
+        assertEquals(Optional.of(new Aircraft("A321", "N155ZZ")), second.find("A4B1C2"));
+        assertEquals(Optional.of(new Aircraft("RV12", "N331ZZ")), second.find("a00adc"));
+    }
+
+    @Test
+    void newerFullDumpReplacesTheSlimCopy(@TempDir Path dir) throws Exception {
+        Path full = dir.resolve("full.csv");
+        Path slim = dir.resolve("slim.csv");
+        Files.writeString(full, "'icao24','registration','typecode'\n'aaaaaa','N1ZZ','B738'\n");
+        AircraftDatabase.load(full, slim);
+        Files.writeString(full, "'icao24','registration','typecode'\n'bbbbbb','N2ZZ','A20N'\n"); // a new download
+        Files.setLastModifiedTime(full, FileTime.from(Files.getLastModifiedTime(slim).toInstant().plusSeconds(60)));
+        AircraftDatabase db = AircraftDatabase.load(full, slim);
+        assertTrue(db.find("aaaaaa").isEmpty());
+        assertEquals(Optional.of(new Aircraft("A20N", "N2ZZ")), db.find("bbbbbb"));
+        assertEquals(Optional.of(new Aircraft("A20N", "N2ZZ")), AircraftDatabase.readSlim(Files.newBufferedReader(slim)).find("bbbbbb"));
+    }
+
+    @Test
+    void slimValuesNeverBreakTheColumns(@TempDir Path dir) throws Exception {
+        Path full = dir.resolve("full.csv");
+        Path slim = dir.resolve("slim.csv");
+        Files.writeString(full, "'icao24','registration','typecode'\n'cccccc','N3,Z\nZ','C172'\n");
+        AircraftDatabase.load(full, slim);
+        assertEquals(Optional.of(new Aircraft("C172", "N3 Z Z")),
+                AircraftDatabase.readSlim(Files.newBufferedReader(slim)).find("cccccc"));
     }
 
     @Test

@@ -37,8 +37,8 @@ class OpenSkySourceTest {
         assertEquals(3, flights.size());
         assertEquals(new FlightRecord("AAL1234", "a4b1c2", "A321", "N155ZZ", "KPHX", "KORD",
                 Instant.ofEpochSecond(1765324800), Instant.ofEpochSecond(1765335600)), flights.get(0));
-        // trimmed callsign, unknown destination, registration known but type not
-        assertEquals(new FlightRecord("SWA77", "a0f3e1", null, "N999XX", "KPHX", null,
+        // trimmed callsign, unknown destination; an aircraft without a type is not kept, so no registration
+        assertEquals(new FlightRecord("SWA77", "a0f3e1", null, null, "KPHX", null,
                 Instant.ofEpochSecond(1765328400), Instant.ofEpochSecond(1765332000)), flights.get(1));
         // aircraft missing from the database: type stays unknown, flight is kept
         assertNull(flights.get(2).callsign());

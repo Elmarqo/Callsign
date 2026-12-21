@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 /**
  * The last non-empty OpenSky answer per airport and direction, one raw JSON file each. Only the date of
@@ -23,6 +24,8 @@ public final class FlightCache {
     /** Setting with the history folder chosen in Settings (per computer); empty = {@link #DEFAULT_DIR}. */
     public static final String KEY = "cache.dir";
     public static final Path DEFAULT_DIR = Config.DIR.resolve("cache");
+    /** Names this class writes: results and leftovers of interrupted writes ({@link #write}). */
+    private static final Pattern OWN_FILES = Pattern.compile("[A-Z0-9]{3,4}-(departure|arrival)\\.json|write\\d+\\.tmp");
 
     private final Path dir;
 
@@ -92,14 +95,18 @@ public final class FlightCache {
         }
     }
 
-    /** Deletes files too old to be used and leftovers of interrupted writes. */
+    /**
+     * Deletes its own files too old to be used and leftovers of interrupted writes. Nothing else: the history
+     * folder may be one the user also keeps other files in (e.g. a OneDrive folder).
+     */
     public void purge(LocalDate today) {
         if (!Files.isDirectory(dir)) {
             return;
         }
         try (DirectoryStream<Path> files = Files.newDirectoryStream(dir)) {
             for (Path f : files) {
-                if (f.toString().endsWith(".tmp") || !fresh(f, today)) {
+                String name = f.getFileName().toString();
+                if (OWN_FILES.matcher(name).matches() && (name.endsWith(".tmp") || !fresh(f, today))) {
                     Files.deleteIfExists(f);
                 }
             }

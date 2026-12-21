@@ -45,6 +45,22 @@ class FlightCacheTest {
     }
 
     @Test
+    void purgeLeavesOtherFilesInTheFolderAlone() throws Exception {
+        FlightCache cache = savedOn20th();
+        FileTime old = Files.getLastModifiedTime(dir.resolve("WSSS-departure.json"));
+        for (String name : new String[] {"notes.txt", "report.tmp", "KPHX-departure.json.bak"}) {
+            Files.setLastModifiedTime(Files.writeString(dir.resolve(name), "x"), old);
+        }
+        Files.writeString(dir.resolve("write123.tmp"), "half");
+        cache.purge(LocalDate.of(2026, 12, 28));
+        assertFalse(Files.exists(dir.resolve("WSSS-departure.json")));
+        assertFalse(Files.exists(dir.resolve("write123.tmp")));
+        assertTrue(Files.exists(dir.resolve("notes.txt")));
+        assertTrue(Files.exists(dir.resolve("report.tmp")));
+        assertTrue(Files.exists(dir.resolve("KPHX-departure.json.bak")));
+    }
+
+    @Test
     void oddCodesAreNotCached() {
         FlightCache cache = new FlightCache(dir);
         cache.write("../X", "departure", "[1]");

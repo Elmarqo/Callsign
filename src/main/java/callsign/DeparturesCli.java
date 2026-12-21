@@ -28,7 +28,7 @@ public final class DeparturesCli {
             System.out.println("Pobrano " + AircraftDatabase.download(AircraftDatabase.FILE));
         }
         long t0 = System.nanoTime();
-        AircraftDatabase aircraft = AircraftDatabase.load(AircraftDatabase.FILE);
+        AircraftDatabase aircraft = AircraftDatabase.load();
         System.out.printf("Baza samolotów: %d wpisów, wczytana w %d ms%n", aircraft.size(), (System.nanoTime() - t0) / 1_000_000);
 
         List<FlightRecord> flights = OpenSkySource.fromConfig(Config.load(), aircraft).departures(airport, from, to);
