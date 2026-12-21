@@ -67,6 +67,7 @@
     -fx-background-color: -c-accent, -c-surface;
     -fx-background-insets: 0, 2;
 }
+.text-field.missing { -fx-background-color: -c-danger, -c-surface; } /* required and empty */
 /* the picker draws the frame so the calendar button sits inside it */
 .date-picker {
     -fx-background-color: -c-border, -c-surface;

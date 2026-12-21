@@ -14,8 +14,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import javafx.application.HostServices;
-import javafx.geometry.Orientation;
+import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
@@ -27,9 +29,13 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputControl;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.Tooltip;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.DirectoryChooser;
@@ -37,14 +43,15 @@ import javafx.stage.Window;
 import javafx.util.StringConverter;
 
 /**
- * Settings: appearance (theme, language), OpenSky API keys stored in ~/.callsign/config.properties (never in
- * the repository), and quick access to the editable aircraft type list.
+ * Settings: OpenSky API keys stored in ~/.callsign/config.properties (never in the repository), the aircraft
+ * type list and the history folder, and the appearance (theme, language). One grid: labels left, fields of one
+ * width, buttons beside them. Everything is saved with Save; Cancel undoes the theme preview.
  */
 final class SettingsDialog {
     private SettingsDialog() {
     }
 
-    /** Returns true when new keys were saved. Theme and language are saved as soon as they are picked. */
+    /** Returns true when the settings were saved. */
     static boolean show(Window owner, HostServices browser) {
         Config config;
         try {
@@ -54,47 +61,16 @@ final class SettingsDialog {
             return false;
         }
         boolean hasSecret = config.get("opensky.clientSecret", "OPENSKY_CLIENT_SECRET").isPresent();
+        boolean wasNight = Theme.isNight(config);
+        Form form = new Form();
 
-        TextField clientId = new TextField(config.get("opensky.clientId", "OPENSKY_CLIENT_ID").orElse(""));
-        clientId.setPrefColumnCount(28);
-        PasswordField secret = new PasswordField();
-        secret.setPromptText(hasSecret ? t("keys.secretSaved") : t("keys.secretPrompt"));
-
-        GridPane grid = new GridPane();
-        grid.setHgap(12);
-        grid.setVgap(10);
-        grid.addRow(0, new Label("Client ID"), clientId);
-        grid.addRow(1, new Label("Client secret"), secret);
-
-        Label info = new Label(t("keys.info", Config.SETTINGS));
-        info.getStyleClass().add("hint");
-        info.setWrapText(true);
-
-        Label typesTitle = new Label(t("types.title"));
-        typesTitle.getStyleClass().add("section-title");
-        TextField typesPath = new TextField(AircraftTypeList.FILE.toString());
-        typesPath.setEditable(false);
-        typesPath.setPrefColumnCount(34);
-        Button editTypes = new Button(t("types.editFile"));
-        editTypes.getStyleClass().add("primary");
-        Button openFolder = new Button(t("types.openFolder"));
-        Label typesInfo = new Label(t("types.info"));
-        typesInfo.getStyleClass().add("hint");
-        typesInfo.setWrapText(true);
-        editTypes.setOnAction(e -> openTypes(browser, AircraftTypeList.FILE.toUri().toString(), typesInfo));
-        openFolder.setOnAction(e -> openTypes(browser, AircraftTypeList.FILE.getParent().toUri().toString(), typesInfo));
-        VBox typesSection = new VBox(10, typesTitle, typesPath, new HBox(10, editTypes, openFolder), typesInfo);
-
-        VBox historySection = historySection(owner);
-
-        Label lookTitle = new Label(t("look.title"));
-        lookTitle.getStyleClass().add("section-title");
+        // Appearance
         ToggleGroup theme = new ToggleGroup();
         RadioButton day = new RadioButton(t("look.day"));
         RadioButton night = new RadioButton(t("look.night"));
         day.setToggleGroup(theme);
         night.setToggleGroup(theme);
-        (Theme.isNight(config) ? night : day).setSelected(true);
+        (wasNight ? night : day).setSelected(true);
         ComboBox<String> language = new ComboBox<>();
         language.getItems().setAll(I18n.LANGUAGES);
         language.setValue(I18n.code());
@@ -109,94 +85,52 @@ final class SettingsDialog {
                 return s;
             }
         });
-        Label languageNote = new Label(t("look.languageNote"));
-        languageNote.getStyleClass().add("hint");
-        languageNote.setVisible(false);
+        Label languageNote = hint(t("look.languageNote"));
+        languageNote.managedProperty().bind(languageNote.visibleProperty());
+        languageNote.visibleProperty().bind(language.valueProperty().isNotEqualTo(I18n.code()));
+        Region gap = new Region();
+        HBox.setHgrow(gap, Priority.ALWAYS);
         HBox languageBox = new HBox(10, new Label(t("look.language")), language);
         languageBox.setAlignment(Pos.CENTER_LEFT);
-        HBox lookRow = new HBox(24, day, night, new Separator(Orientation.VERTICAL), languageBox);
-        lookRow.setAlignment(Pos.CENTER_LEFT);
-        VBox lookSection = new VBox(10, lookTitle, lookRow, languageNote);
+        HBox lookLine = new HBox(24, day, night, gap, languageBox);
+        lookLine.setAlignment(Pos.CENTER_LEFT);
+        form.title(t("look.title"), false);
+        form.wideRow(t("look.theme"), new VBox(4, lookLine, languageNote)); // language at the right edge
 
-        Label keysTitle = new Label(t("keys.title"));
-        keysTitle.getStyleClass().add("section-title");
-        VBox keysSection = new VBox(10, keysTitle, grid, info);
-
-        Dialog<ButtonType> dialog = new Dialog<>();
-        dialog.initOwner(owner);
-        dialog.setTitle(t("settings"));
-        dialog.setHeaderText(null);
-        ButtonType save = new ButtonType(t("save"), ButtonBar.ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(save, new ButtonType(t("cancel"), ButtonBar.ButtonData.CANCEL_CLOSE));
-        dialog.getDialogPane().setContent(
-                new VBox(18, lookSection, new Separator(), keysSection, new Separator(), typesSection,
-                        new Separator(), historySection));
-        // bottom left, level with Save/Cancel; added after the button types, which rebuild the bar
-        Label credit = credit();
-        ButtonBar.setButtonData(credit, ButtonBar.ButtonData.LEFT);
-        ((ButtonBar) dialog.getDialogPane().lookup(".button-bar")).getButtons().add(credit);
-        dialog.getDialogPane().getStylesheets().addAll(owner.getScene().getStylesheets());
-        // applied and saved at once: no need to press Save, which is about the keys
-        theme.selectedToggleProperty().addListener((o, was, now) -> {
-            if (now == null) {
-                was.setSelected(true); // a radio group must keep one choice
-                return;
-            }
-            boolean isNight = now == night;
-            Theme.apply(owner.getScene().getStylesheets(), isNight);
-            Theme.apply(dialog.getDialogPane().getStylesheets(), isNight);
-            saveLook(Theme.KEY, Theme.value(isNight));
-        });
-        language.valueProperty().addListener((o, was, now) -> {
-            I18n.use(now); // the main window is rebuilt in the new language when this dialog closes
-            languageNote.setVisible(true);
-            saveLook(I18n.KEY, now);
-        });
-        dialog.getDialogPane().lookupButton(save).getStyleClass().add("primary");
-        dialog.getDialogPane().lookupButton(save).disableProperty().bind(clientId.textProperty().isEmpty()
-                .or(secret.textProperty().isEmpty().and(javafx.beans.binding.Bindings.createBooleanBinding(() -> !hasSecret))));
-
-        Optional<ButtonType> result = dialog.showAndWait();
-        if (result.isEmpty() || result.get() != save) {
-            return false;
+        // OpenSky
+        TextField clientId = new TextField(config.get("opensky.clientId", "OPENSKY_CLIENT_ID").orElse(""));
+        PasswordField secret = new PasswordField();
+        secret.setPromptText(hasSecret ? t("keys.secretSaved") : t("keys.secretPrompt"));
+        for (TextInputControl key : new TextInputControl[] {clientId, secret}) {
+            key.setTooltip(new Tooltip(t("keys.tooltip", Config.SETTINGS)));
         }
-        Map<String, String> values = new HashMap<>();
-        values.put("opensky.clientId", clientId.getText().trim());
-        if (!secret.getText().isBlank()) {
-            values.put("opensky.clientSecret", secret.getText().trim());
-        }
-        try {
-            Config.save(values);
-            return true;
-        } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, t("settings.saveFailed", e.getMessage())).showAndWait();
-            return false;
-        }
-    }
+        markMissing(clientId, false);
+        markMissing(secret, hasSecret);
+        form.title(t("keys.title"), true);
+        form.row("Client ID", clientId);
+        form.row("Client secret", secret);
+        form.hint(hint(t("keys.info")));
 
-    /**
-     * Folder for the saved search results, e.g. in OneDrive/Dropbox so that several computers share them.
-     * Saved as soon as it is picked (like the appearance); the main window uses it when this dialog closes.
-     */
-    private static VBox historySection(Window owner) {
-        Label title = new Label(t("history.title"));
-        title.getStyleClass().add("section-title");
-        TextField path = new TextField(FlightCache.chosen().orElse(""));
-        path.setEditable(false);
-        path.setPrefColumnCount(34);
-        path.setPromptText(t("history.prompt", FlightCache.DEFAULT_DIR));
+        // Files
+        TextField typesPath = pathField(AircraftTypeList.FILE.toString());
+        Button editTypes = new Button(t("types.editFile"));
+        Button openFolder = new Button(t("types.openFolder"));
+        Label typesInfo = hint(""); // only shows an error if the file cannot be opened
+        typesInfo.getStyleClass().add("error");
+        typesInfo.managedProperty().bind(typesInfo.textProperty().isNotEmpty());
+        typesInfo.visibleProperty().bind(typesInfo.managedProperty());
+        editTypes.setOnAction(e -> openTypes(browser, AircraftTypeList.FILE.toUri().toString(), typesInfo));
+        openFolder.setOnAction(e -> openTypes(browser, AircraftTypeList.FILE.getParent().toUri().toString(), typesInfo));
+
+        TextField historyPath = pathField(FlightCache.chosen().orElse(""));
+        historyPath.setPromptText(t("history.prompt", FlightCache.DEFAULT_DIR));
         Button choose = new Button(t("history.choose"));
-        choose.getStyleClass().add("primary");
         Button reset = new Button(t("history.default"));
-        reset.disableProperty().bind(path.textProperty().isEmpty());
-        Label missing = new Label();
-        missing.getStyleClass().addAll("hint", "error");
-        missing.setWrapText(true);
-        Label info = new Label(t("history.info"));
-        info.getStyleClass().add("hint");
-        info.setWrapText(true);
+        reset.disableProperty().bind(historyPath.textProperty().isEmpty());
+        Label missing = hint("");
+        missing.getStyleClass().add("error");
         Runnable showMissing = () -> {
-            boolean gone = FlightCache.chosenMissing(Optional.of(path.getText()).filter(p -> !p.isBlank()));
+            boolean gone = FlightCache.chosenMissing(chosen(historyPath));
             missing.setText(gone ? t("history.missing", FlightCache.DEFAULT_DIR) : "");
             missing.setVisible(gone);
             missing.setManaged(gone);
@@ -205,33 +139,159 @@ final class SettingsDialog {
         choose.setOnAction(e -> {
             DirectoryChooser chooser = new DirectoryChooser();
             chooser.setTitle(t("history.title"));
-            Path current = FlightCache.dirFor(Optional.of(path.getText()).filter(p -> !p.isBlank()));
+            Path current = FlightCache.dirFor(chosen(historyPath));
             if (Files.isDirectory(current)) {
                 chooser.setInitialDirectory(current.toFile());
             }
             File picked = chooser.showDialog(owner);
-            if (picked != null && saveHistory(picked.getAbsolutePath())) {
-                path.setText(picked.getAbsolutePath());
+            if (picked != null) {
+                setPath(historyPath, picked.getAbsolutePath());
                 showMissing.run();
             }
         });
         reset.setOnAction(e -> {
-            if (saveHistory("")) {
-                path.setText("");
-                showMissing.run();
-            }
+            setPath(historyPath, "");
+            showMissing.run();
         });
-        return new VBox(10, title, path, new HBox(10, choose, reset), missing, info);
+
+        form.title(t("files.title"), true);
+        form.row(t("types.title"), typesPath, editTypes, openFolder);
+        form.row(t("history.title"), historyPath, choose, reset);
+        form.hint(new VBox(4, typesInfo, missing)); // one cell: a hidden row would still leave a gap
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.initOwner(owner);
+        dialog.setTitle(t("settings"));
+        dialog.setHeaderText(null);
+        ButtonType save = new ButtonType(t("save"), ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(save, new ButtonType(t("cancel"), ButtonBar.ButtonData.CANCEL_CLOSE));
+        dialog.getDialogPane().setContent(form.grid);
+        // bottom left, level with Save/Cancel; added after the button types, which rebuild the bar
+        Label credit = credit();
+        ButtonBar.setButtonData(credit, ButtonBar.ButtonData.LEFT);
+        ((ButtonBar) dialog.getDialogPane().lookup(".button-bar")).getButtons().add(credit);
+        dialog.getDialogPane().getStylesheets().addAll(owner.getScene().getStylesheets());
+        dialog.getDialogPane().lookupButton(save).getStyleClass().add("primary");
+        // the theme is previewed at once; Cancel puts the old one back
+        theme.selectedToggleProperty().addListener((o, was, now) -> {
+            if (now == null) {
+                was.setSelected(true); // a radio group must keep one choice
+                return;
+            }
+            Theme.apply(owner.getScene().getStylesheets(), now == night);
+            Theme.apply(dialog.getDialogPane().getStylesheets(), now == night);
+            Platform.runLater(historyPath::end); // restyling scrolls the path back to its start
+        });
+
+        Optional<ButtonType> result = dialog.showAndWait();
+        if (result.isPresent() && result.get() == save) {
+            Map<String, String> values = new HashMap<>();
+            values.put(Theme.KEY, Theme.value(night.isSelected()));
+            values.put(I18n.KEY, language.getValue());
+            values.put(FlightCache.KEY, historyPath.getText());
+            if (!clientId.getText().isBlank()) {
+                values.put("opensky.clientId", clientId.getText().trim());
+            }
+            if (!secret.getText().isBlank()) {
+                values.put("opensky.clientSecret", secret.getText().trim());
+            }
+            try {
+                Config.save(values);
+                I18n.use(language.getValue()); // the main window is rebuilt in the new language
+                return true;
+            } catch (Exception e) {
+                new Alert(Alert.AlertType.ERROR, t("settings.saveFailed", e.getMessage())).showAndWait();
+            }
+        }
+        Theme.apply(owner.getScene().getStylesheets(), wasNight);
+        return false;
     }
 
-    private static boolean saveHistory(String folder) {
-        try {
-            Config.save(Map.of(FlightCache.KEY, folder));
-            return true;
-        } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, t("history.saveFailed", e.getMessage())).showAndWait();
-            return false;
+    /** Grid rows: section titles across, "label | field | buttons", hints under the field. */
+    private static final class Form {
+        final GridPane grid = new GridPane();
+        private int row;
+
+        Form() {
+            grid.setHgap(12);
+            grid.setVgap(10);
+            ColumnConstraints fields = new ColumnConstraints();
+            fields.setHgrow(Priority.ALWAYS);
+            grid.getColumnConstraints().addAll(new ColumnConstraints(), fields, new ColumnConstraints());
         }
+
+        void title(String text, boolean separated) {
+            if (separated) {
+                Separator line = new Separator();
+                GridPane.setMargin(line, new Insets(8, 0, 0, 0));
+                grid.add(line, 0, row++, 3, 1);
+            }
+            Label title = new Label(text);
+            title.getStyleClass().add("section-title");
+            grid.add(title, 0, row++, 3, 1);
+        }
+
+        void row(String label, Node field, Node... buttons) {
+            grid.add(new Label(label), 0, row);
+            grid.add(field, 1, row);
+            if (buttons.length > 0) {
+                grid.add(new HBox(10, buttons), 2, row);
+            }
+            row++;
+        }
+
+        /** A field across the field and button columns. */
+        void wideRow(String label, Node field) {
+            grid.add(new Label(label), 0, row);
+            grid.add(field, 1, row++, 2, 1);
+        }
+
+        void hint(Region hint) {
+            grid.add(hint, 1, row++, 2, 1);
+        }
+    }
+
+    /** A wrapping hint that never makes the dialog wider: it takes the width the fields and buttons give. */
+    private static Label hint(String text) {
+        Label hint = new Label(text);
+        hint.getStyleClass().add("hint");
+        hint.setWrapText(true);
+        hint.setMinWidth(0);
+        hint.setPrefWidth(0);
+        hint.setMaxWidth(Double.MAX_VALUE);
+        hint.setMinHeight(Region.USE_PREF_SIZE);
+        return hint;
+    }
+
+    private static TextField pathField(String path) {
+        TextField field = new TextField();
+        field.setEditable(false);
+        field.setPrefColumnCount(28);
+        setPath(field, path);
+        return field;
+    }
+
+    /** Long paths show their end (the folder's own name); the whole path is in the tooltip. */
+    private static void setPath(TextField field, String path) {
+        field.setText(path);
+        field.setTooltip(path.isEmpty() ? null : new Tooltip(path));
+        Platform.runLater(field::end);
+    }
+
+    private static Optional<String> chosen(TextField historyPath) {
+        return Optional.of(historyPath.getText()).filter(p -> !p.isBlank());
+    }
+
+    /** Red frame while a required key is empty. */
+    private static void markMissing(TextInputControl key, boolean saved) {
+        Runnable mark = () -> {
+            key.getStyleClass().remove("missing");
+            if (!saved && key.getText().isBlank()) {
+                key.getStyleClass().add("missing");
+            }
+        };
+        mark.run();
+        key.textProperty().addListener((o, was, now) -> mark.run());
     }
 
     private static Label credit() {
@@ -239,14 +299,6 @@ final class SettingsDialog {
         credit.getStyleClass().add("hint");
         credit.setMinWidth(Region.USE_PREF_SIZE); // the button bar would otherwise shrink it to "…"
         return credit;
-    }
-
-    private static void saveLook(String key, String value) {
-        try {
-            Config.save(Map.of(key, value));
-        } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, t("look.saveFailed", e.getMessage())).showAndWait();
-        }
     }
 
     private static void openTypes(HostServices browser, String uri, Label feedback) {
