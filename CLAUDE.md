@@ -187,7 +187,7 @@ Pierwotny plan:
 - Nie zgadywać szczegółów API — przy wątpliwości sprawdzić dokumentację i zapisać ustalenie w tym pliku (sekcja „Ustalenia”).
 - Zmiany małymi commitami; projekt edytowany na dwóch komputerach, więc żadnych ścieżek absolutnych ani ustawień zależnych od systemu w repo.
 - **Gałąź (decyzja użytkownika, zapisana 2026-12-21):** wszystkie zmiany na gałęzi `autoupdate`, nigdy wprost na `main`; łączenie z `main` tylko na polecenie użytkownika. Na początku sesji sprawdzić `git branch --show-current` i w razie potrzeby przełączyć się na `autoupdate`.
-- **Wersja:** przy podnoszeniu liczyć od najwyższej wersji zainstalowanej lub testowej u użytkownika (sekcja „Stan na koniec sesji”), nie od `pom.xml` — testowe instalatory (`-Version`) nie zmieniają `pom.xml`.
+- **Wersja:** od 2026-12-21 liczy się od `pom.xml` (zob. „Wersje i instalator” → numeracja 0.9.x).
 - Każde ustalenie z użytkownikiem od razu zapisywać w tym pliku (i w pamięci), nie czekać do końca sesji.
 
 ## Kolejność prac
@@ -219,7 +219,7 @@ Pierwotny plan:
 ## Stan na koniec sesji 2026-12-21
 
 - **Gałąź `autoupdate`** (decyzja użytkownika: cała praca tutaj, `main` tylko na polecenie). `main` bez zmian (`e16929b`). Wypchnięte commity: `b658cb9` zapis wyników na dysku + „Wymuś nowe zapytanie” + kalendarz do 14 dni + wersja 1.0.5, `e0070e1` i `edd9563` wygląd pola i domyślne 3 dni, `8764539` przyloty od wczoraj, ostatni commit z tymi notatkami.
-- **Wersja w `pom.xml`: 1.0.5** (podniesiona na polecenie użytkownika, powyżej zainstalowanej testowej 1.0.4). Tagu brak, wersjonowanie przy „commit i push” nadal wstrzymane.
+- **Wersja w `pom.xml`: 1.0.5** (podniesiona na polecenie użytkownika, powyżej zainstalowanej testowej 1.0.4). Tagu brak, wersjonowanie przy „commit i push” nadal wstrzymane. _(Nieaktualne: od 2026-12-21 numeracja 0.9.x, zob. „Wersje i instalator”.)_
 - **Zrobione dziś:** zapis wyników OpenSky na dysku na 7 dni (sekcja „Cache”, pliki w `~/.callsign/cache/`), pole „Wymuś nowe zapytanie” na pasku statusu (kolor akcentu jak „Odśwież”), kalendarz max 14 dni, domyślny okres 3 dni, w trybie przylotów przyciski 1/3/7 od wczoraj i usunięte komunikaty o przylotach (urywały się).
 - **Zmierzone:** 7 dni odlotów = 120 kredytów (bez zmian względem poprzednich wersji).
 - **Buildy u użytkownika:** portable 1.0.5 z wszystkimi zmianami (`target\dist\Callsign\Callsign.exe`). `dev-updates/` = instalator 1.0.5 **z wcześniejszego etapu** (bez koloru akcentu pola, z domyślnymi 7 dniami, z komunikatami o przylotach) — przed testem aktualizacji 1.0.4 → 1.0.5 przebudować: `pwsh -File build-installer.ps1 -Version 1.0.5`. Zainstalowana nadal 1.0.4; `update.source` w `config.properties` bez zmian.
@@ -341,9 +341,10 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 
 ### Wersje i instalator (od 2026-12-12, decyzja użytkownika: jak w Libra)
 
-- Numer wersji tylko w `<version>` w `pom.xml`; okno czyta go z `src/main/resources/callsign/version.properties` (filtrowany przez Mavena). Start: **1.0.0** (tag `v1.0.0`).
-- **WSTRZYMANE (decyzja użytkownika 2026-12-13, do odwołania):** przy „commit i push” nie podnosić wersji, nie budować instalatora, nie tworzyć tagów — tylko commit i push. Wersja zostaje 1.0.1.
-- Przy każdym „commit i push” ze zmianą kodu Claude sam podnosi trzecią cyfrę o 1 (1.0.0 → 1.0.1; po 9 następna druga cyfra i trzecia 0: 1.0.9 → 1.1.0), buduje instalator, robi commit, tag `vX.Y.Z` z opisem i wypycha gałąź oraz tag. Zmiany samej notatki lub ustawień bez zmiany działania: bez nowej wersji. Wypchniętych tagów nie przesuwać.
+- Numer wersji tylko w `<version>` w `pom.xml`; okno czyta go z `src/main/resources/callsign/version.properties` (filtrowany przez Mavena). Wydanie publiczne będzie **1.0.0** (tag `v1.0.0`).
+- **Numeracja do wydania (decyzja użytkownika 2026-12-21, zastępuje wstrzymanie z 2026-12-13 i dawną regułę 1.0.x):** start **0.9.0**. Przy każdym „commit i push” ze zmianą kodu Claude sam podnosi trzecią liczbę o 1 **bez ograniczenia** (0.9.9 → 0.9.10 → 0.9.11 …), buduje instalator do `dev-updates/` (`pwsh -File build-installer.ps1 -Version <nowa wersja>`, ta sama co w `pom.xml`), żeby zainstalowana kopia u użytkownika zaktualizowała się sama, robi commit, tag `v0.9.x` z opisem i wypycha gałąź oraz tag. Zmiany samej notatki bez zmiany działania: bez nowej wersji. Wypchniętych tagów nie przesuwać. Wydanie publiczne = **1.0.0**.
+- Stare tagi `v1.0.0` i `v1.0.1` (bez wydań) usunięte 2026-12-21 lokalnie i na GitHubie, żeby wydanie 1.0.0 dostało świeży tag. **Na Macu przy pierwszej sesji:** `git fetch --prune --prune-tags` (inaczej `git push --tags` stamtąd wypchnie je z powrotem).
+- Zainstalowana testowa 1.0.4 odinstalowana przez użytkownika 2026-12-21 (Windows nie instaluje niższej wersji na wyższą); od teraz instalacja 0.9.x z `dev-updates/`.
 - Wersja testowa bez instalacji (decyzja użytkownika 2026-12-13: na czas testów przy „zbuduj” tylko ona, instalator i zip na wyraźne polecenie): `pwsh -File build-installer.ps1 -Portable` → `target\dist\Callsign\Callsign.exe` (folder z `app` i `runtime`, uruchamiany wprost; dane wspólne z instalacją w `~/.callsign`).
 - Instalator: `pwsh -File build-installer.ps1` → `target\dist\Callsign-Setup-<wersja>.exe` (jpackage, instalacja tylko dla użytkownika bez uprawnień administratora, skróty w menu Start i na pulpicie, wbudowana Java, stały `--win-upgrade-uuid`, więc nowa wersja zastępuje starą). Skrypt przerywa, gdy działa `Callsign.exe`.
 - **Do zrobienia przy następnej budowie instalatora (decyzja użytkownika 2026-12-15):** wybór ścieżki instalacji w instalatorze (`--win-dir-chooser`), domyślnie `%LOCALAPPDATA%\Programs\Callsign`. Instalacja zostaje per-user (`--win-per-user-install`): bez UAC, aktualizacje bez zmian; użytkownik może wybrać dowolny folder z prawem zapisu (nie `Program Files`). `Program Files` odrzucone, bo wymaga administratora. Do sprawdzenia: czy jpackage pozwala ustawić domyślnie `Programs\Callsign` (dziś per-user instaluje do `%LOCALAPPDATA%\Callsign`); jeśli wymaga to własnego szablonu WiX — zostać przy `%LOCALAPPDATA%\Callsign`. Dane użytkownika zostają w `~/.callsign`.
