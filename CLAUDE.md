@@ -362,6 +362,7 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Automatyczna instalacja tylko w wersji zainstalowanej na Windows (`jpackage.app-path` ustawiony i brak pliku `app\portable`, który `build-installer.ps1 -Portable` tworzy). Portable, Mac, jar → kafelek otwiera `html_url` wydania.
 - **Sprawdzone 2026-12-19** (aktualizacja 1.0.1 → 1.0.2 z `dev-updates`): instalator jpackage przekazuje `/passive` do msiexec — sam pasek postępu, bez kreatora i licencji; Callsign uruchamia się sam po instalacji.
 - Dummy do testów: `pwsh -File build-installer.ps1 -Version 1.0.2` buduje instalator z podaną wersją (`-Dapp.version`, `pom.xml` bez zmian) i kopiuje go z `latest.json` (format GitHuba, link `file:///`) do `dev-updates/` (w `.gitignore`). W `~/.callsign/config.properties`: `update.source=C:/Projekty/Callsign/dev-updates` (ukośniki `/`) → aplikacja czyta stamtąd zamiast z GitHuba; lokalne pliki instalatora akceptowane tylko z tego źródła.
+- **Sprawdzone 2026-12-21 na nowej numeracji:** zainstalowana 0.9.0 zaktualizowała się przez kafelek do 0.9.1 (`dev-updates/`).
 - Wydania wymagają rosnących wersji (wariant B: na „wydaj”); publiczne wydanie nadal czeka na zgodę OpenSky. Konto GitHub z passkey.
 
 ### Uruchamianie
