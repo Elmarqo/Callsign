@@ -5,9 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import callsign.data.AircraftDatabase.Aircraft;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.InterruptedIOException;
 import java.io.Reader;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
@@ -100,6 +102,18 @@ class AircraftDatabaseTest {
     void fixesA380TypeCode() throws Exception {
         AircraftDatabase db = AircraftDatabase.parse(new StringReader("'icao24','registration','typecode'\n'89abcd','A6-ZZZ','A380'\n"));
         assertEquals(Optional.of(new Aircraft("A388", "A6-ZZZ")), db.find("89abcd"));
+    }
+
+    @Test
+    void stopsWhenTheThreadIsInterrupted() {
+        Thread.currentThread().interrupt(); // what cancelling the loading task does
+        try {
+            assertThrows(InterruptedIOException.class, AircraftDatabaseTest::sample);
+            assertThrows(InterruptedIOException.class, () -> AircraftDatabase.readSlim(
+                    new BufferedReader(new StringReader("icao24,typecode,registration\naaaaaa,B738,N1ZZ\n"))));
+        } finally {
+            Thread.interrupted(); // clear the flag for the other tests
+        }
     }
 
     @Test

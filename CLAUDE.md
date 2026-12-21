@@ -314,6 +314,7 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Pokrycie: KPHX 2026-12-11 — **550 z 622 lotów (88%) ma typ**; 72 bez typu (brak w bazie lub pusty `typecode`).
 - Lokalna kopia: `~/.callsign/aircraft-database.csv`; wczytanie ~1,6 s (587 tys. wpisów z typem lub rejestracją).
 - **Okrojona baza (decyzja użytkownika 2026-12-21, po analizie agenta `analityk`):** po każdym pobraniu pełny plik jest czytany raz, a wynik zapisany atomowo do `~/.callsign/aircraft-slim.csv` (`icao24,typecode,registration`, bez cudzysłowów — przecinek/nowa linia w wartości → spacja; ~9,7 MB). Start czyta okrojony plik, jeśli nie jest starszy od pełnego (`AircraftDatabase.load()`); uszkodzony albo starszy → odtwarzany z pełnego. Pełny plik zostaje na dysku (z niego odtwarzana jest kopia). Pomijane są samoloty bez typu (ich loty i tak nie są pokazywane): 515 399 wpisów zamiast 587 322; `DeparturesCli` nie pokazuje już rejestracji lotów bez typu. **Zmierzone:** wczytanie przy starcie (zimna JVM) ~1,8 s → ~0,1 s; pamięć bazy ~98 MB → ~88 MB (dalsza oszczędność wymagałaby kluczy `int` zamiast `String`, niezrobione).
+- **Przerywanie wczytywania (decyzja użytkownika 2026-12-21, punkt 3 analityka):** `Task.cancel()` przerywa wątek, a pętle czytania bazy (pełnej i okrojonej) co 10 000 wierszy sprawdzają przerwanie (`AircraftDatabase.stopIfCancelled`, `InterruptedIOException`). Dzięki temu np. zmiana języka w trakcie wczytywania nie zostawia starego wczytywania pracującego obok nowego.
 
 ### Dzielenie okna na kawałki (zmierzone 2026-12-12)
 

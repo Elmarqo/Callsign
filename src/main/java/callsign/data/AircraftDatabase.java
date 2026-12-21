@@ -4,6 +4,7 @@ import callsign.config.Config;
 import callsign.config.I18n;
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.io.Writer;
 import java.io.Reader;
 import java.net.URI;
@@ -72,6 +73,8 @@ public final class AircraftDatabase {
                 || Files.getLastModifiedTime(slim).compareTo(Files.getLastModifiedTime(full)) >= 0)) {
             try (BufferedReader in = Files.newBufferedReader(slim, StandardCharsets.UTF_8)) {
                 return readSlim(in);
+            } catch (InterruptedIOException e) {
+                throw e; // cancelled, not damaged
             } catch (IOException e) {
                 // damaged copy: rebuild it from the full dump below
             }
@@ -115,7 +118,8 @@ public final class AircraftDatabase {
         Map<String, Aircraft> map = new HashMap<>(1 << 20);
         Map<String, String> typeCodes = new HashMap<>();
         String line;
-        while ((line = in.readLine()) != null) {
+        for (int row = 0; (line = in.readLine()) != null; row++) {
+            stopIfCancelled(row);
             int a = line.indexOf(',');
             int b = line.indexOf(',', a + 1);
             if (a <= 0 || b <= a + 1) {
@@ -146,7 +150,8 @@ public final class AircraftDatabase {
         Map<String, Aircraft> map = new HashMap<>(1 << 20);
         Map<String, String> typeCodes = new HashMap<>(); // few thousand distinct codes: share the strings
         List<String> rec;
-        while ((rec = readRecord(in)) != null) {
+        for (int row = 0; (rec = readRecord(in)) != null; row++) {
+            stopIfCancelled(row);
             if (rec.size() < needed) {
                 continue;
             }
@@ -162,6 +167,16 @@ public final class AircraftDatabase {
                     typeCodes.computeIfAbsent(t, k -> k), r.isEmpty() ? null : r));
         }
         return new AircraftDatabase(map);
+    }
+
+    /**
+     * Cancelling the loading task interrupts its thread, but reading a file does not notice that: without this
+     * check a cancelled load (e.g. on a language change) would run to the end next to the new one.
+     */
+    private static void stopIfCancelled(int row) throws InterruptedIOException {
+        if (row % 10_000 == 0 && Thread.currentThread().isInterrupted()) {
+            throw new InterruptedIOException("aircraft database loading cancelled");
+        }
     }
 
     /**
