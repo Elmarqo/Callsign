@@ -16,11 +16,22 @@ Czego szukać:
   listenery i bindingi JavaFX;
 - powtarzanego czytania tych samych plików z dysku.
 
-Znane miejsca, od których warto zacząć:
-- AircraftDatabase: baza samolotów, CSV ok. 108 MB, ok. 587 tys. wpisów,
-  wczytanie ok. 1,6 s. Czeka pomysł bazy okrojonej do 3 kolumn;
-- FlightGrouper i filtr tekstowy w MainView przy kilku tysiącach lotów;
-- FlightCache: odczyt i zapis plików JSON z wynikami.
+Co już zrobiono (CLAUDE.md, sekcje „Baza samolotów OpenSky” i „Cache”, jest
+aktualniejszy od tej listy; nie zgłaszaj tego ponownie, chyba że kod się
+od tego czasu zmienił):
+- AircraftDatabase: okrojona kopia aircraft-slim.csv (3 kolumny, bez
+  samolotów bez typu), start ok. 0,1 s zamiast ok. 1,8 s, pamięć ok. 88 MB
+  (klucze String w HashMap); wczytywanie przerywa się po anulowaniu;
+- FlightCache.purge usuwa tylko własne pliki;
+- ocenione jako niewarte zmian: filtr tekstowy i grupowanie (FlightGrouper,
+  MainView; pojedyncze ms przy kilku tysiącach lotów), odczyt i zapis
+  plików FlightCache.
+
+Gdzie jeszcze szukać:
+- start aplikacji poza bazą: słowniki (airlines.csv, airports.csv,
+  airport-aliases.csv), lista typów, style;
+- OpenSkySource (parsowanie odpowiedzi, token), Updater, SettingsDialog;
+- pamięć bazy samolotów, jeśli dalsza oszczędność jest warta zmiany.
 
 Poza zakresem (nie proponuj zmian):
 - zużycie kredytów OpenSky: są już oszczędzane (cache na 7 dni,
