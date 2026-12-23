@@ -380,6 +380,22 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - **Sprawdzone 2026-12-21 na nowej numeracji:** zainstalowana 0.9.0 zaktualizowała się przez kafelek do 0.9.1 (`dev-updates/`).
 - Wydania wymagają rosnących wersji (wariant B: na „wydaj”); publiczne wydanie nadal czeka na zgodę OpenSky. Konto GitHub z passkey.
 
+### Aktualizacje przez OneDrive — założenia (2026-12-23, NIEZAKODOWANE, czeka na „koduj”)
+
+Cel: do czasu zgody OpenSky aktualizacje tylko dla użytkownika, na PC i Macu, bez publicznych wydań. Repozytorium zostaje publiczne (sam kod, bez instalek). Po zgodzie: usunąć `update.source`, aplikacja wraca do wydań na GitHubie.
+
+- **Źródło:** folder w OneDrive (propozycja `Callsign/updates`), wskazany przez istniejące `update.source` w `~/.callsign/config.properties` osobno na każdym komputerze; folder „Zawsze zachowuj na tym urządzeniu”. Na Macu są dwa foldery OneDrive (`OneDrive-Osobisty` i `OneDrive-Osobisty (6.11.2025 10:33)`) — ustalić, który jest aktywny.
+- **Budowanie na PC dla obu systemów:** jedno polecenie buduje instalator Windows i `callsign.jar` dla Maca (JavaFX `mac-aarch64`) z tym samym numerem wersji; oba pliki i `latest.json` trafiają do folderu OneDrive. Całej `.app` ani `.dmg` na PC zbudować się nie da (`jpackage` tylko dla bieżącego systemu).
+- **`latest.json`:** dziś zawiera bezwzględny link `file:///` z PC; na Macu nie zadziała → sama nazwa pliku względem folderu.
+- **Windows:** aktualizacja bez zmian (kafelek → instalator).
+- **Mac (do dorobienia):** kafelek → „Tak” → po wyjściu z aplikacji podmiana jara w `Callsign.app/Contents/app/`, numer wersji w `Info.plist`, odświeżenie lokalnego podpisu (`codesign --force --deep --sign -`), ponowne uruchomienie.
+- **Mac nadal potrzebny:** pierwsza instalacja wersji z tą funkcją (ręcznie), zmiana wbudowanej Javy, ikony lub sposobu pakowania, pełny `.dmg` do publicznego wydania.
+- **`build-mac.sh` nie działa dla wersji 0.x** (sprawdzone 2026-12-23: `jpackage` na macOS odrzuca numer zaczynający się od 0). Poprawka: pakować z `--app-version 1.0.0`, potem wpisać właściwy numer w `Info.plist` i podpisać ponownie; ręcznie wykonane dla 0.9.4 (`.app` i `.dmg`), działa.
+- **Niesprawdzone:** budowa jara dla Maca na PC, podmiana jara i podpis na Macu, synchronizacja OneDrive na czas.
+- **Odrzucone / odłożone:** prywatne repozytorium z kluczem GitHub (klucz z datą ważności, więcej zmian), GitHub Actions (przy publicznym repozytorium wyniki mogą pobrać inni).
+- **Do decyzji:** nazwa folderu; czy razem z tym wprowadzić zmiany odłożone na Macu w `git stash` (zmniejszanie głównego okna — `CallsignApp.fitMinSize`; zawijanie podpowiedzi w Ustawieniach — `SettingsDialog.wrapOnly`, sprawdzić, czy po przebudowie Ustawień jeszcze potrzebne).
+- Wersja: 0.9.4 bez zmian do „koduj” i „commit i push”; wtedy 0.9.5.
+
 ### Uruchamianie
 
 - GUI: `mvn javafx:run`
