@@ -298,6 +298,8 @@ _(dopisywać tu zweryfikowane fakty o API, decyzje i znane problemy)_
 - Liczby w UI zawsze z twardą spacją jako separatorem tysięcy (`I18n.number`), niezależnie od języka (decyzja 2026-12-13). `X-Rate-Limit-Remaining` przychodzi przy 200.
 - Kolejność rekordów w odpowiedzi nie jest posortowana po `firstSeen` — sortować samemu.
 - Token: odpowiedź ma `expires_in=1800`, `token_type="Bearer"`.
+- **Token i połączenia wspólne dla wyszukiwań (decyzja użytkownika 2026-12-24, wersja 0.9.5):** `source/OpenSkySession` — jeden `HttpClient` na proces i token jednej pary kluczy, tylko w pamięci; inne klucze = nowa sesja. `OpenSkySource.fromConfig` nadal tworzy nowy obiekt na każde szukanie. Po błędzie sieci lub anulowaniu następne zapytanie dostaje nowy `HttpClient` (stare połączenia mogą być martwe), token zostaje.
+- Sprawdzone 2026-12-24 na prawdziwym koncie: OpenSky odpowiada po HTTP/1.1, drugie szukanie bez logowania i tym samym połączeniem; zapytanie z nieważnym tokenem = 401 i 0 kredytów.
 - **Pola odpowiedzi potwierdzone** na prawdziwym zapytaniu, identyczne jak w `src/test/resources/opensky/departures-KPHX.json`: `icao24`, `firstSeen`, `estDepartureAirport`, `lastSeen`, `estArrivalAirport` (bywa `null`), `callsign` (ze spacjami na końcu), `estDepartureAirportHorizDistance`, `estDepartureAirportVertDistance`, `estArrivalAirportHorizDistance`, `estArrivalAirportVertDistance`, `departureAirportCandidatesCount`, `arrivalAirportCandidatesCount`.
 - Skala: KPHX, 1 dzień = 622 odloty (wszystkie typy, w tym GA i biznesowe).
 
@@ -394,7 +396,7 @@ Cel: do czasu zgody OpenSky aktualizacje tylko dla użytkownika, na PC i Macu, b
 - **Niesprawdzone:** budowa jara dla Maca na PC, podmiana jara i podpis na Macu, synchronizacja OneDrive na czas.
 - **Odrzucone / odłożone:** prywatne repozytorium z kluczem GitHub (klucz z datą ważności, więcej zmian), GitHub Actions (przy publicznym repozytorium wyniki mogą pobrać inni).
 - **Do decyzji:** nazwa folderu; czy razem z tym wprowadzić zmiany odłożone na Macu w `git stash` (zmniejszanie głównego okna — `CallsignApp.fitMinSize`; zawijanie podpowiedzi w Ustawieniach — `SettingsDialog.wrapOnly`, sprawdzić, czy po przebudowie Ustawień jeszcze potrzebne).
-- Wersja: 0.9.4 bez zmian do „koduj” i „commit i push”; wtedy 0.9.5.
+- Wersja: po „koduj” i „commit i push” kolejny wolny numer (0.9.5 zajęte 2026-12-24 przez wspólny token OpenSky).
 
 ### Uruchamianie
 

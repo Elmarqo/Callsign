@@ -11,11 +11,8 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -26,33 +23,28 @@ import java.util.OptionalLong;
 
 /** OpenSky Network REST API with OAuth2 client credentials. */
 public final class OpenSkySource implements FlightDataSource {
-    private static final URI TOKEN_URI = URI.create(
-            "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token");
     private static final String API = "https://opensky-network.org/api";
-    private static final Duration TOKEN_MARGIN = Duration.ofSeconds(30);
     private static final ObjectMapper JSON = new ObjectMapper();
 
-    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build();
-    private final String clientId;
-    private final String clientSecret;
+    private final String api;
+    private final OpenSkySession session;
     private final AircraftDatabase aircraft;
-    private String token;
-    private Instant tokenExpiry = Instant.EPOCH;
     private volatile Long remainingCredits;
 
-    public OpenSkySource(String clientId, String clientSecret, AircraftDatabase aircraft) {
-        this.clientId = clientId;
-        this.clientSecret = clientSecret;
+    OpenSkySource(String api, OpenSkySession session, AircraftDatabase aircraft) {
+        this.api = api;
+        this.session = session;
         this.aircraft = aircraft;
     }
 
+    /** New for each search (current keys and aircraft database); the token and connections are shared. */
     public static OpenSkySource fromConfig(Config config, AircraftDatabase aircraft) throws FlightDataException {
         String id = config.get("opensky.clientId", "OPENSKY_CLIENT_ID").orElse(null);
         String secret = config.get("opensky.clientSecret", "OPENSKY_CLIENT_SECRET").orElse(null);
         if (id == null || secret == null) {
             throw new FlightDataException(I18n.t("err.noKeys"));
         }
-        return new OpenSkySource(id, secret, aircraft);
+        return new OpenSkySource(API, OpenSkySession.shared(id, secret), aircraft);
     }
 
     @Override
@@ -127,15 +119,9 @@ public final class OpenSkySource implements FlightDataSource {
     /** {@code kind}: "departure" or "arrival" (same response format). */
     private JsonNode fetch(String kind, String airportIcao, Instant from, Instant to)
             throws IOException, InterruptedException {
-        URI uri = URI.create(API + "/flights/" + kind + "?airport=" + enc(airportIcao)
+        URI uri = URI.create(api + "/flights/" + kind + "?airport=" + enc(airportIcao)
                 + "&begin=" + from.getEpochSecond() + "&end=" + to.getEpochSecond());
-        HttpResponse<String> resp = get(uri);
-        if (resp.statusCode() == 401) { // token expired early: refresh once and retry
-            synchronized (this) {
-                token = null;
-            }
-            resp = get(uri);
-        }
+        HttpResponse<String> resp = session.get(uri);
         resp.headers().firstValueAsLong("X-Rate-Limit-Remaining").ifPresent(r -> remainingCredits = r);
         return switch (resp.statusCode()) {
             case 200 -> JSON.readTree(resp.body());
@@ -144,37 +130,6 @@ public final class OpenSkySource implements FlightDataSource {
                     resp.headers().firstValue("X-Rate-Limit-Retry-After-Seconds").orElse("?")));
             default -> throw new FlightDataException("OpenSky: HTTP " + resp.statusCode() + " " + resp.body());
         };
-    }
-
-    private HttpResponse<String> get(URI uri) throws IOException, InterruptedException {
-        HttpRequest req = HttpRequest.newBuilder(uri)
-                .header("Authorization", "Bearer " + token())
-                .timeout(Duration.ofSeconds(60))
-                .GET().build();
-        return http.send(req, HttpResponse.BodyHandlers.ofString());
-    }
-
-    private synchronized String token() throws IOException, InterruptedException {
-        if (token != null && Instant.now().isBefore(tokenExpiry.minus(TOKEN_MARGIN))) {
-            return token;
-        }
-        String form = "grant_type=client_credentials&client_id=" + enc(clientId)
-                + "&client_secret=" + enc(clientSecret);
-        HttpRequest req = HttpRequest.newBuilder(TOKEN_URI)
-                .header("Content-Type", "application/x-www-form-urlencoded")
-                .timeout(Duration.ofSeconds(30))
-                .POST(HttpRequest.BodyPublishers.ofString(form)).build();
-        HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString());
-        if (resp.statusCode() != 200) {
-            throw new FlightDataException(I18n.t("err.login", resp.statusCode()));
-        }
-        JsonNode body = JSON.readTree(resp.body());
-        token = body.path("access_token").asText(null);
-        if (token == null) {
-            throw new FlightDataException(I18n.t("err.noToken"));
-        }
-        tokenExpiry = Instant.now().plusSeconds(body.path("expires_in").asLong(1800));
-        return token;
     }
 
     static List<FlightRecord> parseDepartures(String json, AircraftDatabase aircraft) throws IOException {
