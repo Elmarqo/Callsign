@@ -1,8 +1,9 @@
 # Builds the jar and the Windows installer; the version comes only from <version> in pom.xml.
 # Run: pwsh -File build-installer.ps1   (result: target\dist\Callsign-Setup-<version>.exe and a zip of it)
 #      pwsh -File build-installer.ps1 -Portable   (for testing: target\dist\Callsign\Callsign.exe, no install)
-#      pwsh -File build-installer.ps1 -Version 1.0.2   (test release for the updater, pom.xml unchanged:
-#      installer and latest.json in dev-updates\; set update.source=<project>/dev-updates in config.properties)
+#      pwsh -File build-installer.ps1 -Version 1.0.2   (release for the updater, pom.xml unchanged: the Windows
+#      installer, the jar for the Mac and latest.json in the folder set as update.source in
+#      ~\.callsign\config.properties, e.g. in OneDrive; without that setting in dev-updates\)
 # Needs WiX Toolset 3.14 (jpackage in JDK 21 does not work with WiX 4+): on PATH, or unpacked binaries
 # (wix314-binaries.zip from github.com/wixtoolset/wix3) in %USERPROFILE%\tools\wix314.
 param([switch]$Portable, [string]$Version)
@@ -18,7 +19,24 @@ if (-not $Portable -and -not (Get-Command candle.exe -ErrorAction SilentlyContin
     $env:PATH = "$wix;$env:PATH" # this build only
 }
 
-$testRelease = [bool]$Version # PowerShell names ignore case: the next line overwrites $Version
+$publish = [bool]$Version # PowerShell names ignore case: the next line overwrites $Version
+if ($publish) { # the folder this app reads updates from (same order as Updater.check); checked before the long build
+    $updates = "$env:CALLSIGN_UPDATE_SOURCE".Trim()
+    $config = Join-Path $HOME '.callsign/config.properties'
+    if (-not $updates -and (Test-Path $config)) {
+        $line = Get-Content $config -Encoding utf8 | Where-Object { $_ -match '^\s*update\.source\s*[=:]' } | Select-Object -Last 1
+        $value = "$line" -replace '^\s*update\.source\s*[=:]\s*', ''
+        # Java writes ':' and '\' in this file as '\:' and '\\'
+        try { $updates = [regex]::Unescape($value).Trim() }
+        catch { throw "update.source in ${config}: write the path with '/' instead of '\': $value" }
+    }
+    if (-not $updates) {
+        $updates = Join-Path $PSScriptRoot 'dev-updates'
+        New-Item -ItemType Directory -Force $updates | Out-Null
+    } elseif (-not (Test-Path -LiteralPath $updates -PathType Container)) {
+        throw "Update folder not found: $updates (update.source in $config or CALLSIGN_UPDATE_SOURCE)"
+    }
+}
 $version = $Version ? $Version : ([xml](Get-Content pom.xml -Encoding utf8)).project.version
 
 mvn -q clean package "-Dapp.version=$version"
@@ -60,12 +78,23 @@ Compress-Archive -Force "target\dist\Callsign-Setup-$version.exe" "target\dist\C
 
 Write-Host "Built Callsign ${version}: target\dist\Callsign-Setup-$version.exe, target\dist\Callsign-$version.zip"
 
-if ($testRelease) { # test release: the same answer as GitHub's releases/latest, read from a local folder
-    New-Item -ItemType Directory -Force dev-updates | Out-Null
-    $exe = Join-Path $PSScriptRoot "dev-updates\Callsign-Setup-$version.exe"
-    Copy-Item -Force "target\dist\Callsign-Setup-$version.exe" $exe
-    @{ tag_name = "v$version"; html_url = 'https://github.com/Elmarqo/Callsign/releases'
-       assets = @(@{ name = "Callsign-Setup-$version.exe"; browser_download_url = ([uri]$exe).AbsoluteUri }) } |
-        ConvertTo-Json -Depth 3 | Set-Content -Encoding utf8 dev-updates\latest.json
-    Write-Host "Test release ${version}: dev-updates\latest.json"
+if ($publish) { # the same answer as GitHub's releases/latest, read by the app from this folder
+    # the same program with the JavaFX of an Apple Silicon Mac; tests have already passed above
+    mvn -q package -DskipTests "-Dapp.version=$version" '-Djavafx.platform=mac-aarch64'
+    if ($LASTEXITCODE -ne 0) { throw "mvn package for the Mac: exit code $LASTEXITCODE" }
+    Move-Item -Force target\callsign.jar "target\dist\Callsign-$version.jar"
+    Copy-Item target\jpkg\callsign.jar target\callsign.jar # the Windows jar again
+
+    $files = "Callsign-Setup-$version.exe", "Callsign-$version.jar"
+    $assets = foreach ($name in $files) {
+        Copy-Item -Force "target\dist\$name" $updates
+        @{ name = $name; digest = 'sha256:' + (Get-FileHash "target\dist\$name" -Algorithm SHA256).Hash.ToLower()
+           browser_download_url = ([uri](Join-Path $updates $name)).AbsoluteUri } # read only by versions up to 0.9.5
+    }
+    @{ tag_name = "v$version"; html_url = 'https://github.com/Elmarqo/Callsign/releases'; assets = @($assets) } |
+        ConvertTo-Json -Depth 3 | Set-Content -Encoding utf8 (Join-Path $updates 'latest.json')
+    # only the newest version stays
+    Get-ChildItem $updates -File | Where-Object {
+        $_.Name -match '^Callsign-(Setup-)?\d+(\.\d+)*\.(exe|jar)$' -and $_.Name -notin $files } | Remove-Item
+    Write-Host "Published ${version} for Windows and Mac: $updates"
 }

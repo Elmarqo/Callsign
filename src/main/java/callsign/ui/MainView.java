@@ -177,6 +177,9 @@ public final class MainView {
             setRange(DEFAULT_DAYS);
             cache.purge(LocalDate.now());
             loadAircraft(false);
+            if (Updater.takeFailure()) {
+                whenIdle(() -> setStatus(t("update.failed", t("update.oldKept")), true));
+            }
             checkForUpdate();
         } else {
             showUpdate(previous.update);
@@ -891,7 +894,7 @@ public final class MainView {
         }
     }
 
-    /** Update tile: download and install after a question; portable, macOS or no installer: the release page. */
+    /** Update tile: download and install after a question; portable or no file for this system: the release page. */
     private void startUpdate() {
         Updater.Release release = update;
         if (release.installer() == null || !Updater.canInstall()) {
@@ -925,7 +928,7 @@ public final class MainView {
         task.messageProperty().addListener((o, was, now) -> setStatus(now, false));
         task.setOnSucceeded(e -> {
             try {
-                Updater.install(task.getValue());
+                Updater.install(release, task.getValue());
                 Platform.exit(); // the install script waits for this process to end
             } catch (Exception ex) {
                 setStatus(t("update.failed", errorText(ex)), true);

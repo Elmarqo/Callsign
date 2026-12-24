@@ -29,21 +29,34 @@ modules='java.base,java.desktop,java.net.http,java.sql,jdk.jfr,jdk.unsupported,j
 jlink --add-modules "$modules" --include-locales=en,cs,de,es,fr,it,pl --compress=zip-6 \
     --strip-debug --no-header-files --no-man-pages --output target/runtime
 
-common=(--name Callsign --app-version "$version" --icon callsign.icns
+# macOS jpackage refuses versions starting with 0: package as 1.0.0, then write the real number below
+package_version=$version
+case "$version" in 0.*) package_version=1.0.0 ;; esac
+
+common=(--name Callsign --app-version "$package_version" --icon callsign.icns
     --vendor 'Marek Sliwinski' --description 'Callsign: real departures for online flight planning'
     --runtime-image target/runtime
     --input target/jpkg --main-jar callsign.jar --main-class callsign.Main --dest target/dist
     --mac-package-identifier io.github.elmarqo.callsign --mac-package-name Callsign)
 
+jpackage --type app-image "${common[@]}"
+app=target/dist/Callsign.app
+if [ "$package_version" != "$version" ]; then # changing Info.plist breaks the signature: sign again
+    for key in CFBundleShortVersionString CFBundleVersion; do
+        /usr/libexec/PlistBuddy -c "Set :$key $version" "$app/Contents/Info.plist"
+    done
+    codesign --force --deep --sign - "$app"
+fi
+
 if $portable; then # same program, no disk image: open Callsign.app straight from the folder
-    jpackage --type app-image "${common[@]}"
     echo "Built Callsign ${version} (portable): target/dist/Callsign.app"
     exit 0
 fi
 
-jpackage --type dmg "${common[@]}" --license-file LICENSE.txt
+jpackage --type dmg --name Callsign --app-version "$package_version" --app-image "$app" \
+    --license-file LICENSE.txt --dest target/dist
 # jpackage names it Callsign-<version>.dmg; "Setup" matches the Windows installer
-mv -f "target/dist/Callsign-$version.dmg" "target/dist/Callsign-Setup-$version.dmg"
+mv -f "target/dist/Callsign-$package_version.dmg" "target/dist/Callsign-Setup-$version.dmg"
 # flightsim.to accepts only .zip/.rar uploads: the disk image goes inside a zip
 rm -f "target/dist/Callsign-Mac-$version.zip"
 (cd target/dist && zip -q "Callsign-Mac-$version.zip" "Callsign-Setup-$version.dmg")

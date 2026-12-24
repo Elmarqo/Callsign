@@ -6,7 +6,7 @@
 
     <groupId>callsign</groupId>
     <artifactId>callsign</artifactId>
-    <version>0.9.5</version>
+    <version>0.9.6</version>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
