@@ -240,6 +240,13 @@ Pierwotny plan:
 - **Na Macu przy pierwszej sesji:** `git switch main`, `git pull`, `git branch -D autoupdate`, `git fetch --prune --prune-tags`.
 - **Otwarte:** tytuł „Error” po angielsku w oknach błędów Ustawień, brak oznaczenia w UI, że wynik pochodzi z pliku, publiczne wydanie czeka na zgodę OpenSky.
 
+## Stan na koniec sesji 2026-12-26 (Windows)
+
+- **Wersja 0.9.6**, bez zmian w kodzie w tej sesji. Opublikowana w folderze `Update` w OneDrive (instalator, jar dla Maca, `latest.json`); na PC zainstalowana 0.9.6 (z 0.9.4 przez kafelek).
+- `update.source` na PC wskazuje OneDrive; `dev-updates/` opróżniony (pusty folder zostaje na wersje próbne).
+- **Do sprawdzenia na Macu:** `git pull`; czy folder `Update` się zsynchronizował; aktualizacja przez kafelek w `/Applications` (jeśli jest tam już 0.9.6, dopiero przy następnej wersji).
+- **Otwarte:** punkty „Otwarte” i „Do decyzji” w „Aktualizacje przez OneDrive” (w tym `git stash` na Macu), tytuł „Error” po angielsku w oknach błędów Ustawień, brak oznaczenia w UI, że wynik pochodzi z pliku, publiczne wydanie czeka na zgodę OpenSky.
+
 ## Wersja na Maca (zrobiona 2026-12-14 na Macu M1)
 
 - `build-mac.sh` (odpowiednik `build-installer.ps1`), ikona `callsign.icns`; kod Javy i `pom.xml` bez zmian. Szczegóły budowy w sekcji „Wersje i instalator”.
